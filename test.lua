@@ -370,14 +370,14 @@ local tbl = {
 
 		tbl2.CreateWindow = function(arg, arg2)
 			local tbl5, name, subtitle, accent, accent2, toggleKey, transparency, flag, genv, n6
-			local kasumiHub, fn15, tbl6, tbl7, fn16, ScreenGui, n7, n8, str, n9
+			local yeagerHub, fn15, tbl6, tbl7, fn16, ScreenGui, n7, n8, str, n9
 			local n10, Frame, v, v2, Frame2
 
 			do
 				tbl5 = arg2
 
 				tbl5 = tbl5 or {}
-				name = tbl5.Name or "kasumiHub"
+				name = tbl5.Name or "yeagerHub"
 				subtitle = tbl5.Subtitle or "premium"
 				local violet = tbl2.Themes[tbl5.Theme or "Violet"] or tbl2.Themes.Violet
 				accent = tbl5.Accent or violet[1]
@@ -397,15 +397,15 @@ local tbl = {
 					genv = _G
 				end
 
-				if genv.__kasumiHub then
+				if genv.__yeagerHub then
 					pcall(function()
-						genv.__kasumiHub:Destroy()
+						genv.__yeagerHub:Destroy()
 					end)
 				end
 
 				local tbl8 = {}
 
-				kasumiHub = {
+				yeagerHub = {
 					Tabs = {},
 					Connections = tbl8,
 					Open = false,
@@ -418,14 +418,14 @@ local tbl = {
 					ThemeName = tbl5.Theme or "Violet",
 				}
 
-				genv.__kasumiHub = kasumiHub
+				genv.__yeagerHub = yeagerHub
 				local insert = table.insert
 
-				insert(tbl2.Windows, kasumiHub)
+				insert(tbl2.Windows, yeagerHub)
 
 				fn15 = function(arg3, arg4)
 					local connection = arg3:Connect(arg4)
-					table.insert(kasumiHub.Connections, connection)
+					table.insert(yeagerHub.Connections, connection)
 					return connection
 				end
 
@@ -467,7 +467,7 @@ local tbl = {
 				})
 
 				fn12(ScreenGui)
-				kasumiHub.Gui = ScreenGui
+				yeagerHub.Gui = ScreenGui
 				n7 = 629
 				n8 = 359
 				local n13
@@ -478,7 +478,7 @@ local tbl = {
 					n13 = 1.25
 				end
 
-				str = isMobile and "KasumiUi/MobileScale.txt" or "KasumiUi/PCScale.txt"
+				str = isMobile and "YeagerUi/MobileScale.txt" or "YeagerUi/PCScale.txt"
 				local v6 = isfile and readfile
 
 				if v6 and isfile(str) then
@@ -928,7 +928,7 @@ local tbl = {
 					Frame3.ClipsDescendants = tbl8.Area ~= "Screen"
 
 					if v11 then
-						if not kasumiHub.EffectsEnabled then
+						if not yeagerHub.EffectsEnabled then
 							return
 						end
 
@@ -966,27 +966,27 @@ local tbl = {
 			do
 				local function fn19()
 					task.delay(0.25, function()
-						if kasumiHub.Open and kasumiHub.Alive then
+						if yeagerHub.Open and yeagerHub.Alive then
 							fn18()
 							return
 						end
 					end)
 				end
 
-				kasumiHub.SetEffect = function(arg3, name2)
+				yeagerHub.SetEffect = function(arg3, name2)
 					tbl8.Name = name2
-					if kasumiHub.Open then
+					if yeagerHub.Open then
 						fn18()
 						return
 					end
 				end
 
-				kasumiHub.SetEffectOption = function(arg3, arg4, arg5)
+				yeagerHub.SetEffectOption = function(arg3, arg4, arg5)
 					tbl8[arg4] = arg5
 					fn19()
 				end
 
-				kasumiHub.SetEffectColor = function(arg3, color)
+				yeagerHub.SetEffectColor = function(arg3, color)
 					tbl8.Color = color
 					fn19()
 				end
@@ -1396,7 +1396,7 @@ local tbl = {
 					v12.TextColor3 = v34
 					Frame8.BackgroundColor3 = v35
 
-					if str2 == "idle" and kasumiHub.Alive then
+					if str2 == "idle" and yeagerHub.Alive then
 						fn2(Frame7, 0.24, { Size = UDim2.fromOffset(fn23(), 42) })
 						return
 					end
@@ -1414,7 +1414,7 @@ local tbl = {
 						return
 					end
 
-					if kasumiHub.EffectsEnabled and #tbl10 > 0 then
+					if yeagerHub.EffectsEnabled and #tbl10 > 0 then
 						tween:Play()
 						return
 					end
@@ -1426,11 +1426,11 @@ local tbl = {
 				local flag3 = false
 
 				local function fn25()
-					while kasumiHub.Alive do
+					while yeagerHub.Alive do
 						if #tbl10 > 1 then
 							task.wait(2.6)
 
-							if kasumiHub.Alive and #tbl10 > 1 then
+							if yeagerHub.Alive and #tbl10 > 1 then
 								n12 += 1
 								fn2(v12, 0.15, { TextTransparency = 1 })
 								task.wait(0.16)
@@ -1447,7 +1447,7 @@ local tbl = {
 					flag3 = false
 				end
 
-				kasumiHub.SetStatus = function(arg3, arg4, text)
+				yeagerHub.SetStatus = function(arg3, arg4, text)
 					for i, v33 in ipairs(tbl10) do
 						if v33.key ~= arg4 then
 							continue
@@ -1479,8 +1479,8 @@ local tbl = {
 					end
 				end
 
-				kasumiHub.ClearStatus = function(arg3, arg4)
-					kasumiHub:SetStatus(arg4, nil)
+				yeagerHub.ClearStatus = function(arg3, arg4)
+					yeagerHub:SetStatus(arg4, nil)
 				end
 
 				fn22(tbl17, 1, 0)
@@ -1552,7 +1552,7 @@ local tbl = {
 					str2 = "note"
 					task.wait(0.1)
 
-					if kasumiHub.Alive then
+					if yeagerHub.Alive then
 						Frame9.BackgroundColor3 = tbl18[type_]
 						local v38 = ImageLabel
 
@@ -1595,7 +1595,7 @@ local tbl = {
 					fn22(tbl17, 1, 0.12)
 					task.wait(0.13)
 
-					if kasumiHub.Alive then
+					if yeagerHub.Alive then
 						str2 = "idle"
 						Frame7.Visible = false
 						return
@@ -1609,16 +1609,16 @@ local tbl = {
 					flag2 = true
 
 					task.spawn(function()
-						while kasumiHub.Alive do
+						while yeagerHub.Alive do
 							while #tbl11 > 0 do
-								if kasumiHub.Alive then
+								if yeagerHub.Alive then
 									fn27(table.remove(tbl11, 1))
 									continue
 								end
 								break
 							end
 
-							if kasumiHub.Alive then
+							if yeagerHub.Alive then
 								fn28()
 								if #tbl11 ~= 0 then
 									continue
@@ -1632,7 +1632,7 @@ local tbl = {
 					end)
 				end
 
-				kasumiHub.Notify = function(arg3, arg4)
+				yeagerHub.Notify = function(arg3, arg4)
 					local tbl18 = arg4 or {}
 					local tbl19 = {}
 					tbl19.Title = tostring(tbl18.Title or "Notice")
@@ -1716,12 +1716,12 @@ local tbl = {
 					v18 = arg3
 					flag3 = false
 					position = TextButton.Position
-					if kasumiHub.Busy then
+					if yeagerHub.Busy then
 						return
 					end
 					fn2(TextButton, 0.1, { Size = UDim2.fromOffset(n10 - 4, n10 - 4) })
 				end, function(arg3)
-					if kasumiHub.Busy then
+					if yeagerHub.Busy then
 						return
 					end
 					local n14 = arg3 - v18
@@ -1742,7 +1742,7 @@ local tbl = {
 						return
 					end
 				end, function(arg3, arg4)
-					if kasumiHub.Busy then
+					if yeagerHub.Busy then
 						return
 					end
 					fn2(TextButton, 0.18, { Size = UDim2.fromOffset(44, 44) })
@@ -1754,20 +1754,20 @@ local tbl = {
 					if arg4 then
 						return
 					end
-					fn19(not kasumiHub.Open)
+					fn19(not yeagerHub.Open)
 				end)
 
 				fn19 = function(open)
-					if open ~= kasumiHub.Open then
-						if kasumiHub.Busy then
+					if open ~= yeagerHub.Open then
+						if yeagerHub.Busy then
 							return
 						end
 
-						if not kasumiHub.Alive then
+						if not yeagerHub.Alive then
 							return
 						end
 
-						kasumiHub.Open = open
+						yeagerHub.Open = open
 						Frame.Visible = open
 						TextButton.Visible = true
 						local v19 = TextButton
@@ -1787,17 +1787,17 @@ local tbl = {
 					end
 				end
 
-				kasumiHub.Toggle = function()
-					fn19(not kasumiHub.Open)
+				yeagerHub.Toggle = function()
+					fn19(not yeagerHub.Open)
 				end
 
 				local function setVisible(arg3, arg4)
 					fn19(arg4)
 				end
 
-				kasumiHub.SetVisible = setVisible
+				yeagerHub.SetVisible = setVisible
 
-				kasumiHub.SetToggleKey = function(arg3, arg4)
+				yeagerHub.SetToggleKey = function(arg3, arg4)
 					toggleKey = arg4
 					if isMobile then
 						return
@@ -1805,22 +1805,22 @@ local tbl = {
 					v10.Text = arg4.Name .. " to toggle"
 				end
 
-				kasumiHub.SetOpacity = function(arg3, backgroundTransparency)
+				yeagerHub.SetOpacity = function(arg3, backgroundTransparency)
 					transparency = backgroundTransparency
 
-					if kasumiHub.Open and not kasumiHub.Busy then
+					if yeagerHub.Open and not yeagerHub.Busy then
 						Frame.BackgroundTransparency = backgroundTransparency
 						return
 					end
 				end
 
-				kasumiHub.SetBorderAnimation = function() end
+				yeagerHub.SetBorderAnimation = function() end
 
-				kasumiHub.SetEffectsEnabled = function(arg3, arg4, arg5)
+				yeagerHub.SetEffectsEnabled = function(arg3, arg4, arg5)
 					local effectsEnabled = arg4 == true
-					kasumiHub.EffectsEnabled = effectsEnabled
+					yeagerHub.EffectsEnabled = effectsEnabled
 
-					if kasumiHub.Open then
+					if yeagerHub.Open then
 						fn18()
 					else
 						fn17()
@@ -1830,8 +1830,8 @@ local tbl = {
 					if arg5 then
 						return
 					end
-					local v21 = kasumiHub
-					local notify = kasumiHub.Notify
+					local v21 = yeagerHub
+					local notify = yeagerHub.Notify
 					local tbl13 = { Title = "Effects" }
 					local content
 
@@ -1863,7 +1863,7 @@ local tbl = {
 					notify(v21, tbl13)
 				end
 
-				kasumiHub.SetAccent = function(arg3, arg4, arg5)
+				yeagerHub.SetAccent = function(arg3, arg4, arg5)
 					accent = arg4
 					accent2 = arg5
 					local v21, v22, v23 = ipairs(tbl6)
@@ -1910,56 +1910,56 @@ local tbl = {
 						break
 					end
 
-					if kasumiHub.Current then
-						kasumiHub.Current.IconLabel.ImageColor3 = accent
+					if yeagerHub.Current then
+						yeagerHub.Current.IconLabel.ImageColor3 = accent
 					end
 
 					fn20()
 				end
 
-				kasumiHub.SetTheme = function(arg3, themeName)
+				yeagerHub.SetTheme = function(arg3, themeName)
 					local v21 = tbl2.Themes[themeName]
 
 					if v21 then
-						kasumiHub.ThemeName = themeName
-						kasumiHub:SetAccent(v21[1], v21[2])
+						yeagerHub.ThemeName = themeName
+						yeagerHub:SetAccent(v21[1], v21[2])
 						return
 					end
 				end
 
 				local function destroy()
-					local alive = kasumiHub.Alive
+					local alive = yeagerHub.Alive
 
 					if alive then
-						kasumiHub.Alive = false
+						yeagerHub.Alive = false
 
 						if connection then
 							connection:Disconnect()
 						end
 
-						table.remove(tbl2.Windows, table.find(tbl2.Windows, kasumiHub))
-						for _, v26 in ipairs(kasumiHub.Connections) do
+						table.remove(tbl2.Windows, table.find(tbl2.Windows, yeagerHub))
+						for _, v26 in ipairs(yeagerHub.Connections) do
 							v26:Disconnect()
 						end
 
 						fn17()
 						ScreenGui:Destroy()
-						if genv.__kasumiHub ~= kasumiHub then
+						if genv.__yeagerHub ~= yeagerHub then
 							return
 						end
-						genv.__kasumiHub = nil
+						genv.__yeagerHub = nil
 						return
 					end
 				end
 
-				kasumiHub.Destroy = destroy
+				yeagerHub.Destroy = destroy
 
 				v6.MouseButton1Click:Connect(function()
 					fn19(false)
 				end)
 
 				fn15(UserInputService.InputBegan, function(arg3, arg4)
-					if kasumiHub.Listening then
+					if yeagerHub.Listening then
 						return
 					end
 
@@ -1974,7 +1974,7 @@ local tbl = {
 					if arg3.KeyCode ~= toggleKey then
 						return
 					end
-					fn19(not kasumiHub.Open)
+					fn19(not yeagerHub.Open)
 				end)
 
 				local v23 = nil
@@ -2021,7 +2021,7 @@ local tbl = {
 				end
 
 				local function fn26(arg3)
-					if kasumiHub.Open then
+					if yeagerHub.Open then
 						local n17 = arg3 - v26
 						local n18 = math.min(
 							math.max(1, ScreenGui.AbsoluteSize.X - Frame.AbsolutePosition.X - 6) / n7,
@@ -2045,7 +2045,7 @@ local tbl = {
 						return
 					end
 
-					if kasumiHub.Alive then
+					if yeagerHub.Alive then
 						if UIScale.Scale == scale then
 							return
 						end
@@ -2064,15 +2064,15 @@ local tbl = {
 
 						if v27 then
 							local ok, result = pcall(function()
-								if isfolder and makefolder and not isfolder("KasumiUi") then
-									makefolder("KasumiUi")
+								if isfolder and makefolder and not isfolder("YeagerUi") then
+									makefolder("YeagerUi")
 								end
 
 								writefile(str, tostring(n9))
 							end)
 
 							if not ok then
-								warn("[Kasumi UI] Save scale failed", result)
+								warn("[Yeager UI] Save scale failed", result)
 								return
 							end
 						end
@@ -2324,7 +2324,7 @@ local tbl = {
 						local v17 = arg6
 						local v18 = fn24(0)
 						v18.AutomaticSize = Enum.AutomaticSize.Y
-						v18:SetAttribute("KasumiParagraphText", v17.Text or "")
+						v18:SetAttribute("YeagerParagraphText", v17.Text or "")
 						fn6(v18, 12, 8, 12, 8)
 
 						fn3(
@@ -2371,7 +2371,7 @@ local tbl = {
 						local tbl14 = { Instance = v18 }
 
 						local function set(arg7, text2)
-							if kasumiHub.Alive then
+							if yeagerHub.Alive then
 								if v21.Text == text2 then
 									return
 								end
@@ -2871,7 +2871,7 @@ local tbl = {
 
 							fn2(Frame13, 0.14, { Size = UDim2.new(0, 12, 0, 12) })
 
-							if kasumiHub.Alive and v18.Flag then
+							if yeagerHub.Alive and v18.Flag then
 								if tbl2.Flags[v18.Flag] == n19 then
 									return
 								end
@@ -3459,7 +3459,7 @@ local tbl = {
 
 						local function fn31()
 							flag3 = true
-							kasumiHub.Listening = true
+							yeagerHub.Listening = true
 							TextButton2.Text = "..."
 							local tbl13 = { TextColor3 = accent }
 
@@ -3480,7 +3480,7 @@ local tbl = {
 								local delay = task.delay
 
 								local function fn33()
-									kasumiHub.Listening = false
+									yeagerHub.Listening = false
 								end
 
 								delay(0.1, fn33)
@@ -3800,9 +3800,9 @@ local tbl = {
 					fn2(iconLabel, 0.16, tbl14)
 				end
 
-				kasumiHub.AddTab = function(arg3, arg4)
+				yeagerHub.AddTab = function(arg3, arg4)
 					local v16 = fn14(arg4)
-					local n15 = #kasumiHub.Tabs + 1
+					local n15 = #yeagerHub.Tabs + 1
 					local tbl12 = { Index = n15 }
 
 					local TextButton2 = fn3("TextButton", {
@@ -3898,7 +3898,7 @@ local tbl = {
 						local connect = mouseEnter.Connect
 
 						local function fn24()
-							if kasumiHub.Current ~= tbl12 then
+							if yeagerHub.Current ~= tbl12 then
 								fn2(TextButton2, 0.14, { BackgroundTransparency = 0.6 })
 								fn2(v18, 0.14, { TextColor3 = tbl.Text })
 								return
@@ -3911,7 +3911,7 @@ local tbl = {
 						local connect2 = mouseLeave.Connect
 
 						local function fn25()
-							if kasumiHub.Current ~= tbl12 then
+							if yeagerHub.Current ~= tbl12 then
 								fn2(TextButton2, 0.16, { BackgroundTransparency = 1 })
 								fn2(v18, 0.16, { TextColor3 = tbl.SubText })
 								return
@@ -3948,32 +3948,32 @@ local tbl = {
 							and not flag3
 							and (ScrollingFrame.CanvasPosition - canvasPosition).Magnitude <= 8
 						then
-							kasumiHub:SelectTab(tbl12)
+							yeagerHub:SelectTab(tbl12)
 							return
 						end
 					end
 
 					fn11(TextButton2, fn24, fn25, fn26)
-					table.insert(kasumiHub.Tabs, tbl12)
-					ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 16 + #kasumiHub.Tabs * 36)
+					table.insert(yeagerHub.Tabs, tbl12)
+					ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 16 + #yeagerHub.Tabs * 36)
 					if n15 ~= 1 then
 						return tbl12
 					end
-					kasumiHub:SelectTab(tbl12)
+					yeagerHub:SelectTab(tbl12)
 					return tbl12
 				end
 
-				kasumiHub.SelectTab = function(arg3, current)
-					if kasumiHub.Current == current then
+				yeagerHub.SelectTab = function(arg3, current)
+					if yeagerHub.Current == current then
 						return
 					end
 
-					if kasumiHub.Current then
-						kasumiHub.Current.Page.Visible = false
-						fn23(kasumiHub.Current, false)
+					if yeagerHub.Current then
+						yeagerHub.Current.Page.Visible = false
+						fn23(yeagerHub.Current, false)
 					end
 
-					kasumiHub.Current = current
+					yeagerHub.Current = current
 					current.Page.Visible = true
 					fn23(current, true)
 					Frame5.Position = UDim2.new(0, 8, 0, 8 + (current.Index - 1) * 36 + 9)
@@ -4129,7 +4129,7 @@ local tbl = {
 										local entry = tbl13.Entry
 
 										if entry.Frame.Parent then
-											local v25, v26, v27 = ipairs(kasumiHub.Tabs)
+											local v25, v26, v27 = ipairs(yeagerHub.Tabs)
 											local v28 = __geniter(v25, v26, v27)
 											local v29 = table.pack(v28())
 
@@ -4152,7 +4152,7 @@ local tbl = {
 													if v30.Page ~= entry.Page then
 														continue
 													end
-													kasumiHub:SelectTab(v30)
+													yeagerHub:SelectTab(v30)
 													TextBox.Text = ""
 													TextBox:ReleaseFocus()
 													page = entry.Page
@@ -4176,7 +4176,7 @@ local tbl = {
 												return
 											end
 
-											kasumiHub:SelectTab(v30)
+											yeagerHub:SelectTab(v30)
 											TextBox.Text = ""
 											TextBox:ReleaseFocus()
 											page = entry.Page
@@ -4312,7 +4312,7 @@ local tbl = {
 															local entry = tbl13.Entry
 
 															if entry.Frame.Parent then
-																local v26, v27, v28 = ipairs(kasumiHub.Tabs)
+																local v26, v27, v28 = ipairs(yeagerHub.Tabs)
 																local v29 = __geniter(v26, v27, v28)
 																local v30 = table.pack(v29())
 
@@ -4335,7 +4335,7 @@ local tbl = {
 																		if v31.Page ~= entry.Page then
 																			continue
 																		end
-																		kasumiHub:SelectTab(v31)
+																		yeagerHub:SelectTab(v31)
 																		TextBox.Text = ""
 																		TextBox:ReleaseFocus()
 																		page = entry.Page
@@ -4360,7 +4360,7 @@ local tbl = {
 																	return
 																end
 
-																kasumiHub:SelectTab(v31)
+																yeagerHub:SelectTab(v31)
 																TextBox.Text = ""
 																TextBox:ReleaseFocus()
 																page = entry.Page
@@ -4727,7 +4727,7 @@ local tbl = {
 											local entry = tbl13.Entry
 
 											if entry.Frame.Parent then
-												local v25, v26, v27 = ipairs(kasumiHub.Tabs)
+												local v25, v26, v27 = ipairs(yeagerHub.Tabs)
 												local v28 = __geniter(v25, v26, v27)
 												local v29 = table.pack(v28())
 
@@ -4750,7 +4750,7 @@ local tbl = {
 														if v30.Page ~= entry.Page then
 															continue
 														end
-														kasumiHub:SelectTab(v30)
+														yeagerHub:SelectTab(v30)
 														TextBox.Text = ""
 														TextBox:ReleaseFocus()
 														page = entry.Page
@@ -4775,7 +4775,7 @@ local tbl = {
 													return
 												end
 
-												kasumiHub:SelectTab(v30)
+												yeagerHub:SelectTab(v30)
 												TextBox.Text = ""
 												TextBox:ReleaseFocus()
 												page = entry.Page
@@ -4914,7 +4914,7 @@ local tbl = {
 																local entry = tbl13.Entry
 
 																if entry.Frame.Parent then
-																	local v26, v27, v28 = ipairs(kasumiHub.Tabs)
+																	local v26, v27, v28 = ipairs(yeagerHub.Tabs)
 																	local v29 = __geniter(v26, v27, v28)
 																	local v30 = table.pack(v29())
 
@@ -4937,7 +4937,7 @@ local tbl = {
 																			if v31.Page ~= entry.Page then
 																				continue
 																			end
-																			kasumiHub:SelectTab(v31)
+																			yeagerHub:SelectTab(v31)
 																			TextBox.Text = ""
 																			TextBox:ReleaseFocus()
 																			page = entry.Page
@@ -4962,7 +4962,7 @@ local tbl = {
 																		return
 																	end
 
-																	kasumiHub:SelectTab(v31)
+																	yeagerHub:SelectTab(v31)
 																	TextBox.Text = ""
 																	TextBox:ReleaseFocus()
 																	page = entry.Page
@@ -5346,20 +5346,20 @@ local tbl = {
 				end)
 			end
 
-			kasumiHub.AddSettingsTab = function(arg3, arg4)
+			yeagerHub.AddSettingsTab = function(arg3, arg4)
 				local v16 = arg4
 				local v17 = fn14(v16)
 				local name2 = v17.Name or "Settings"
-				local v18 = kasumiHub:AddTab({ Name = name2, Icon = v17.Icon or "≡" })
-				kasumiHub.EffectsHint = name2 .. " > Effects"
+				local v18 = yeagerHub:AddTab({ Name = name2, Icon = v17.Icon or "≡" })
+				yeagerHub.EffectsHint = name2 .. " > Effects"
 				local Interface = v18:Section("Interface")
 
 				Interface:Dropdown({
 					Name = "Theme",
 					Options = tbl2.ThemeNames,
-					Default = kasumiHub.ThemeName,
+					Default = yeagerHub.ThemeName,
 					Callback = function(arg5)
-						kasumiHub:SetTheme(arg5)
+						yeagerHub:SetTheme(arg5)
 					end,
 				})
 
@@ -5370,7 +5370,7 @@ local tbl = {
 					Default = math.floor(transparency * 100 + 0.5),
 					Suffix = "%",
 					Callback = function(arg5)
-						kasumiHub:SetOpacity(arg5 / 100)
+						yeagerHub:SetOpacity(arg5 / 100)
 					end,
 				})
 
@@ -5378,8 +5378,8 @@ local tbl = {
 					Name = "Toggle Menu Key",
 					Default = toggleKey,
 					Changed = function(arg5)
-						kasumiHub:SetToggleKey(arg5)
-						kasumiHub:Notify({
+						yeagerHub:SetToggleKey(arg5)
+						yeagerHub:Notify({
 							Title = "Keybind",
 							Content = "Menu key is now " .. arg5.Name,
 							Duration = 2.5,
@@ -5400,16 +5400,16 @@ local tbl = {
 				end
 
 				tbl12.Desc = desc
-				tbl12.Default = kasumiHub.EffectsEnabled
+				tbl12.Default = yeagerHub.EffectsEnabled
 
 				tbl12.Callback = function(arg5)
-					kasumiHub:SetEffectsEnabled(arg5)
+					yeagerHub:SetEffectsEnabled(arg5)
 				end
 
 				toggle(v19, tbl12)
 
 				local function fn22(arg5)
-					kasumiHub:SetEffect(arg5)
+					yeagerHub:SetEffect(arg5)
 				end
 
 				Effects:Dropdown({ Name = "Effect", Options = tbl2.EffectNames, Default = tbl8.Name, Callback = fn22 })
@@ -5419,12 +5419,12 @@ local tbl = {
 					Options = { "Window", "Screen" },
 					Default = tbl8.Area,
 					Callback = function(arg5)
-						kasumiHub:SetEffectOption("Area", arg5)
+						yeagerHub:SetEffectOption("Area", arg5)
 					end,
 				})
 
 				local function fn23(arg5)
-					kasumiHub:SetEffectOption("Amount", arg5)
+					yeagerHub:SetEffectOption("Amount", arg5)
 				end
 
 				Effects:Slider({ Name = "Amount", Min = 5, Max = 80, Default = tbl8.Amount, Callback = fn23 })
@@ -5437,7 +5437,7 @@ local tbl = {
 					Increment = 0.1,
 					Suffix = "x",
 					Callback = function(arg5)
-						kasumiHub:SetEffectOption("Speed", arg5)
+						yeagerHub:SetEffectOption("Speed", arg5)
 					end,
 				})
 
@@ -5445,15 +5445,15 @@ local tbl = {
 				local tbl13 = { Name = "Particle Color", Default = Color3.new(1, 1, 1) }
 
 				local function callback(arg5)
-					kasumiHub:SetEffectColor(arg5)
+					yeagerHub:SetEffectColor(arg5)
 				end
 
 				tbl13.Callback = callback
 				colorPicker(Effects, tbl13)
 
 				local function fn24()
-					kasumiHub:SetEffectColor(nil)
-					kasumiHub:Notify({
+					yeagerHub:SetEffectColor(nil)
+					yeagerHub:Notify({
 						Title = "Effects",
 						Content = "Color reset to the effect default",
 						Duration = 2.5,
@@ -5463,7 +5463,7 @@ local tbl = {
 				Effects:Button({ Name = "Reset Particle Color", Callback = fn24 })
 
 				local function fn25()
-					kasumiHub:Destroy()
+					yeagerHub:Destroy()
 				end
 
 				v18:Section("Menu")
@@ -5471,7 +5471,7 @@ local tbl = {
 				return v18
 			end
 
-			kasumiHub.Busy = false
+			yeagerHub.Busy = false
 			TextButton.Position = buttonPosition
 			TextButton.Size = UDim2.new(0, 44, 0, 44)
 			TextButton.Visible = true
@@ -5481,20 +5481,20 @@ local tbl = {
 			end
 
 			if not isMobile then
-				return kasumiHub
+				return yeagerHub
 			end
 
 			if tbl5.Effects == nil then
-				kasumiHub:Notify({
+				yeagerHub:Notify({
 					Title = "Performance mode",
 					Content = "Effects are off on mobile to stop lag. Turn them on in "
-						.. (kasumiHub.EffectsHint or "your settings"),
+						.. (yeagerHub.EffectsHint or "your settings"),
 					Type = "Warn",
 					Duration = 6,
 				})
 			end
 
-			return kasumiHub
+			return yeagerHub
 		end
 
 		return tbl2
@@ -12052,14 +12052,14 @@ local tbl = {
 
 local str = string.format(
 	[[local f = %q
-getgenv().KasumiFromQueue = true
+getgenv().YeagerFromQueue = true
 if type(isfile) == "function" and type(readfile) == "function" and isfile(f) then
 	local fn, err = loadstring(readfile(f))
-	if fn then fn() else warn("[KasumiHub] File da luu bi loi: " .. tostring(err)) end
+	if fn then fn() else warn("[YeagerHub] File da luu bi loi: " .. tostring(err)) end
 else
-	warn("[KasumiHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
+	warn("[YeagerHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
 end]],
-	"kasumi_hub.lua"
+	"yeager_hub.lua"
 )
 
 local function fn(arg)
@@ -12094,7 +12094,7 @@ local function fn2(arg)
 		return {}
 	end
 
-	local json = fn3("kasumi_hop_data/lair_hop.json")
+	local json = fn3("yeager_hop_data/lair_hop.json")
 	if type(json.at) ~= "number" then
 		return 15330280, true
 	end
@@ -12106,17 +12106,17 @@ local function fn2(arg)
 
 	local jobId = game.JobId
 
-	if getgenv().KasumiLairScan == jobId then
+	if getgenv().YeagerLairScan == jobId then
 		return 15330280, false
 	end
 
 	local jobId2 = game.JobId
-	getgenv().KasumiLairScan = jobId2
+	getgenv().YeagerLairScan = jobId2
 
 	if json.stop then
 		local jobId3 = game.JobId
-		getgenv().KasumiLairStop = jobId3
-		pcall(delfile, "kasumi_hop_data/lair_hop.json")
+		getgenv().YeagerLairStop = jobId3
+		pcall(delfile, "yeager_hop_data/lair_hop.json")
 		return 15330280, true
 	end
 
@@ -12128,7 +12128,7 @@ local function fn2(arg)
 		if queueOnTeleport then
 			v4 = getgenv
 
-			if v4().KasumiFromQueue then
+			if v4().YeagerFromQueue then
 				pcall(queueOnTeleport, str)
 			end
 		end
@@ -12138,7 +12138,7 @@ local function fn2(arg)
 		if queueOnTeleport then
 			v4 = getgenv
 
-			if v4().KasumiFromQueue then
+			if v4().YeagerFromQueue then
 				pcall(queueOnTeleport, str)
 			end
 		else
@@ -12147,7 +12147,7 @@ local function fn2(arg)
 			if queueOnTeleport then
 				v4 = getgenv
 
-				if v4().KasumiFromQueue then
+				if v4().YeagerFromQueue then
 					pcall(queueOnTeleport, str)
 				end
 			end
@@ -12157,7 +12157,7 @@ local function fn2(arg)
 	local n4 = (tonumber(json.count) or 0) + 1
 	local screenGui = Instance.new("ScreenGui")
 	local flag = false
-	screenGui.Name = "KasumiLairScan"
+	screenGui.Name = "YeagerLairScan"
 	screenGui.ResetOnSpawn = false
 	screenGui.DisplayOrder = 1000
 	local textButton = Instance.new("TextButton")
@@ -12175,7 +12175,7 @@ local function fn2(arg)
 		textButton.Text = "Đang dừng..."
 
 		pcall(function()
-			writefile("kasumi_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), stop = true }))
+			writefile("yeager_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), stop = true }))
 		end)
 	end)
 
@@ -12288,7 +12288,7 @@ local function fn2(arg)
 				v6[result2] = nil
 			end
 
-			json2 = fn3("kasumi_hop_data/visited.json")
+			json2 = fn3("yeager_hop_data/visited.json")
 			json2[game.JobId] = os.time()
 		end
 
@@ -12402,7 +12402,7 @@ local function fn2(arg)
 
 	local function fn7(arg2, arg3)
 		if not flag then
-			pcall(delfile, "kasumi_hop_data/lair_hop.json")
+			pcall(delfile, "yeager_hop_data/lair_hop.json")
 		end
 
 		v8:Disconnect()
@@ -12467,12 +12467,12 @@ local function fn2(arg)
 				json2[v9] = os.time()
 
 				local function fn10()
-					if not isfolder("kasumi_hop_data") then
-						makefolder("kasumi_hop_data")
+					if not isfolder("yeager_hop_data") then
+						makefolder("yeager_hop_data")
 					end
 
-					writefile("kasumi_hop_data/visited.json", HttpService:JSONEncode(json2))
-					writefile("kasumi_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), count = n4 }))
+					writefile("yeager_hop_data/visited.json", HttpService:JSONEncode(json2))
+					writefile("yeager_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), count = n4 }))
 				end
 
 				pcall(fn10)
@@ -12515,7 +12515,7 @@ local function fn2(arg)
 
 	if flag then
 		local jobId3 = game.JobId
-		getgenv().KasumiLairStop = jobId3
+		getgenv().YeagerLairStop = jobId3
 	end
 
 	return 15330280, (fn7(true, 454769245))
@@ -12606,7 +12606,7 @@ local function fn3(arg)
 
 				t1113 = {}
 				local jobId = game.JobId
-				getgenv().KasumiHubRunning = jobId
+				getgenv().YeagerHubRunning = jobId
 
 				repeat
 					wait()
@@ -12619,7 +12619,7 @@ local function fn3(arg)
 				t1113.LocalPlayer = game:GetService("Players").LocalPlayer
 				local str3 = t1113.LocalPlayer.Name .. ".json"
 
-				t1113.v5 = "KasumiHub/save2/" .. str3
+				t1113.v5 = "YeagerHub/save2/" .. str3
 				local selectedTeam = nil
 
 				if isfile then
@@ -12924,51 +12924,51 @@ local function fn3(arg)
 				GetInventory = function(arg2)
 					local v20 = arg2
 					local genv = getgenv()
-					local kasumiInventoryCache = genv.KasumiInventoryCache
+					local yeagerInventoryCache = genv.YeagerInventoryCache
 
 					if
 						not v20
-						and type(kasumiInventoryCache) == "table"
-						and type(kasumiInventoryCache.Items) == "table"
-						and type(kasumiInventoryCache.ByName) == "table"
-						and type(kasumiInventoryCache.ByType) == "table"
+						and type(yeagerInventoryCache) == "table"
+						and type(yeagerInventoryCache.Items) == "table"
+						and type(yeagerInventoryCache.ByName) == "table"
+						and type(yeagerInventoryCache.ByType) == "table"
 					then
 						if
-							type(kasumiInventoryCache.Materials) == "table"
-							and tick() - (kasumiInventoryCache.Time or 0) < 3
+							type(yeagerInventoryCache.Materials) == "table"
+							and tick() - (yeagerInventoryCache.Time or 0) < 3
 						then
-							return kasumiInventoryCache.Items
+							return yeagerInventoryCache.Items
 						end
 					end
 
 					local v21 = pcall
 
 					local function fn15()
-						local kasumiInventoryModules = genv.KasumiInventoryModules
+						local yeagerInventoryModules = genv.YeagerInventoryModules
 
-						if type(kasumiInventoryModules) ~= "table" then
+						if type(yeagerInventoryModules) ~= "table" then
 							local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-							kasumiInventoryModules = {
+							yeagerInventoryModules = {
 								Service = require(ReplicatedStorage.ItemReplicationService),
 								Config = require(ReplicatedStorage.ItemConfig),
 								Keys = require(ReplicatedStorage.ItemReplicationService.KEYS),
 							}
 
-							genv.KasumiInventoryModules = kasumiInventoryModules
+							genv.YeagerInventoryModules = yeagerInventoryModules
 						end
 
-						local service = kasumiInventoryModules.Service
-						local config = kasumiInventoryModules.Config
-						local keys = kasumiInventoryModules.Keys
+						local service = yeagerInventoryModules.Service
+						local config = yeagerInventoryModules.Config
+						local keys = yeagerInventoryModules.Keys
 						local items = service:GetItems(keys.IS_OWNED)
 						local tbl5 = {}
 						local tbl6 = {}
 						local tbl7 = {}
 						local tbl8 = {}
-						local kasumiItemMetaCache2 = genv.KasumiItemMetaCache or {}
+						local yeagerItemMetaCache2 = genv.YeagerItemMetaCache or {}
 
-						genv.KasumiItemMetaCache = kasumiItemMetaCache2
+						genv.YeagerItemMetaCache = yeagerItemMetaCache2
 
 						local function fn16(arg3, arg4, arg5)
 							if not arg4 then
@@ -12998,7 +12998,7 @@ local function fn3(arg)
 
 						for _, v28 in v22(tbl9) do
 							if v28.Value then
-								local v29 = kasumiItemMetaCache2[v28.ItemId]
+								local v29 = yeagerItemMetaCache2[v28.ItemId]
 								local n13, n14, v30, v31, v32, v33, v34, tbl10, tbl11, name, n15
 
 								if not v29 then
@@ -13048,20 +13048,20 @@ local function fn3(arg)
 												price = nil
 												tbl12.Price = price
 												v29 = tbl12
-												kasumiItemMetaCache2[v28.ItemId] = v29
+												yeagerItemMetaCache2[v28.ItemId] = v29
 												return
 											end
 										else
 											price = nil
 											tbl12.Price = price
 											v29 = tbl12
-											kasumiItemMetaCache2[v28.ItemId] = v29
+											yeagerItemMetaCache2[v28.ItemId] = v29
 											return
 										end
 
 										tbl12.Price = price
 										v29 = tbl12
-										kasumiItemMetaCache2[v28.ItemId] = v29
+										yeagerItemMetaCache2[v28.ItemId] = v29
 									end
 
 									v35(fn17)
@@ -13167,12 +13167,12 @@ local function fn3(arg)
 					local v22, v23 = v21(fn15)
 
 					if v22 and type(v23) == "table" then
-						genv.KasumiInventoryCache = v23
+						genv.YeagerInventoryCache = v23
 						return v23.Items
 					end
 
-					if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.Items) == "table" then
-						local items = kasumiInventoryCache.Items
+					if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.Items) == "table" then
+						local items = yeagerInventoryCache.Items
 						if items then
 							return items
 						end
@@ -14063,7 +14063,7 @@ local function fn3(arg)
 				v, v22 = fn15(v21)
 				local n10 = n6 + n9
 				t1113.HopCheck = v22
-				t1113.HopApi = "https://kasumi-servers.kasumi-hub.workers.dev"
+				t1113.HopApi = "https://yeager-servers.yeager-hub.workers.dev"
 
 				local function serverStart()
 					local worldOrigin = workspace:FindFirstChild("_WorldOrigin")
@@ -14359,8 +14359,8 @@ local function fn3(arg)
 						v38 = pcall
 
 						fn17 = function()
-							if not isfolder("kasumi_hop_data") then
-								makefolder("kasumi_hop_data")
+							if not isfolder("yeager_hop_data") then
+								makefolder("yeager_hop_data")
 							end
 
 							writefile(v25, HttpService2:JSONEncode(tbl6))
@@ -14373,8 +14373,8 @@ local function fn3(arg)
 					v38 = pcall
 
 					fn17 = function()
-						if not isfolder("kasumi_hop_data") then
-							makefolder("kasumi_hop_data")
+						if not isfolder("yeager_hop_data") then
+							makefolder("yeager_hop_data")
 						end
 
 						writefile(v25, HttpService2:JSONEncode(tbl6))
@@ -14558,18 +14558,18 @@ local function fn3(arg)
 								continue
 							end
 
-							if not getgenv().KasumiMenuHopOpening then
+							if not getgenv().YeagerMenuHopOpening then
 								state = 2
 								continue
 							end
 
-							if not (tick() - getgenv().KasumiMenuHopOpening < 5) then
+							if not (tick() - getgenv().YeagerMenuHopOpening < 5) then
 								state = 2
 							else
 								return
 							end
 						elseif state == 2 then
-							getgenv().KasumiMenuHopOpening = tick()
+							getgenv().YeagerMenuHopOpening = tick()
 							state = 3
 						elseif state == 3 then
 							HttpService2 = game:GetService("HttpService")
@@ -16279,7 +16279,7 @@ local function fn3(arg)
 								local v49 = getrawmetatable(game)
 								local namecall = v49.__namecall
 								setreadonly(v49, false)
-								v49.__namecall = getgenv().KasumiOriginalNamecall
+								v49.__namecall = getgenv().YeagerOriginalNamecall
 								local ok
 
 								ok, result = pcall(function()
@@ -16300,18 +16300,18 @@ local function fn3(arg)
 									continue
 								end
 
-								if isfolder("kasumi_hop_data") then
+								if isfolder("yeager_hop_data") then
 									state = 7
 									continue
 								end
-								makefolder("kasumi_hop_data")
+								makefolder("yeager_hop_data")
 								state = 7
 							end
 						else
 							local v47
 
 							if state == 7 then
-								local str3 = "kasumi_hop_data" .. "\\" .. game:GetService("Players").LocalPlayer.Name
+								local str3 = "yeager_hop_data" .. "\\" .. game:GetService("Players").LocalPlayer.Name
 								local v48
 
 								if isfolder(str3) then
@@ -20034,7 +20034,7 @@ local function fn3(arg)
 										local v51 = getrawmetatable(game)
 										local namecall = v51.__namecall
 										setreadonly(v51, false)
-										v51.__namecall = getgenv().KasumiOriginalNamecall
+										v51.__namecall = getgenv().YeagerOriginalNamecall
 
 										local ok, result2 = pcall(function()
 											return fn(
@@ -20050,11 +20050,11 @@ local function fn3(arg)
 										end
 
 										if result2 then
-											if not isfolder("kasumi_hop_data") then
-												makefolder("kasumi_hop_data")
+											if not isfolder("yeager_hop_data") then
+												makefolder("yeager_hop_data")
 											end
 
-											local str3 = "kasumi_hop_data"
+											local str3 = "yeager_hop_data"
 												.. "\\"
 												.. game:GetService("Players").LocalPlayer.Name
 											local v52
@@ -20067,7 +20067,7 @@ local function fn3(arg)
 											end
 
 											v38 = result2:MakeWindow({
-												Title = "Kasumi Hub",
+												Title = "Yeager Hub",
 												SubTitle = "Menu Hop",
 												ScriptFolder = v52,
 											})
@@ -24373,8 +24373,8 @@ local function fn3(arg)
 local hookEnvironment = getgenv()
 local old, isRealExecutor = gg.__namecall, type(identifyexecutor)=="function" and tostring(identifyexecutor()):lower()=="real"
 if isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end
-if isRealExecutor or not getgenv().KasumiOriginalNamecall then
-    getgenv().KasumiOriginalNamecall = old
+if isRealExecutor or not getgenv().YeagerOriginalNamecall then
+    getgenv().YeagerOriginalNamecall = old
 end
 setreadonly(gg, false)
 local function handler(self, ...)
@@ -24723,8 +24723,8 @@ setreadonly(gg, true)
 						pcall(fn16, v28)
 					end
 
-					if getgenv().KasumiLowCpuConnection then
-						getgenv().KasumiLowCpuConnection:Disconnect()
+					if getgenv().YeagerLowCpuConnection then
+						getgenv().YeagerLowCpuConnection:Disconnect()
 					end
 
 					local descendantAdded = game.DescendantAdded
@@ -24733,7 +24733,7 @@ setreadonly(gg, true)
 						task.defer(pcall, fn16, arg2)
 					end
 
-					getgenv().KasumiLowCpuConnection = descendantAdded:Connect(fn17)
+					getgenv().YeagerLowCpuConnection = descendantAdded:Connect(fn17)
 					local v28, v29, v30 = ipairs(Lighting_:GetChildren())
 					local v31 = __geniter(v28, v29, v30)
 
@@ -25676,10 +25676,10 @@ setreadonly(gg, true)
 			do
 				local function fn15(arg2)
 					GetInventory()
-					local kasumiInventoryCache = getgenv().KasumiInventoryCache
+					local yeagerInventoryCache = getgenv().YeagerInventoryCache
 
-					if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.ByType) == "table" then
-						local v20 = kasumiInventoryCache.ByType[arg2]
+					if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.ByType) == "table" then
+						local v20 = yeagerInventoryCache.ByType[arg2]
 						if v20 then
 							return v20
 						end
@@ -25696,10 +25696,10 @@ setreadonly(gg, true)
 					return true
 				end
 				GetInventory()
-				local kasumiInventoryCache = getgenv().KasumiInventoryCache
+				local yeagerInventoryCache = getgenv().YeagerInventoryCache
 
-				if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.ByName) == "table" then
-					local flag7 = kasumiInventoryCache.ByName[arg2] ~= nil
+				if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.ByName) == "table" then
+					local flag7 = yeagerInventoryCache.ByName[arg2] ~= nil
 					if flag7 then
 						return flag7
 					end
@@ -25710,10 +25710,10 @@ setreadonly(gg, true)
 
 			GetM = function(arg2)
 				GetInventory()
-				local kasumiInventoryCache = getgenv().KasumiInventoryCache
+				local yeagerInventoryCache = getgenv().YeagerInventoryCache
 
-				if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.Materials) == "table" then
-					local num = tonumber(kasumiInventoryCache.Materials[arg2])
+				if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.Materials) == "table" then
+					local num = tonumber(yeagerInventoryCache.Materials[arg2])
 					if num then
 						return num
 					end
@@ -26045,7 +26045,7 @@ setreadonly(gg, true)
 			t1113.Display = t1113.v21.Display
 			t1113.BindableEvent = Instance.new("BindableEvent")
 			local bindableEvent = t1113.BindableEvent
-			getgenv().KasumiRawNotice = bindableEvent
+			getgenv().YeagerRawNotice = bindableEvent
 
 			t1113.v21.Display = function(arg2, ...)
 				if type(arg2.Text) == "string" then
@@ -33500,10 +33500,10 @@ setreadonly(gg, true)
 						return nil
 					end
 
-					local kasumiInventoryCache = getgenv().KasumiInventoryCache
-					local shadowSovereign = type(kasumiInventoryCache) == "table"
-						and type(kasumiInventoryCache.ByName) == "table"
-						and kasumiInventoryCache.ByName["Shadow Sovereign"]
+					local yeagerInventoryCache = getgenv().YeagerInventoryCache
+					local shadowSovereign = type(yeagerInventoryCache) == "table"
+						and type(yeagerInventoryCache.ByName) == "table"
+						and yeagerInventoryCache.ByName["Shadow Sovereign"]
 					local flag7
 
 					if type(shadowSovereign) ~= "table" then
@@ -45545,7 +45545,7 @@ setreadonly(gg, true)
 			t11["Tự Động Đổi"] = "Automatically trade"
 			t11["Đổi vật phẩm"] = "Exchange items"
 			t11["Nói chuyện"] = "Talk"
-			t11["Copy config. Dán vào executor trước khi chạy Kasumi Hub."] =
+			t11["Copy config. Dán vào executor trước khi chạy Yeager Hub."] =
 				"Copy your config. Paste it into the executor before running RealKid."
 			t11["Xóa toàn bộ cài đặt đã lưu trước đó"] = "Delete all previously saved settings"
 			t11["Tự động xóa lava"] = "Automatically remove lava"
@@ -45761,10 +45761,10 @@ setreadonly(gg, true)
 					name = "UnknownPlayer"
 				end
 
-				local str3 = "KasumiHub/save2" .. "/" .. name .. ".json"
+				local str3 = "YeagerHub/save2" .. "/" .. name .. ".json"
 
-				if isfolder and not isfolder("KasumiHub/save2") then
-					makefolder("KasumiHub/save2")
+				if isfolder and not isfolder("YeagerHub/save2") then
+					makefolder("YeagerHub/save2")
 				end
 
 				if isfile and isfile(str3) then
@@ -45790,14 +45790,14 @@ setreadonly(gg, true)
 					end
 				end
 
-				t1113.KasumiConfig = getgenv().KasumiConfig
+				t1113.YeagerConfig = getgenv().YeagerConfig
 
-				if type(t1113.KasumiConfig) == "table" then
-					for v41, v42 in pairs(t1113.KasumiConfig) do
+				if type(t1113.YeagerConfig) == "table" then
+					for v41, v42 in pairs(t1113.YeagerConfig) do
 						getgenv().Flags[v41] = v42
 					end
 
-					getgenv().KasumiConfig = nil
+					getgenv().YeagerConfig = nil
 
 					if writefile then
 						writefile(str3, HttpService:JSONEncode(getgenv().Flags))
@@ -46115,7 +46115,7 @@ setreadonly(gg, true)
 			end
 
 			Window = lua:CreateWindow({
-				Name = "Kasumi Hub",
+				Name = "Yeager Hub",
 				Subtitle = "Blox Fruits",
 				Theme = "Ice",
 				ToggleKey = Enum.KeyCode.LeftControl,
@@ -46142,12 +46142,12 @@ setreadonly(gg, true)
 							if v41.Name ~= "ParagraphBody" then
 								break
 							end
-							local attribute = v41.Parent:GetAttribute("KasumiParagraphText") or v41.Text
-							v41.Parent:SetAttribute("KasumiParagraphText", attribute)
+							local attribute = v41.Parent:GetAttribute("YeagerParagraphText") or v41.Text
+							v41.Parent:SetAttribute("YeagerParagraphText", attribute)
 							v42 = t1113.fn15(attribute)
 						else
-							local attribute = v41:GetAttribute("KasumiDescription") or v41.Text
-							v41:SetAttribute("KasumiDescription", attribute)
+							local attribute = v41:GetAttribute("YeagerDescription") or v41.Text
+							v41:SetAttribute("YeagerDescription", attribute)
 							v42 = fn9(attribute)
 						end
 
@@ -46164,7 +46164,7 @@ setreadonly(gg, true)
 			end
 
 			fn11 = function(arg2, arg3)
-				arg2.Instance:SetAttribute("KasumiParagraphText", arg3)
+				arg2.Instance:SetAttribute("YeagerParagraphText", arg3)
 				local set = arg2.Set
 				local v36 = table.pack(t1113.fn15(arg3))
 				table.unpack(v36, 1, v36.n)
@@ -46211,14 +46211,14 @@ setreadonly(gg, true)
 			local v37 = Window:AddTab({ Name = "Discord", Icon = "ⓘ" })
 
 			v37:AddParagraph({
-				Title = "Kasumi | Community",
+				Title = "Yeager | Community",
 				Text = "Join our discord community to receive information about the next update",
 			})
 
 			v37:Button({
 				Name = "Copy Link Discord",
 				Callback = function()
-					setclipboard("https://discord.gg/kasumi")
+					setclipboard("https://discord.gg/yeager")
 					Window:Notify({ Title = "Thành Công", Text = fn9("Đã chép link Discord!"), Duration = 3 })
 				end,
 			})
@@ -47370,7 +47370,7 @@ setreadonly(gg, true)
 			end
 		end)
 
-		t1113.Gacha = { File = "KasumiHub/gacha_" .. plr.UserId .. ".json", Saved = {}, Retry = {}, Far = 0 }
+		t1113.Gacha = { File = "YeagerHub/gacha_" .. plr.UserId .. ".json", Saved = {}, Retry = {}, Far = 0 }
 
 		pcall(function()
 			local data = game:GetService("HttpService"):JSONDecode(readfile(t1113.Gacha.File))
@@ -48634,7 +48634,7 @@ setreadonly(gg, true)
 			if v23 then
 				json = flag7
 			else
-				json = t1113.NextServer("kasumi_hop_data/visited.json", arg2)
+				json = t1113.NextServer("yeager_hop_data/visited.json", arg2)
 			end
 
 			if not json then
@@ -48648,7 +48648,7 @@ setreadonly(gg, true)
 			)
 		end
 
-		t1113.FindFile = "kasumi_hop_data/find.json"
+		t1113.FindFile = "yeager_hop_data/find.json"
 
 		t1113.StopFind = function()
 			t1113.FindRun = nil
@@ -48677,8 +48677,8 @@ setreadonly(gg, true)
 						local v28 = pcall
 
 						local function fn16()
-							if not isfolder("kasumi_hop_data") then
-								makefolder("kasumi_hop_data")
+							if not isfolder("yeager_hop_data") then
+								makefolder("yeager_hop_data")
 							end
 
 							writefile(t1113.FindFile, HttpService2:JSONEncode({ event = v23, untilAt = n9 }))
@@ -48695,8 +48695,8 @@ setreadonly(gg, true)
 						local v28 = pcall
 
 						local function fn16()
-							if not isfolder("kasumi_hop_data") then
-								makefolder("kasumi_hop_data")
+							if not isfolder("yeager_hop_data") then
+								makefolder("yeager_hop_data")
 							end
 
 							writefile(t1113.FindFile, HttpService2:JSONEncode({ event = v23, untilAt = n9 }))
@@ -54376,7 +54376,7 @@ setreadonly(gg, true)
 															v37 = getrawmetatable(game)
 															namecall = v37.__namecall
 															setreadonly(v37, false)
-															v37.__namecall = getgenv().KasumiOriginalNamecall
+															v37.__namecall = getgenv().YeagerOriginalNamecall
 
 															setreadonly(v37, true)
 														else
@@ -54480,7 +54480,7 @@ setreadonly(gg, true)
 
 														if
 															v37
-															and v37.__namecall == getgenv().KasumiOriginalNamecall
+															and v37.__namecall == getgenv().YeagerOriginalNamecall
 														then
 															setreadonly(v37, false)
 															v37.__namecall = namecall
@@ -54534,7 +54534,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().KasumiOriginalNamecall
+													v37.__namecall = getgenv().YeagerOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54618,7 +54618,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -54764,7 +54764,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().KasumiOriginalNamecall
+													v37.__namecall = getgenv().YeagerOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54848,7 +54848,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -54896,7 +54896,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().KasumiOriginalNamecall
+													v37.__namecall = getgenv().YeagerOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54980,7 +54980,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -55026,7 +55026,7 @@ setreadonly(gg, true)
 												v37 = getrawmetatable(game)
 												namecall = v37.__namecall
 												setreadonly(v37, false)
-												v37.__namecall = getgenv().KasumiOriginalNamecall
+												v37.__namecall = getgenv().YeagerOriginalNamecall
 
 												setreadonly(v37, true)
 											else
@@ -55110,7 +55110,7 @@ setreadonly(gg, true)
 
 											v44(fn18)
 
-											if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
+											if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
 												setreadonly(v37, false)
 												v37.__namecall = namecall
 												setreadonly(v37, true)
@@ -84421,7 +84421,7 @@ setreadonly(gg, true)
 
 		fn12 = function(arg2)
 			local itemId = arg2.ItemId
-			return getgenv().KasumiInventoryModules.Config.match(itemId):unwrap().Quality
+			return getgenv().YeagerInventoryModules.Config.match(itemId):unwrap().Quality
 		end
 
 		t1113.fn38 = function()
@@ -91731,7 +91731,7 @@ setreadonly(gg, true)
 												if exitTo == 1 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91743,7 +91743,7 @@ setreadonly(gg, true)
 												elseif exitTo == 2 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91755,7 +91755,7 @@ setreadonly(gg, true)
 												elseif exitTo == 3 then
 													if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91767,7 +91767,7 @@ setreadonly(gg, true)
 												elseif n19 == 0 then
 													if _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91780,7 +91780,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -91793,7 +91793,7 @@ setreadonly(gg, true)
 										elseif n18 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Kasumi Hub",
+													Title = "Yeager Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -92239,7 +92239,7 @@ setreadonly(gg, true)
 											if exitTo == 1 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92251,7 +92251,7 @@ setreadonly(gg, true)
 											elseif exitTo == 2 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92263,7 +92263,7 @@ setreadonly(gg, true)
 											elseif exitTo == 3 then
 												if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92275,7 +92275,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92288,7 +92288,7 @@ setreadonly(gg, true)
 										elseif n19 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Kasumi Hub",
+													Title = "Yeager Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -92301,7 +92301,7 @@ setreadonly(gg, true)
 									elseif n18 == 0 then
 										if _G.AutoHopBerry and _G.AutoBerry then
 											Window:Notify({
-												Title = "Kasumi Hub",
+												Title = "Yeager Hub",
 												Text = fn9("Đang hop server tìm berry"),
 												Image = "rbxassetid://109312391453397",
 												Duration = 5,
@@ -92798,7 +92798,7 @@ setreadonly(gg, true)
 															if exitTo == 1 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92810,7 +92810,7 @@ setreadonly(gg, true)
 															elseif exitTo == 2 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92822,7 +92822,7 @@ setreadonly(gg, true)
 															elseif exitTo == 3 then
 																if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92834,7 +92834,7 @@ setreadonly(gg, true)
 															elseif n19 == 0 then
 																if _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92847,7 +92847,7 @@ setreadonly(gg, true)
 														elseif n19 == 0 then
 															if _G.AutoHopBerry and _G.AutoBerry then
 																Window:Notify({
-																	Title = "Kasumi Hub",
+																	Title = "Yeager Hub",
 																	Text = fn9("Đang hop server tìm berry"),
 																	Image = "rbxassetid://109312391453397",
 																	Duration = 5,
@@ -92860,7 +92860,7 @@ setreadonly(gg, true)
 													elseif n18 == 0 then
 														if _G.AutoHopBerry and _G.AutoBerry then
 															Window:Notify({
-																Title = "Kasumi Hub",
+																Title = "Yeager Hub",
 																Text = fn9("Đang hop server tìm berry"),
 																Image = "rbxassetid://109312391453397",
 																Duration = 5,
@@ -97174,7 +97174,7 @@ setreadonly(gg, true)
 																humanoid:UnequipTools()
 																task.wait(0.2)
 																local str3 = ""
-																local event = getgenv().KasumiRawNotice.Event
+																local event = getgenv().YeagerRawNotice.Event
 																local connect = event.Connect
 
 																local function fn16(arg2)
@@ -99751,7 +99751,7 @@ setreadonly(gg, true)
 						if v26 then
 							return not v26
 						end
-						return type(getgenv().KasumiInventoryCache) == "table"
+						return type(getgenv().YeagerInventoryCache) == "table"
 					end
 				end
 			end
@@ -100673,7 +100673,7 @@ setreadonly(gg, true)
 
 		t1113.Toggle69(v9, t1113.v274)
 		local screenGui = Instance.new("ScreenGui")
-		screenGui.Name = "KasumiPvPAimCircle"
+		screenGui.Name = "YeagerPvPAimCircle"
 		screenGui.IgnoreGuiInset = true
 		screenGui.ResetOnSpawn = false
 		screenGui.DisplayOrder = 100
@@ -102256,7 +102256,7 @@ setreadonly(gg, true)
 				if _G.SlapDodgeState.SavedNamecall then
 					local v24 = getrawmetatable(game)
 
-					if v24.__namecall == getgenv().KasumiOriginalNamecall then
+					if v24.__namecall == getgenv().YeagerOriginalNamecall then
 						setreadonly(v24, false)
 						v24.__namecall = _G.SlapDodgeState.SavedNamecall
 						setreadonly(v24, true)
@@ -102374,7 +102374,7 @@ setreadonly(gg, true)
 										if autoSlapDodge then
 											if fishSlapMinigame then
 												if not fishSlapMinigame.Enabled then
-													if v19.__namecall == getgenv().KasumiOriginalNamecall then
+													if v19.__namecall == getgenv().YeagerOriginalNamecall then
 														setreadonly(v19, false)
 														v19.__namecall = slapDodgeState.SavedNamecall
 														v20 = setreadonly
@@ -102385,7 +102385,7 @@ setreadonly(gg, true)
 													slapDodgeState.SavedNamecall = nil
 												end
 											else
-												if v19.__namecall == getgenv().KasumiOriginalNamecall then
+												if v19.__namecall == getgenv().YeagerOriginalNamecall then
 													setreadonly(v19, false)
 													v19.__namecall = slapDodgeState.SavedNamecall
 													v20 = setreadonly
@@ -102396,7 +102396,7 @@ setreadonly(gg, true)
 												slapDodgeState.SavedNamecall = nil
 											end
 										else
-											if v19.__namecall == getgenv().KasumiOriginalNamecall then
+											if v19.__namecall == getgenv().YeagerOriginalNamecall then
 												setreadonly(v19, false)
 												v19.__namecall = slapDodgeState.SavedNamecall
 												v20 = setreadonly
@@ -102410,7 +102410,7 @@ setreadonly(gg, true)
 								else
 									slapDodgeState.SavedNamecall = v19.__namecall
 									setreadonly(v19, false)
-									v19.__namecall = getgenv().KasumiOriginalNamecall
+									v19.__namecall = getgenv().YeagerOriginalNamecall
 									setreadonly(v19, true)
 								end
 							elseif slapDodgeState.SavedNamecall then
@@ -102419,7 +102419,7 @@ setreadonly(gg, true)
 								if autoSlapDodge then
 									if fishSlapMinigame then
 										if not fishSlapMinigame.Enabled then
-											if v19.__namecall == getgenv().KasumiOriginalNamecall then
+											if v19.__namecall == getgenv().YeagerOriginalNamecall then
 												setreadonly(v19, false)
 												v19.__namecall = slapDodgeState.SavedNamecall
 												v20 = setreadonly
@@ -102430,7 +102430,7 @@ setreadonly(gg, true)
 											slapDodgeState.SavedNamecall = nil
 										end
 									else
-										if v19.__namecall == getgenv().KasumiOriginalNamecall then
+										if v19.__namecall == getgenv().YeagerOriginalNamecall then
 											setreadonly(v19, false)
 											v19.__namecall = slapDodgeState.SavedNamecall
 											v20 = setreadonly
@@ -102441,7 +102441,7 @@ setreadonly(gg, true)
 										slapDodgeState.SavedNamecall = nil
 									end
 								else
-									if v19.__namecall == getgenv().KasumiOriginalNamecall then
+									if v19.__namecall == getgenv().YeagerOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102458,7 +102458,7 @@ setreadonly(gg, true)
 							if autoSlapDodge then
 								if fishSlapMinigame then
 									if not fishSlapMinigame.Enabled then
-										if v19.__namecall == getgenv().KasumiOriginalNamecall then
+										if v19.__namecall == getgenv().YeagerOriginalNamecall then
 											setreadonly(v19, false)
 											v19.__namecall = slapDodgeState.SavedNamecall
 											v20 = setreadonly
@@ -102469,7 +102469,7 @@ setreadonly(gg, true)
 										slapDodgeState.SavedNamecall = nil
 									end
 								else
-									if v19.__namecall == getgenv().KasumiOriginalNamecall then
+									if v19.__namecall == getgenv().YeagerOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102480,7 +102480,7 @@ setreadonly(gg, true)
 									slapDodgeState.SavedNamecall = nil
 								end
 							else
-								if v19.__namecall == getgenv().KasumiOriginalNamecall then
+								if v19.__namecall == getgenv().YeagerOriginalNamecall then
 									setreadonly(v19, false)
 									v19.__namecall = slapDodgeState.SavedNamecall
 									v20 = setreadonly
@@ -102495,7 +102495,7 @@ setreadonly(gg, true)
 						if _G.Auto_Slap_Dodge then
 							if fishSlapMinigame then
 								if not fishSlapMinigame.Enabled then
-									if v19.__namecall == getgenv().KasumiOriginalNamecall then
+									if v19.__namecall == getgenv().YeagerOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102506,7 +102506,7 @@ setreadonly(gg, true)
 									slapDodgeState.SavedNamecall = nil
 								end
 							else
-								if v19.__namecall == getgenv().KasumiOriginalNamecall then
+								if v19.__namecall == getgenv().YeagerOriginalNamecall then
 									setreadonly(v19, false)
 									v19.__namecall = slapDodgeState.SavedNamecall
 									v20 = setreadonly
@@ -102517,7 +102517,7 @@ setreadonly(gg, true)
 								slapDodgeState.SavedNamecall = nil
 							end
 						else
-							if v19.__namecall == getgenv().KasumiOriginalNamecall then
+							if v19.__namecall == getgenv().YeagerOriginalNamecall then
 								setreadonly(v19, false)
 								v19.__namecall = slapDodgeState.SavedNamecall
 								v20 = setreadonly
@@ -103934,7 +103934,7 @@ setreadonly(gg, true)
 								end
 							else
 								billboardGui = Instance.new("BillboardGui")
-								billboardGui.Name = "KASUMI_" .. v19
+								billboardGui.Name = "YEAGER_" .. v19
 								billboardGui.Adornee = v20
 								billboardGui.AlwaysOnTop = true
 								billboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
@@ -103985,7 +103985,7 @@ setreadonly(gg, true)
 							end
 						else
 							billboardGui = Instance.new("BillboardGui")
-							billboardGui.Name = "KASUMI_" .. v19
+							billboardGui.Name = "YEAGER_" .. v19
 							billboardGui.Adornee = v20
 							billboardGui.AlwaysOnTop = true
 							billboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
@@ -104750,7 +104750,7 @@ setreadonly(gg, true)
 											end
 										else
 											part2 = Instance.new("Part")
-											part2.Name = "KASUMI_Npc_" .. v22
+											part2.Name = "YEAGER_Npc_" .. v22
 											part2.Size = Vector3.one
 											part2.Transparency = 1
 											part2.Anchored = true
@@ -104766,7 +104766,7 @@ setreadonly(gg, true)
 										end
 									else
 										part2 = Instance.new("Part")
-										part2.Name = "KASUMI_Npc_" .. v22
+										part2.Name = "YEAGER_Npc_" .. v22
 										part2.Size = Vector3.one
 										part2.Transparency = 1
 										part2.Anchored = true
@@ -105121,7 +105121,7 @@ setreadonly(gg, true)
 										end
 									else
 										part2 = Instance.new("Part")
-										part2.Name = "KASUMI_Npc_" .. v22
+										part2.Name = "YEAGER_Npc_" .. v22
 										part2.Size = Vector3.one
 										part2.Transparency = 1
 										part2.Anchored = true
@@ -105137,7 +105137,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "KASUMI_Npc_" .. v22
+									part2.Name = "YEAGER_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105365,7 +105365,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "KASUMI_Npc_" .. v22
+									part2.Name = "YEAGER_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105381,7 +105381,7 @@ setreadonly(gg, true)
 								end
 							else
 								part2 = Instance.new("Part")
-								part2.Name = "KASUMI_Npc_" .. v22
+								part2.Name = "YEAGER_Npc_" .. v22
 								part2.Size = Vector3.one
 								part2.Transparency = 1
 								part2.Anchored = true
@@ -105644,7 +105644,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "KASUMI_Npc_" .. v22
+									part2.Name = "YEAGER_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105660,7 +105660,7 @@ setreadonly(gg, true)
 								end
 							else
 								part2 = Instance.new("Part")
-								part2.Name = "KASUMI_Npc_" .. v22
+								part2.Name = "YEAGER_Npc_" .. v22
 								part2.Size = Vector3.one
 								part2.Transparency = 1
 								part2.Anchored = true
@@ -107394,7 +107394,7 @@ setreadonly(gg, true)
 				local v29 = v7:AddParagraph({ Title = "CDK Status", Text = "Đang kiểm tra..." })
 
 				v29.Refresh = function(arg2)
-					if arg2.Instance:GetAttribute("KasumiParagraphText") ~= "Đã có Cursed Dual Katana." then
+					if arg2.Instance:GetAttribute("YeagerParagraphText") ~= "Đã có Cursed Dual Katana." then
 						local str3
 
 						if _G.AutoCDKFully then
@@ -130180,8 +130180,8 @@ setreadonly(gg, true)
 
 			tbl5.Callback = function(autoLairHop)
 				if not autoLairHop and _G.AutoLairHop then
-					getgenv().KasumiLairStop = nil
-					pcall(delfile, "kasumi_hop_data/lair_hop.json")
+					getgenv().YeagerLairStop = nil
+					pcall(delfile, "yeager_hop_data/lair_hop.json")
 				end
 
 				_G.AutoLairHop = autoLairHop
@@ -130310,7 +130310,7 @@ setreadonly(gg, true)
 											else
 												jobId = game.JobId
 
-												if getgenv().KasumiLairStop ~= jobId then
+												if getgenv().YeagerLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
 													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
@@ -130326,7 +130326,7 @@ setreadonly(gg, true)
 
 													fn19 = function()
 														writefile(
-															"kasumi_hop_data/lair_hop.json",
+															"yeager_hop_data/lair_hop.json",
 															game:GetService("HttpService")
 																:JSONEncode({ at = os.time(), count = 0 })
 														)
@@ -130354,7 +130354,7 @@ setreadonly(gg, true)
 											else
 												jobId = game.JobId
 
-												if getgenv().KasumiLairStop ~= jobId then
+												if getgenv().YeagerLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
 													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
@@ -130370,7 +130370,7 @@ setreadonly(gg, true)
 
 													fn19 = function()
 														writefile(
-															"kasumi_hop_data/lair_hop.json",
+															"yeager_hop_data/lair_hop.json",
 															game:GetService("HttpService")
 																:JSONEncode({ at = os.time(), count = 0 })
 														)
@@ -152610,7 +152610,7 @@ setreadonly(gg, true)
 							_L.s6_76 = function(arg2)
 								local v60 = nil
 								local flag6 = false
-								local event = getgenv().KasumiRawNotice.Event
+								local event = getgenv().YeagerRawNotice.Event
 								local v61 = event
 								local connect = event.Connect
 
@@ -153787,12 +153787,12 @@ setreadonly(gg, true)
 										and not GetIn("Rainbow Saviour")
 									then
 										local v60 = type
-										local kasumiInventoryCache = getgenv().KasumiInventoryCache
+										local yeagerInventoryCache = getgenv().YeagerInventoryCache
 
-										if v60(kasumiInventoryCache) == "table" then
+										if v60(yeagerInventoryCache) == "table" then
 											local v61 = Window
 
-											if not kasumiInventoryCache then
+											if not yeagerInventoryCache then
 												tbl16.v476 = false
 												tbl16.v478 = false
 												return
@@ -162593,7 +162593,7 @@ setreadonly(gg, true)
 					lua.Controls.AutoCraftItemSharkAnchor:Set(false)
 
 					Window:Notify({
-						Title = "Kasumi Hub Craft",
+						Title = "Yeager Hub Craft",
 						Text = fn9("Đã có Shark Anchor hoặc Monster Magnet. Đã dừng tự chế."),
 						Duration = 5,
 					})
@@ -171651,25 +171651,25 @@ setreadonly(gg, true)
 		t1113.v616 = v20
 		t1113.Dropdown35(v19, t1113.v616)
 		local button = v19.Button
-		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Kasumi Hub." }
+		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Yeager Hub." }
 
 		local function callback()
-			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"):format(
+			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().YeagerConfig=h:JSONDecode(j)"):format(
 				"HttpService",
 				"Players",
 				HttpService:JSONEncode(getgenv().Flags),
-				"KasumiHub",
-				"KasumiHub",
-				"KasumiHub/save2",
-				"KasumiHub/save2",
-				"KasumiHub/save2/",
+				"YeagerHub",
+				"YeagerHub",
+				"YeagerHub/save2",
+				"YeagerHub/save2",
+				"YeagerHub/save2/",
 				".json"
 			)
 			setclipboard(str3)
 			local notify = Window.Notify
 			local tbl6 = { Title = "Thành Công" }
 
-			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Kasumi Hub.")
+			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Yeager Hub.")
 			tbl6.Duration = 5
 			notify(Window, tbl6)
 		end
@@ -171683,7 +171683,7 @@ setreadonly(gg, true)
 		local tbl5 = { Name = "Reset Config", Desc = "Xóa toàn bộ cài đặt đã lưu trước đó" }
 
 		local function callback()
-			local str3 = "KasumiHub/save2" .. "/" .. game:GetService("Players").LocalPlayer.Name .. ".json"
+			local str3 = "YeagerHub/save2" .. "/" .. game:GetService("Players").LocalPlayer.Name .. ".json"
 
 			if isfile and isfile(str3) then
 				delfile(str3)
@@ -171901,15 +171901,15 @@ setreadonly(gg, true)
 							return 200
 						end
 
-						local kasumiInventoryModules = getgenv().KasumiInventoryModules
+						local yeagerInventoryModules = getgenv().YeagerInventoryModules
 						local v34 = pcall
 
 						local function fn18()
 							local n15
 
 							if
-								kasumiInventoryModules.Service:ReadItem(
-									kasumiInventoryModules.Keys.IS_EQUIPPED,
+								yeagerInventoryModules.Service:ReadItem(
+									yeagerInventoryModules.Keys.IS_EQUIPPED,
 									v27.ItemId,
 									v27.NetworkedUID
 								) ~= true
@@ -171920,10 +171920,10 @@ setreadonly(gg, true)
 								n15 = now + 2
 
 								while true do
-									local service = kasumiInventoryModules.Service
+									local service = yeagerInventoryModules.Service
 									local v35 = service
 									local readItem = service.ReadItem
-									local isEquipped = kasumiInventoryModules.Keys.IS_EQUIPPED
+									local isEquipped = yeagerInventoryModules.Keys.IS_EQUIPPED
 
 									if readItem(v35, isEquipped, v27.ItemId, v27.NetworkedUID) ~= true then
 										if getgenv().Flags.TweenSpeedV4 ~= v21 then
@@ -171944,8 +171944,8 @@ setreadonly(gg, true)
 								n15 = now + 2
 
 								if
-									kasumiInventoryModules.Service:ReadItem(
-										kasumiInventoryModules.Keys.IS_EQUIPPED,
+									yeagerInventoryModules.Service:ReadItem(
+										yeagerInventoryModules.Keys.IS_EQUIPPED,
 										v27.ItemId,
 										v27.NetworkedUID
 									) ~= true
@@ -171962,8 +171962,8 @@ setreadonly(gg, true)
 
 									while true do
 										if
-											kasumiInventoryModules.Service:ReadItem(
-												kasumiInventoryModules.Keys.IS_EQUIPPED,
+											yeagerInventoryModules.Service:ReadItem(
+												yeagerInventoryModules.Keys.IS_EQUIPPED,
 												v27.ItemId,
 												v27.NetworkedUID
 											) ~= true
@@ -172825,12 +172825,12 @@ setreadonly(gg, true)
 		if v23 and discordWebhookURL then
 			if discordWebhookURL ~= "" then
 				local tbl5 = {
-					username = "Kasumi Hub",
+					username = "Yeager Hub",
 					avatar_url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
 				}
 
 				local embeds = {}
-				local tbl6 = { title = v22 or "Kasumi Hub Notification", color = 39423 }
+				local tbl6 = { title = v22 or "Yeager Hub Notification", color = 39423 }
 
 				tbl6.thumbnail = {
 					url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
@@ -172862,7 +172862,7 @@ setreadonly(gg, true)
 				end
 
 				tbl6.fields = fields
-				tbl6.footer = { text = "Kasumi Hub" }
+				tbl6.footer = { text = "Yeager Hub" }
 				tbl6.timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
 				embeds[1] = tbl6
 				tbl5.embeds = embeds
@@ -172961,7 +172961,7 @@ setreadonly(gg, true)
 					return fn13(
 						"🍎 Đã cất trái: " .. arg2 .. "\nĐộ hiếm: " .. rarity,
 						nil,
-						"Kasumi Hub • Trái đã cất"
+						"Yeager Hub • Trái đã cất"
 					)
 				end
 			end
@@ -173452,7 +173452,7 @@ setreadonly(gg, true)
 			tbl10[5] = tbl15
 			tbl10[6] = tbl16
 			tbl10[7] = tbl17
-			return fn13(nil, tbl10, "Kasumi Hub • Báo cáo tài khoản")
+			return fn13(nil, tbl10, "Yeager Hub • Báo cáo tài khoản")
 		end
 
 		local n9 = 0
@@ -178259,7 +178259,7 @@ setreadonly(gg, true)
 
 	Window:Notify({
 		Title = "Script Đã Tải Xong",
-		Text = fn9("Thank For Used Kasumi Hub"),
+		Text = fn9("Thank For Used Yeager Hub"),
 		Image = "rbxassetid://109312391453397",
 		Duration = 5,
 	})
@@ -178286,10 +178286,10 @@ local function fn4(arg)
 		return 119722221
 	end
 
-	if getgenv().KasumiHubRunning ~= true then
+	if getgenv().YeagerHubRunning ~= true then
 		local jobId = game.JobId
 
-		if getgenv().KasumiHubRunning ~= jobId then
+		if getgenv().YeagerHubRunning ~= jobId then
 			local v4 = bit32.bxor(v2, 331859107)
 			if fn3(v4) + 384627765 ~= 394459804 then
 				return 119722221
@@ -178297,11 +178297,11 @@ local function fn4(arg)
 			return 119722221
 		end
 
-		print("[Kasumi Hub] Script is already running")
+		print("[Yeager Hub] Script is already running")
 		return 119722221
 	end
 
-	print("[Kasumi Hub] Script is already running")
+	print("[Yeager Hub] Script is already running")
 	return 119722221
 end
 
