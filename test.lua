@@ -1672,9 +1672,9 @@ local str = string.format(
 getgenv().KasumiFromQueue = true
 if type(isfile) == "function" and type(readfile) == "function" and isfile(f) then
 	local fn, err = loadstring(readfile(f))
-	if fn then fn() else warn("[KasumiHub] File da luu bi loi: " .. tostring(err)) end
+	if fn then fn() else warn("[YeagerHub] File da luu bi loi: " .. tostring(err)) end
 else
-	warn("[KasumiHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
+	warn("[YeagerHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
 end]],
 	"kasumi_hub.lua"
 )
@@ -5939,7 +5939,7 @@ local function fn3(arg)
 								end
 
 								v29 = result:MakeWindow({
-									Title = "Kasumi Hub",
+									Title = "Yeager Hub",
 									SubTitle = "Menu Hop",
 									ScriptFolder = v48,
 								})
@@ -9684,7 +9684,7 @@ local function fn3(arg)
 											end
 
 											v38 = result2:MakeWindow({
-												Title = "Kasumi Hub",
+												Title = "Yeager Hub",
 												SubTitle = "Menu Hop",
 												ScriptFolder = v52,
 											})
@@ -35162,7 +35162,7 @@ setreadonly(gg, true)
 			t11["Tự Động Đổi"] = "Automatically trade"
 			t11["Đổi vật phẩm"] = "Exchange items"
 			t11["Nói chuyện"] = "Talk"
-			t11["Copy config. Dán vào executor trước khi chạy Kasumi Hub."] =
+			t11["Copy config. Dán vào executor trước khi chạy Yeager Hub."] =
 				"Copy your config. Paste it into the executor before running RealKid."
 			t11["Xóa toàn bộ cài đặt đã lưu trước đó"] = "Delete all previously saved settings"
 			t11["Tự động xóa lava"] = "Automatically remove lava"
@@ -35732,7 +35732,7 @@ setreadonly(gg, true)
 			end
 
 			Window = lua:CreateWindow({
-				Name = "Kasumi Hub",
+				Name = "Yeager Hub",
 				Subtitle = "Blox Fruits",
 				Theme = "Ice",
 				ToggleKey = Enum.KeyCode.LeftControl,
@@ -35828,7 +35828,7 @@ setreadonly(gg, true)
 			local v37 = Window:AddTab({ Name = "Discord", Icon = "ⓘ" })
 
 			v37:AddParagraph({
-				Title = "Kasumi | Community",
+				Title = "Yeager | Community",
 				Text = "Join our discord community to receive information about the next update",
 			})
 
@@ -81348,7 +81348,7 @@ setreadonly(gg, true)
 												if exitTo == 1 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -81360,7 +81360,7 @@ setreadonly(gg, true)
 												elseif exitTo == 2 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -81372,7 +81372,7 @@ setreadonly(gg, true)
 												elseif exitTo == 3 then
 													if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -81384,7 +81384,7 @@ setreadonly(gg, true)
 												elseif n19 == 0 then
 													if _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Kasumi Hub",
+															Title = "Yeager Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -81397,7 +81397,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -81410,7 +81410,7 @@ setreadonly(gg, true)
 										elseif n18 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Kasumi Hub",
+													Title = "Yeager Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -81856,7 +81856,7 @@ setreadonly(gg, true)
 											if exitTo == 1 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -81868,7 +81868,7 @@ setreadonly(gg, true)
 											elseif exitTo == 2 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -81880,7 +81880,7 @@ setreadonly(gg, true)
 											elseif exitTo == 3 then
 												if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -81892,7 +81892,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Kasumi Hub",
+														Title = "Yeager Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -81905,7 +81905,7 @@ setreadonly(gg, true)
 										elseif n19 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Kasumi Hub",
+													Title = "Yeager Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -81918,7 +81918,7 @@ setreadonly(gg, true)
 									elseif n18 == 0 then
 										if _G.AutoHopBerry and _G.AutoBerry then
 											Window:Notify({
-												Title = "Kasumi Hub",
+												Title = "Yeager Hub",
 												Text = fn9("Đang hop server tìm berry"),
 												Image = "rbxassetid://109312391453397",
 												Duration = 5,
@@ -82415,7 +82415,7 @@ setreadonly(gg, true)
 															if exitTo == 1 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -82427,7 +82427,7 @@ setreadonly(gg, true)
 															elseif exitTo == 2 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -82439,7 +82439,7 @@ setreadonly(gg, true)
 															elseif exitTo == 3 then
 																if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -82451,7 +82451,7 @@ setreadonly(gg, true)
 															elseif n19 == 0 then
 																if _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Kasumi Hub",
+																		Title = "Yeager Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -82464,7 +82464,7 @@ setreadonly(gg, true)
 														elseif n19 == 0 then
 															if _G.AutoHopBerry and _G.AutoBerry then
 																Window:Notify({
-																	Title = "Kasumi Hub",
+																	Title = "Yeager Hub",
 																	Text = fn9("Đang hop server tìm berry"),
 																	Image = "rbxassetid://109312391453397",
 																	Duration = 5,
@@ -82477,7 +82477,7 @@ setreadonly(gg, true)
 													elseif n18 == 0 then
 														if _G.AutoHopBerry and _G.AutoBerry then
 															Window:Notify({
-																Title = "Kasumi Hub",
+																Title = "Yeager Hub",
 																Text = fn9("Đang hop server tìm berry"),
 																Image = "rbxassetid://109312391453397",
 																Duration = 5,
@@ -152210,7 +152210,7 @@ setreadonly(gg, true)
 					lua.Controls.AutoCraftItemSharkAnchor:Set(false)
 
 					Window:Notify({
-						Title = "Kasumi Hub Craft",
+						Title = "Yeager Hub Craft",
 						Text = fn9("Đã có Shark Anchor hoặc Monster Magnet. Đã dừng tự chế."),
 						Duration = 5,
 					})
@@ -161268,7 +161268,7 @@ setreadonly(gg, true)
 		t1113.v616 = v20
 		t1113.Dropdown35(v19, t1113.v616)
 		local button = v19.Button
-		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Kasumi Hub." }
+		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Yeager Hub." }
 
 		local function callback()
 			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"):format(
@@ -161286,7 +161286,7 @@ setreadonly(gg, true)
 			local notify = Window.Notify
 			local tbl6 = { Title = "Thành Công" }
 
-			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Kasumi Hub.")
+			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Yeager Hub.")
 			tbl6.Duration = 5
 			notify(Window, tbl6)
 		end
@@ -162442,12 +162442,12 @@ setreadonly(gg, true)
 		if v23 and discordWebhookURL then
 			if discordWebhookURL ~= "" then
 				local tbl5 = {
-					username = "Kasumi Hub",
+					username = "Yeager Hub",
 					avatar_url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
 				}
 
 				local embeds = {}
-				local tbl6 = { title = v22 or "Kasumi Hub Notification", color = 39423 }
+				local tbl6 = { title = v22 or "Yeager Hub Notification", color = 39423 }
 
 				tbl6.thumbnail = {
 					url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
@@ -162479,7 +162479,7 @@ setreadonly(gg, true)
 				end
 
 				tbl6.fields = fields
-				tbl6.footer = { text = "Kasumi Hub" }
+				tbl6.footer = { text = "Yeager Hub" }
 				tbl6.timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
 				embeds[1] = tbl6
 				tbl5.embeds = embeds
@@ -162578,7 +162578,7 @@ setreadonly(gg, true)
 					return fn13(
 						"🍎 Đã cất trái: " .. arg2 .. "\nĐộ hiếm: " .. rarity,
 						nil,
-						"Kasumi Hub • Trái đã cất"
+						"Yeager Hub • Trái đã cất"
 					)
 				end
 			end
@@ -163069,7 +163069,7 @@ setreadonly(gg, true)
 			tbl10[5] = tbl15
 			tbl10[6] = tbl16
 			tbl10[7] = tbl17
-			return fn13(nil, tbl10, "Kasumi Hub • Báo cáo tài khoản")
+			return fn13(nil, tbl10, "Yeager Hub • Báo cáo tài khoản")
 		end
 
 		local n9 = 0
@@ -167876,7 +167876,7 @@ setreadonly(gg, true)
 
 	Window:Notify({
 		Title = "Script Đã Tải Xong",
-		Text = fn9("Thank For Used Kasumi Hub"),
+		Text = fn9("Thank For Used Yeager Hub"),
 		Image = "rbxassetid://109312391453397",
 		Duration = 5,
 	})
@@ -167914,11 +167914,11 @@ local function fn4(arg)
 			return 119722221
 		end
 
-		print("[Kasumi Hub] Script is already running")
+		print("[Yeager Hub] Script is already running")
 		return 119722221
 	end
 
-	print("[Kasumi Hub] Script is already running")
+	print("[Yeager Hub] Script is already running")
 	return 119722221
 end
 
