@@ -1,4 +1,3 @@
-
 -- ============================================================================
 -- TzuanLogEnv (.lph) Luraph Deobfuscator — Luraph v15.2 (devirt + luaclean + prettify)
 -- Discord https://discord.com/invite/usv255Pw4t
@@ -19,12047 +18,1665 @@ local function __geniter(f, s, var)
 end
 
 local tbl = {
-	["https://cdnrealkidhub.pages.dev/UINIU.LUA"] = function()
+	["kasumi://ui"] = function()
 		local Players = game:GetService("Players")
+		local UIS = game:GetService("UserInputService")
+		local RunService = game:GetService("RunService")
+		local Stats = game:GetService("Stats")
 		local TweenService = game:GetService("TweenService")
-		local UserInputService = game:GetService("UserInputService")
 		local TextService = game:GetService("TextService")
-		local CoreGui = game:GetService("CoreGui")
 
-		local tbl = {
-			Background = Color3.new(0.10588235408067703, 0.11764705926179886, 0.14117647707462311),
-			Sidebar = Color3.new(0.12941177189350128, 0.14509804546833038, 0.17254902422428131),
-			Surface = Color3.new(0.14901961386203766, 0.16862745583057404, 0.20000000298023224),
-			Element = Color3.new(0.18823529779911041, 0.21176470816135406, 0.25098040699958801),
-			ElementHover = Color3.new(0.23529411852359772, 0.26274511218070984, 0.30980393290519714),
-			Stroke = Color3.new(0.34509804844856262, 0.38431373238563538, 0.44705882668495178),
-			Text = Color3.new(0.97254902124404907, 0.97647058963775635, 0.98823529481887817),
-			SubText = Color3.new(0.80392158031463623, 0.82352942228317261, 0.87058824300765991),
-			Off = Color3.new(0.27058824896812439, 0.30196079611778259, 0.35686275362968445),
-			Success = Color3.new(0.26666668057441711, 0.7764706015586853, 0.51764708757400513),
-			Warn = Color3.new(0.93333333730697632, 0.7137255072593689, 0.29019609093666077),
-			Error = Color3.new(0.92156863212585449, 0.34117648005485535, 0.38823530077934265),
-			Font = Enum.Font.Gotham,
-			FontBold = Enum.Font.GothamBold,
-		}
+		local rgb = Color3.fromRGB
+		local BG, SIDE, CARD = rgb(18, 18, 20), rgb(20, 20, 22), rgb(24, 24, 26)
+		local FIELD, LINE, ROW_ON = rgb(32, 32, 35), rgb(44, 44, 48), rgb(40, 38, 30)
+		local ACCENT, TEXT, MUTED = rgb(230, 219, 170), rgb(238, 238, 240), rgb(130, 130, 138)
 
-		local tbl2 = {
-			Controls = {},
-			Flags = {},
-			Windows = {},
-			Version = "2.0",
-			Themes = {
-				Violet = {
-					Color3.new(0.48627451062202454, 0.37647059559822083, 0.96470588445663452),
-					Color3.new(0.38431373238563538, 0.57254904508590698, 0.96470588445663452),
-				},
-				Rose = {
-					Color3.new(0.89411765336990356, 0.36078432202339172, 0.53333336114883423),
-					Color3.new(0.93333333730697632, 0.55686277151107788, 0.40000000596046448),
-				},
-				Emerald = {
-					Color3.new(0.21176470816135406, 0.7450980544090271, 0.52549022436141968),
-					Color3.new(0.25098040699958801, 0.61960786581039429, 0.89411765336990356),
-				},
-				Sunset = {
-					Color3.new(0.90980392694473267, 0.41568627953529358, 0.28235295414924622),
-					Color3.new(0.87843137979507446, 0.26666668057441711, 0.48627451062202454),
-				},
-				Ice = {
-					Color3.new(0.37647059559822083, 0.69803923368453979, 0.93333333730697632),
-					Color3.new(0.60392159223556519, 0.51764708757400513, 0.92549020051956177),
-				},
-			},
-			ThemeNames = { "Violet", "Rose", "Emerald", "Sunset", "Ice" },
-		}
+		local Library = { LogoImage = "" }
+		local Compat = { Controls = {}, Flags = {}, Version = "3.0" }
 
-		tbl2.EffectNames = { "None", "Snow", "Rain", "Sakura", "Stars", "Embers", "Bubbles", "Fireflies" }
+		local host = (gethui and gethui()) or Players.LocalPlayer:WaitForChild("PlayerGui")
+		local HttpService = game:GetService("HttpService")
 
-		local tbl3 = {
-			["ⓘ"] = "rbxassetid://117194610053749",
-			["▤"] = "rbxassetid://72203285684743",
-			["◆"] = "rbxassetid://74658309187754",
-			["◎"] = "rbxassetid://114929017287945",
-			["⇄"] = "rbxassetid://119271040819486",
-			["▧"] = "rbxassetid://125776467998184",
-			["⚔"] = "rbxassetid://89815227241465",
-			["✎"] = "rbxassetid://138696307419367",
-			["☠"] = "rbxassetid://89401908547230",
-			["⚓"] = "rbxassetid://117368273793473",
-			["◉"] = "rbxassetid://139722329189430",
-			["♣"] = "rbxassetid://130832753420629",
-			["⌖"] = "rbxassetid://76100135911825",
-			["▥"] = "rbxassetid://86317434523846",
-			["↟"] = "rbxassetid://89745363802733",
-			["✦"] = "rbxassetid://94036333231756",
-			["◇"] = "rbxassetid://93032826374472",
-			["⚙"] = "rbxassetid://101463883805422",
-			["♢"] = "rbxassetid://111725241873349",
-			["≡"] = "rbxassetid://88105946054940",
-		}
+		local connections = {}
+		local gui, window, scale, island, islandText, activeText, noteGui, noteHolder
+		local brand = "Hub"
+		local base, minimized, generation = 1, false, 0
+		local savedPosition, sliding, dragInput, dragStart, startPosition
 
-		local userInputType = Enum.UserInputType
-		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-		tbl2.IsMobile = isMobile
-		local tbl4 = {}
+		local function connect(signal, callback)
+			table.insert(connections, signal:Connect(callback))
+		end
 
-		local function fn(arg, arg2, arg3)
-			if arg2 then
-				arg3 = arg3 or Enum.EasingDirection.Out
-			else
-				arg2 = Enum.EasingStyle.Quint
-				arg3 = arg3 or Enum.EasingDirection.Out
+		local function make(class, props, parent)
+			local object = Instance.new(class)
+			for key, value in pairs(props) do
+				object[key] = value
 			end
+			object.Parent = parent
+			return object
+		end
 
-			local str = arg .. arg2.Name .. arg3.Name
-			local v = tbl4[str]
-			if v then
-				return v
+		local function round(object, radius)
+			make("UICorner", { CornerRadius = UDim.new(0, radius) }, object)
+		end
+
+		local function stroke(object, color)
+			return make("UIStroke", { Color = color or LINE, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, object)
+		end
+
+		local function box(parent, x, y, w, h, color, radius, props)
+			local frame = make("Frame", {
+				Position = UDim2.fromOffset(x, y),
+				Size = UDim2.fromOffset(w, h),
+				BackgroundColor3 = color or BG,
+				BackgroundTransparency = color and 0 or 1,
+				BorderSizePixel = 0,
+			}, parent)
+			for key, value in pairs(props or {}) do
+				frame[key] = value
 			end
-			local tweenInfo = TweenInfo.new(arg, arg2, arg3)
-			tbl4[str] = tweenInfo
-			return tweenInfo
-		end
-
-		local function fn2(arg, arg2, arg3, arg4, arg5)
-			local tween = TweenService:Create(arg, fn(arg2, arg4, arg5), arg3)
-			tween:Play()
-			return tween
-		end
-
-		local function fn3(arg, arg2, arg3)
-			local instance = Instance.new(arg)
-			local v, v2, v3 = pairs(arg2)
-			local v4 = nil
-			local v5 = __geniter(v, v2, v3)
-			local v6 = table.pack(v5())
-
-			if v6[1] then
-				local v7 = v6[2]
-				local v8 = v6[3]
-
-				while true do
-					if v7 ~= "Parent" then
-						instance[v7] = v8
-						local v9 = table.pack(v5())
-
-						if v9[1] then
-							v7 = v9[2]
-							v8 = v9[3]
-							continue
-						end
-
-						break
-					else
-						v4 = v8
-						local v9 = table.pack(v5())
-
-						if v9[1] then
-							v7 = v9[2]
-							v8 = v9[3]
-							continue
-						end
-
-						break
-					end
-				end
+			if radius then
+				round(frame, radius)
 			end
-
-			if arg3 then
-				for _, v12 in ipairs(arg3) do
-					v12.Parent = instance
-				end
-
-				if not v4 then
-					return instance
-				end
-			elseif not v4 then
-				return instance
-			end
-
-			instance.Parent = v4
-			return instance
+			return frame
 		end
 
-		local function fn4(arg, arg2)
-			return fn3("UICorner", { CornerRadius = UDim.new(0, arg2), Parent = arg })
-		end
-
-		local function fn5(parent, arg, transparency, thickness)
-			local tbl5 = { Color = arg }
-
-			tbl5.Transparency = transparency
-			tbl5.Thickness = thickness or 1
-			tbl5.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-			tbl5.Parent = parent
-			return fn3("UIStroke", tbl5)
-		end
-
-		local function fn6(arg, arg2, arg3, arg4, arg5)
-			return fn3("UIPadding", {
-				PaddingLeft = UDim.new(0, arg2),
-				PaddingTop = UDim.new(0, arg3),
-				PaddingRight = UDim.new(0, arg4),
-				PaddingBottom = UDim.new(0, arg5),
-				Parent = arg,
-			})
-		end
-
-		local function fn7(arg)
-			local tbl5 = {
+		local function label(parent, value, x, y, w, h, size, color, bold, align)
+			return make("TextLabel", {
+				Position = UDim2.fromOffset(x, y),
+				Size = UDim2.fromOffset(w, h),
 				BackgroundTransparency = 1,
+				Font = bold and Enum.Font.GothamBold or Enum.Font.GothamMedium,
+				Text = value,
+				TextSize = size,
+				TextColor3 = color,
+				TextXAlignment = align or Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+			}, parent)
+		end
+
+		local function wrapped(text)
+			text.AutomaticSize = Enum.AutomaticSize.Y
+			text.TextWrapped = true
+			text.TextYAlignment = Enum.TextYAlignment.Top
+			text.TextTruncate = Enum.TextTruncate.None
+		end
+
+		local function button(parent, x, y, w, h, color, radius, value, size, textColor)
+			local b = make("TextButton", {
+				Position = UDim2.fromOffset(x, y),
+				Size = UDim2.fromOffset(w, h),
+				BackgroundColor3 = color or BG,
+				BackgroundTransparency = color and 0 or 1,
 				BorderSizePixel = 0,
-				Font = tbl.Font,
-				TextSize = 14,
-				TextColor3 = tbl.Text,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				Text = "",
-			}
-
-			for k, v in pairs(arg) do
-				tbl5[k] = v
-			end
-
-			return fn3("TextLabel", tbl5)
-		end
-
-		local function fn8(arg, arg2)
-			return arg + math.random() * (arg2 - arg)
-		end
-
-		local function fn9(arg, arg2, arg3)
-			local ok, result = pcall(function()
-				return TextService:GetTextSize(arg, arg2, arg3, Vector2.new(1000, 100)).X
-			end)
-
-			if ok and result then
-				return result
-			end
-
-			return #arg * arg2 * 0.56
-		end
-
-		local function fn10(arg)
-			local flag = arg.UserInputType == userInputType.MouseButton1
-			if flag then
-				return flag
-			end
-			return arg.UserInputType == userInputType.Touch
-		end
-
-		local function fn11(arg, arg2, arg3, arg4)
-			local v
-
-			arg.InputBegan:Connect(function(input)
-				if v then
-					return
-				end
-
-				if fn10(input) then
-					v = input
-					arg2(input.Position)
-					local connection = nil
-
-					local connection2 = UserInputService.InputChanged:Connect(function(input2)
-						if input2 ~= input then
-							if
-								not (
-									input.UserInputType == userInputType.MouseButton1
-									and input2.UserInputType == userInputType.MouseMovement
-								)
-							then
-								return
-							end
-
-							arg3(input2.Position)
-							return
-						end
-
-						arg3(input2.Position)
-					end)
-
-					connection = input.Changed:Connect(function()
-						if input.UserInputState ~= Enum.UserInputState.End then
-							if input.UserInputState == Enum.UserInputState.Cancel then
-								connection2:Disconnect()
-								connection:Disconnect()
-								v = nil
-
-								if input.UserInputType == userInputType.Touch then
-									arg3(input.Position)
-								end
-
-								local v2 = arg4
-								if v2 then
-									arg4(input.Position, input.UserInputState == Enum.UserInputState.Cancel)
-									return
-								end
-							end
-						else
-							connection2:Disconnect()
-							connection:Disconnect()
-							v = nil
-
-							if input.UserInputType == userInputType.Touch then
-								arg3(input.Position)
-							end
-
-							if arg4 then
-								arg4(input.Position, input.UserInputState == Enum.UserInputState.Cancel)
-								return
-							end
-						end
-					end)
-
-					return
-				end
-			end)
-		end
-
-		local function fn12(arg)
-			if
-				pcall(function()
-					if gethui then
-						arg.Parent = gethui()
-						return
-					end
-					arg.Parent = CoreGui
-				end) and arg.Parent
-			then
-				return
-			end
-
-			arg.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-		end
-
-		local function fn13(arg, arg2, arg3)
-			local x = arg.AbsoluteSize.X
-			local n6 = x * 1.15 / arg3
-
-			local Frame = fn3("Frame", {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0, math.clamp(arg2 - arg.AbsolutePosition.X, 0, x) / arg3, 0.5, 0),
-				Size = UDim2.new(0, 0, 0, 0),
-				BackgroundColor3 = Color3.new(1, 1, 1),
-				BackgroundTransparency = 0.9,
-				BorderSizePixel = 0,
-				Parent = arg,
-			})
-
-			fn4(Frame, 999)
-			fn2(Frame, 0.34, { Size = UDim2.fromOffset(n6, n6), BackgroundTransparency = 1 })
-			local delay = task.delay
-
-			local function fn14()
-				Frame:Destroy()
-			end
-
-			delay(0.36, fn14)
-		end
-
-		local function fn14(arg)
-			if type(arg) == "string" then
-				return { Name = arg }
-			end
-
-			if arg then
-				return arg
-			end
-			return {}
-		end
-
-		tbl2.CreateWindow = function(arg, arg2)
-			local tbl5, name, subtitle, accent, accent2, toggleKey, transparency, flag, genv, n6
-			local yeagerHub, fn15, tbl6, tbl7, fn16, ScreenGui, n7, n8, str, n9
-			local n10, Frame, v, v2, Frame2
-
-			do
-				tbl5 = arg2
-
-				tbl5 = tbl5 or {}
-				name = tbl5.Name or "yeagerHub"
-				subtitle = tbl5.Subtitle or "premium"
-				local violet = tbl2.Themes[tbl5.Theme or "Violet"] or tbl2.Themes.Violet
-				accent = tbl5.Accent or violet[1]
-				accent2 = tbl5.Accent2 or violet[2]
-				toggleKey = tbl5.ToggleKey or Enum.KeyCode.RightShift
-				transparency = tbl5.Transparency or 0.1
-				flag = tbl5.AutoOpen ~= false
-				local flag2 = not isMobile
-
-				if tbl5.Effects ~= nil then
-					flag2 = tbl5.Effects == true
-				end
-
-				if getgenv then
-					genv = getgenv()
-				else
-					genv = _G
-				end
-
-				if genv.__yeagerHub then
-					pcall(function()
-						genv.__yeagerHub:Destroy()
-					end)
-				end
-
-				local tbl8 = {}
-
-				yeagerHub = {
-					Tabs = {},
-					Connections = tbl8,
-					Open = false,
-					Busy = true,
-					Alive = true,
-					Current = nil,
-					Listening = false,
-					EffectsEnabled = flag2,
-					IsMobile = isMobile,
-					ThemeName = tbl5.Theme or "Violet",
-				}
-
-				genv.__yeagerHub = yeagerHub
-				local insert = table.insert
-
-				insert(tbl2.Windows, yeagerHub)
-
-				fn15 = function(arg3, arg4)
-					local connection = arg3:Connect(arg4)
-					table.insert(yeagerHub.Connections, connection)
-					return connection
-				end
-
-				tbl6 = {}
-				tbl7 = {}
-
-				fn16 = function(arg3, arg4, arg5)
-					local insert2 = table.insert
-					local tbl9 = {}
-					local n13 = arg5 or 1
-					tbl9[1] = arg3
-					tbl9[2] = arg4
-					tbl9[3] = n13
-					insert2(tbl6, tbl9)
-					local v5
-
-					if arg5 ~= 2 then
-						v5 = accent
-					else
-						v5 = accent2
-
-						if not accent2 then
-							v5 = accent
-							arg3[arg4] = v5
-							return arg3
-						end
-					end
-
-					arg3[arg4] = v5
-					return arg3
-				end
-
-				ScreenGui = fn3("ScreenGui", {
-					Name = name,
-					ResetOnSpawn = false,
-					IgnoreGuiInset = false,
-					DisplayOrder = 999,
-					ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-				})
-
-				fn12(ScreenGui)
-				yeagerHub.Gui = ScreenGui
-				n7 = 629
-				n8 = 359
-				local n13
-
-				if isMobile then
-					n13 = 0.85
-				else
-					n13 = 1.25
-				end
-
-				str = isMobile and "YeagerUi/MobileScale.txt" or "YeagerUi/PCScale.txt"
-				local v6 = isfile and readfile
-
-				if v6 and isfile(str) then
-					local ok, result = pcall(readfile, str)
-
-					if ok then
-						local num = tonumber(result)
-
-						if num then
-							if not (num > 0) then
-								n9 = n13
-							elseif not (num < math.huge) then
-								n9 = n13
-							else
-								n9 = num
-							end
-						else
-							n9 = n13
-						end
-					else
-						n9 = n13
-					end
-				else
-					n9 = n13
-				end
-
-				n10 = 44
-
-				Frame = fn3("Frame", {
-					Name = "Window",
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					Size = UDim2.new(0, 629, 0, 359),
-					BackgroundColor3 = tbl.Background,
-					BackgroundTransparency = transparency,
-					BorderSizePixel = 0,
-					ClipsDescendants = true,
-					Visible = false,
-					Parent = ScreenGui,
-				})
-
-				fn4(Frame, 12)
-				v = fn5(Frame, tbl.Stroke, 0.15, 1)
-				local tbl9 = { Name = "Body", AnchorPoint = Vector2.new(0.5, 0.5) }
-
-				tbl9.Position = UDim2.new(0.5, 0, 0.5, 0)
-				tbl9.Size = UDim2.new(1, 0, 1, 0)
-				tbl9.BackgroundTransparency = 1
-				tbl9.BorderSizePixel = 0
-				tbl9.Parent = Frame
-				Frame2 = fn3("Frame", tbl9)
-			end
-
-			local UIScale
-			UIScale = fn3("UIScale", { Name = "DeviceScale", Parent = Frame })
-			local connection
-			connection = nil
-			local v3, tbl8, v4, fn17, fn18
-
-			do
-				local function fn19()
-					local viewportSize = workspace.CurrentCamera.ViewportSize
-
-					local n12
-
-					if isMobile then
-						n12 = n9
-					else
-						n12 = n9 * math.min(1, viewportSize.X / 1280, viewportSize.Y / 720)
-					end
-
-					local v6 = UIScale
-					local max = math.max
-					local min = math.min
-					local n13 = (viewportSize.X - 24) / n7
-					local y = viewportSize.Y
-
-					v6.Scale = max(0.45, min(n12, n13, (y - 24) / n8))
-					local n15 = math.max(0, (viewportSize.X - n7 * UIScale.Scale) / 2)
-					local n16 = math.max(0, (viewportSize.Y - n8 * UIScale.Scale) / 2)
-					Frame.Position = UDim2.new(
-						0.5,
-						math.clamp(Frame.Position.X.Offset, -n15, n15),
-						0.5,
-						math.clamp(Frame.Position.Y.Offset, -n16, n16)
-					)
-				end
-
-				local function fn20()
-					if connection then
-						connection:Disconnect()
-					end
-
-					local currentCamera = workspace.CurrentCamera
-
-					if currentCamera then
-						connection = currentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn19)
-						fn19()
-						return
-					end
-				end
-
-				local signal = workspace:GetPropertyChangedSignal("CurrentCamera")
-
-				fn15(signal, fn20)
-				fn20()
-
-				local tbl9 = {
-					Name = "Effects",
-					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-				}
-
-				tbl9.ClipsDescendants = true
-				tbl9.ZIndex = 0
-				tbl9.Parent = Frame
-				local Frame3 = fn3("Frame", tbl9)
-				tbl8 = { Name = "None" }
-				local amount
-
-				if isMobile then
-					amount = 24
-				else
-					amount = 38
-				end
-
-				tbl8.Amount = amount
-				tbl8.Speed = 1
-				tbl8.Area = "Window"
-				tbl8.Color = nil
-
-				local tbl10 = {
-					Rain = Color3.new(0.58823531866073608, 0.7450980544090271, 1),
-					Snow = Color3.new(1, 1, 1),
-					Sakura = Color3.new(1, 0.66666668653488159, 0.78431373834609985),
-					Stars = Color3.new(1, 1, 1),
-				}
-
-				tbl10.Embers = Color3.new(1, 0.58823531866073608, 0.27450981736183167)
-				tbl10.Bubbles = Color3.new(0.62745100259780884, 0.84313726425170898, 1)
-				tbl10.Fireflies = Color3.new(1, 0.92549020051956177, 0.50980395078659058)
-				local tbl11 = {}
-				local n11 = 0
-
-				local function fn21(arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10)
-					local fn22
-
-					fn22 = function()
-						if arg3 ~= n11 then
-							return
-						end
-
-						if arg4.Parent then
-							local n12 = math.random()
-							local n13 = math.random()
-							local n14 = 0
-
-							if arg9 then
-								arg9()
-							end
-
-							local speed = tbl8.Speed
-							local n15 = fn8(arg5, arg6) / speed
-							arg4.Position = UDim2.new(n12, 0, n13, n14)
-							local tbl12 = {}
-							local udim2 = UDim2.new
-							local v11 = arg8
-							local n16, n17, n18, n19
-
-							if arg8 then
-								n16 = n12 + v11
-								n17 = 0
-								n18 = 1
-								n19 = 14
-							else
-								n16 = n12 + fn8(-arg7, arg7)
-								n17 = 0
-								n18 = 1
-								n19 = 14
-							end
-
-							tbl12.Position = udim2(n16, n17, n18, n19)
-							local max, n20
-
-							if arg10 then
-								local v12 = pairs
-								local t83_113_d1_1 = table.pack(arg10())
-								local v13, v14, v15 = v12(table.unpack(t83_113_d1_1, 1, t83_113_d1_1.n))
-								local v16 = __geniter(v13, v14, v15)
-								local t73_125_d1_1 = table.pack(v16())
-
-								if t73_125_d1_1[1] then
-									tbl12[t73_125_d1_1[2]] = t73_125_d1_1[3]
-									local t59_128_d1_1 = table.pack(v16())
-
-									if t59_128_d1_1[1] then
-										local v17 = t59_128_d1_1[2]
-										local v18 = t59_128_d1_1[3]
-
-										while true do
-											tbl12[v17] = v18
-											local v19 = table.pack(v16())
-
-											if not v19[1] then
-												break
-											end
-
-											v17 = v19[2]
-											v18 = v19[3]
-										end
-									end
-
-									max = math.max
-									n20 = 1 - n13
-								else
-									max = math.max
-									n20 = 1 - n13
-								end
-							else
-								max = math.max
-								n20 = 1 - n13
-								fn2(arg4, max(0.15, n15 * n20), tbl12, Enum.EasingStyle.Linear).Completed:Connect(fn22)
-								return
-							end
-
-							fn2(arg4, max(0.15, n15 * n20), tbl12, Enum.EasingStyle.Linear).Completed:Connect(fn22)
-							return
-						end
-					end
-
-					fn22()
-				end
-
-				local function fn22(arg3, arg4, arg5, arg6, arg7, arg8, backgroundTransparency)
-					local fn23
-
-					fn23 = function()
-						if arg3 ~= n11 then
-							return
-						end
-
-						if arg4.Parent then
-							local n12 = math.random()
-							local n13 = math.random()
-
-							local speed = tbl8.Speed
-							local n14 = fn8(arg5, arg6) / speed
-							arg4.Position = UDim2.new(n12, 0, n13, 0)
-							arg4.BackgroundTransparency = backgroundTransparency
-							local tbl12 = { Position = UDim2.new(n12 + fn8(-arg7, arg7), 0, 0, -14) }
-							local n15, linear, v11
-
-							if arg8 then
-								tbl12.BackgroundTransparency = 1
-								n15 = math.max(0.2, n14 * n13)
-								linear = Enum.EasingStyle.Linear
-								v11 = fn2
-							else
-								n15 = math.max(0.2, n14 * n13)
-								linear = Enum.EasingStyle.Linear
-								v11 = fn2
-							end
-
-							v11(arg4, n15, tbl12, linear).Completed:Connect(fn23)
-							return
-						end
-					end
-
-					fn23()
-				end
-
-				local tbl12 = {
-					Rain = function(arg3, arg4)
-						local Frame4 = fn3("Frame", {
-							Size = UDim2.fromOffset(1, math.random(10, 20)),
-							BackgroundColor3 = arg4,
-							BackgroundTransparency = fn8(0.4, 0.75),
-							BorderSizePixel = 0,
-							Rotation = 10,
-							Parent = Frame3,
-						})
-
-						table.insert(tbl11, Frame4)
-						fn21(arg3, Frame4, 0.5, 0.95, 0, -0.05)
-					end,
-					Snow = function(arg3, arg4)
-						local n12 = math.random(3, 7)
-
-						local Frame4 = fn3("Frame", {
-							Size = UDim2.fromOffset(n12, n12),
-							BackgroundColor3 = arg4,
-							BackgroundTransparency = fn8(0.1, 0.5),
-							BorderSizePixel = 0,
-							Parent = Frame3,
-						})
-
-						fn4(Frame4, 8)
-						table.insert(tbl11, Frame4)
-						fn21(arg3, Frame4, 4.5, 8, 0.09)
-					end,
-					Sakura = function(arg3, backgroundColor3)
-						local tbl12 = {}
-						local random = math.random
-						tbl12.Size = UDim2.fromOffset(math.random(7, 11), random(5, 7))
-						tbl12.BackgroundColor3 = backgroundColor3
-						tbl12.BackgroundTransparency = fn8(0.1, 0.4)
-						tbl12.BorderSizePixel = 0
-						tbl12.Parent = Frame3
-						local Frame4 = fn3("Frame", tbl12)
-						fn4(Frame4, 4)
-						table.insert(tbl11, Frame4)
-
-						fn21(arg3, Frame4, 5, 9, 0.14, nil, function()
-							Frame4.Rotation = fn8(0, 360)
-						end, function()
-							return { Rotation = Frame4.Rotation + fn8(180, 540) }
-						end)
-					end,
-					Stars = function(arg3, backgroundColor3)
-						local n12 = math.random(1, 3)
-						local tbl12 = {}
-						local random = math.random
-						tbl12.Position = UDim2.fromScale(math.random(), random())
-						tbl12.Size = UDim2.fromOffset(n12, n12)
-						tbl12.BackgroundColor3 = backgroundColor3
-						tbl12.BackgroundTransparency = fn8(0.1, 0.5)
-						tbl12.BorderSizePixel = 0
-						tbl12.Parent = Frame3
-						local Frame4 = fn3("Frame", tbl12)
-						fn4(Frame4, 3)
-						table.insert(tbl11, Frame4)
-						local speed = tbl8.Speed
-						local sine = Enum.EasingStyle.Sine
-						local inOut = Enum.EasingDirection.InOut
-						TweenService:Create(
-							Frame4,
-							TweenInfo.new(fn8(1.2, 3) / speed, sine, inOut, -1, true, math.random() * 2),
-							{ BackgroundTransparency = 0.95 }
-						):Play()
-					end,
-					Embers = function(arg3, arg4)
-						local n12 = math.random(2, 4)
-
-						local Frame4 = fn3("Frame", {
-							Size = UDim2.fromOffset(n12, n12),
-							BackgroundColor3 = arg4,
-							BackgroundTransparency = 0.1,
-							BorderSizePixel = 0,
-							Parent = Frame3,
-						})
-
-						fn4(Frame4, 4)
-						table.insert(tbl11, Frame4)
-						fn22(arg3, Frame4, 2.5, 5, 0.08, true, 0.1)
-					end,
-					Bubbles = function(arg3, arg4)
-						local n12 = math.random(8, 20)
-
-						local Frame4 = fn3("Frame", {
-							Size = UDim2.fromOffset(n12, n12),
-							BackgroundColor3 = arg4,
-							BackgroundTransparency = 0.93,
-							BorderSizePixel = 0,
-							Parent = Frame3,
-						})
-
-						fn4(Frame4, n12)
-						fn5(Frame4, arg4, 0.5, 1)
-						table.insert(tbl11, Frame4)
-						fn22(arg3, Frame4, 5, 10, 0.07, false, 0.93)
-					end,
-					Fireflies = function(arg3, arg4)
-						local Frame4 = fn3("Frame", {
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.fromScale(math.random(), math.random()),
-							Size = UDim2.new(0, 4, 0, 4),
-							BackgroundColor3 = arg4,
-							BackgroundTransparency = 0.1,
-							BorderSizePixel = 0,
-							Parent = Frame3,
-						})
-
-						fn4(Frame4, 4)
-						fn5(Frame4, arg4, 0.75, 3)
-						table.insert(tbl11, Frame4)
-						local speed = tbl8.Speed
-						local sine = Enum.EasingStyle.Sine
-						local inOut = Enum.EasingDirection.InOut
-						local random = math.random
-						TweenService:Create(
-							Frame4,
-							TweenInfo.new(fn8(0.8, 1.8) / speed, sine, inOut, -1, true, random()),
-							{ BackgroundTransparency = 0.85 }
-						):Play()
-						local scale = Frame4.Position.X.Scale
-						local position = Frame4.Position
-						local n12 = 2509589707
-						local scale2 = position.Y.Scale
-
-						n12 = function()
-							if arg3 ~= n11 then
-								return
-							end
-
-							if Frame4.Parent then
-								scale = math.clamp(scale + fn8(-0.14, 0.14), 0.02, 0.98)
-								scale2 = math.clamp(scale2 + fn8(-0.14, 0.14), 0.02, 0.98)
-								local speed2 = tbl8.Speed
-								fn2(
-									Frame4,
-									fn8(2, 4) / speed2,
-									{ Position = UDim2.fromScale(scale, scale2) },
-									Enum.EasingStyle.Sine,
-									Enum.EasingDirection.InOut
-								).Completed:Connect(n12)
-								return
-							end
-						end
-
-						n12()
-					end,
-				}
-
-				fn17 = function()
-					n11 += 1
-					for _, v16 in ipairs(tbl11) do
-						v16:Destroy()
-					end
-
-					table.clear(tbl11)
-				end
-
-				fn18 = function()
-					fn17()
-					local v11 = tbl12[tbl8.Name]
-					local v12 = Frame3
-					local v13
-
-					if tbl8.Area ~= "Screen" then
-						v13 = Frame
-					else
-						v13 = ScreenGui or Frame
-					end
-
-					v12.Parent = v13
-					Frame3.ClipsDescendants = tbl8.Area ~= "Screen"
-
-					if v11 then
-						if not yeagerHub.EffectsEnabled then
-							return
-						end
-
-						local v14 = n11
-						local color = tbl8.Color or tbl10[tbl8.Name] or Color3.new(1, 1, 1)
-						local amount2 = tbl8.Amount
-						local n12
-
-						if tbl8.Name ~= "Bubbles" then
-							if tbl8.Name ~= "Fireflies" then
-								n12 = amount2
-							else
-								n12 = math.min(amount2, 24)
-							end
-						else
-							n12 = math.min(amount2, 24)
-						end
-
-						local n13 = 1
-						local n14 = n12 + 0
-						local n15 = 1 - n13 + n13
-
-						if n15 <= n14 then
-							repeat
-								v11(v14, color)
-								n15 += n13
-							until not (n15 <= n14)
-						end
-
-						return
-					end
-				end
-			end
-
-			do
-				local function fn19()
-					task.delay(0.25, function()
-						if yeagerHub.Open and yeagerHub.Alive then
-							fn18()
-							return
-						end
-					end)
-				end
-
-				yeagerHub.SetEffect = function(arg3, name2)
-					tbl8.Name = name2
-					if yeagerHub.Open then
-						fn18()
-						return
-					end
-				end
-
-				yeagerHub.SetEffectOption = function(arg3, arg4, arg5)
-					tbl8[arg4] = arg5
-					fn19()
-				end
-
-				yeagerHub.SetEffectColor = function(arg3, color)
-					tbl8.Color = color
-					fn19()
-				end
-			end
-
-			local Frame3
-			Frame3 = fn3(
-				"Frame",
-				{ Name = "Topbar", Size = UDim2.new(1, 0, 0, 46), BackgroundTransparency = 1, Parent = Frame2 }
-			)
-
-			local Frame4 = fn3("Frame", {
-				Position = UDim2.new(0, 14, 0.5, -12),
-				Size = UDim2.new(0, 24, 0, 24),
-				BackgroundColor3 = accent,
-				BorderSizePixel = 0,
-				Parent = Frame3,
-			})
-
-			fn16(Frame4, "BackgroundColor3")
-			fn4(Frame4, 999)
-
-			fn4(
-				fn3("ImageLabel", {
-					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = 1,
-					Image = "rbxassetid://109312391453397",
-					Parent = Frame4,
-				}),
-				999
-			)
-
-			local v5, v6, v7, v8, v9, ScrollingFrame, Frame5, v10
-
-			do
-				local Frame6 = fn3("Frame", {
-					Position = UDim2.new(0, 48, 0, 0),
-					Size = UDim2.new(1, -246, 1, 0),
-					ClipsDescendants = true,
-					BackgroundTransparency = 1,
-					Parent = Frame3,
-				})
-
-				local tbl9 = {
-					FillDirection = Enum.FillDirection.Horizontal,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					Padding = UDim.new(0, 8),
-				}
-
-				tbl9.SortOrder = Enum.SortOrder.LayoutOrder
-				tbl9.Parent = Frame6
-				fn3("UIListLayout", tbl9)
-
-				fn7({
-					Size = UDim2.new(0, 0, 0, 20),
-					AutomaticSize = Enum.AutomaticSize.X,
-					Text = name,
-					Font = tbl.FontBold,
-					TextSize = 15,
-					TextColor3 = tbl.Text,
-					LayoutOrder = 1,
-					Parent = Frame6,
-				})
-
-				local tbl10 = {
-					Size = UDim2.new(0, 0, 0, 18),
-					AutomaticSize = Enum.AutomaticSize.X,
-					BackgroundColor3 = tbl.Element,
-					BackgroundTransparency = 0.2,
-				}
-
-				tbl10.BorderSizePixel = 0
-				tbl10.LayoutOrder = 2
-				tbl10.Parent = Frame6
-				local Frame7 = fn3("Frame", tbl10)
-				fn4(Frame7, 5)
-				fn5(Frame7, tbl.Stroke, 0.4, 1)
-				fn6(Frame7, 6, 0, 6, 0)
-
-				fn7({
-					Size = UDim2.new(0, 0, 0, 18),
-					AutomaticSize = Enum.AutomaticSize.X,
-					Text = subtitle,
-					TextSize = 10,
-					TextColor3 = tbl.SubText,
-					Parent = Frame7,
-				})
-
-				local Frame8 = fn3("Frame", {
-					AnchorPoint = Vector2.new(1, 0.5),
-					Position = UDim2.new(1, -12, 0.5, 0),
-					Size = UDim2.new(0, 28, 0, 28),
-					BackgroundTransparency = 1,
-					Parent = Frame3,
-				})
-
-				local tbl11 = {
-					FillDirection = Enum.FillDirection.Horizontal,
-					HorizontalAlignment = Enum.HorizontalAlignment.Right,
-				}
-
-				tbl11.VerticalAlignment = Enum.VerticalAlignment.Center
-				tbl11.Padding = UDim.new(0, 6)
-				tbl11.SortOrder = Enum.SortOrder.LayoutOrder
-				tbl11.Parent = Frame8
-				fn3("UIListLayout", tbl11)
-
-				local function fn19(arg3, arg4, arg5)
-					local v16 = arg3
-					local v17 = arg5
-
-					local TextButton = fn3("TextButton", {
-						Size = UDim2.new(0, 28, 0, 28),
-						BackgroundColor3 = tbl.Element,
-						BackgroundTransparency = 0.65,
-						AutoButtonColor = false,
-						Text = "",
-						Font = tbl.FontBold,
-						TextSize = 14,
-						TextColor3 = tbl.SubText,
-						LayoutOrder = arg4,
-						Parent = Frame8,
-					})
-
-					local ImageLabel = fn3("ImageLabel", {
-						AnchorPoint = Vector2.new(0.5, 0.5),
-						Position = UDim2.new(0.5, 0, 0.5, 0),
-						Size = UDim2.new(0, 16, 0, 16),
-						BackgroundTransparency = 1,
-						Image = v16,
-						ImageColor3 = tbl.SubText,
-						Parent = TextButton,
-					})
-
-					fn4(TextButton, 7)
-
-					if not isMobile then
-						local mouseEnter = TextButton.MouseEnter
-						local v18 = mouseEnter
-						local connect = mouseEnter.Connect
-
-						local function fn20()
-							fn2(ImageLabel, 0.14, { ImageColor3 = tbl.Text })
-							fn2(TextButton, 0.14, { BackgroundColor3 = v17, BackgroundTransparency = 0.1 })
-						end
-
-						connect(v18, fn20)
-						local mouseLeave = TextButton.MouseLeave
-						local v20 = mouseLeave
-						local connect2 = mouseLeave.Connect
-
-						local function fn21()
-							fn2(ImageLabel, 0.16, { ImageColor3 = tbl.SubText })
-							fn2(TextButton, 0.16, { BackgroundColor3 = tbl.Element, BackgroundTransparency = 0.65 })
-						end
-
-						connect2(v20, fn21)
-					end
-
-					return 56994249, TextButton
-				end
-
-				v5, v6 = fn19("rbxassetid://73070135088117", 1, tbl.ElementHover)
-
-				fn3("Frame", {
-					Position = UDim2.new(0, 0, 0, 46),
-					Size = UDim2.new(1, 0, 0, 1),
-					BackgroundColor3 = tbl.Stroke,
-					BackgroundTransparency = 0.35,
-					BorderSizePixel = 0,
-					Parent = Frame2,
-				})
-
-				local tbl12 = {
-					Name = "Sidebar",
-					Position = UDim2.new(0, 0, 0, 47),
-					Size = UDim2.new(0, 162, 1, -47),
-					BackgroundColor3 = tbl.Sidebar,
-				}
-
-				tbl12.BackgroundTransparency = 0.15
-				tbl12.BorderSizePixel = 0
-				tbl12.ClipsDescendants = true
-				tbl12.Parent = Frame2
-				local Frame9 = fn3("Frame", tbl12)
-				fn4(Frame9, 12)
-
-				local tbl13 = {
-					Position = UDim2.new(0, 162, 0, 47),
-					Size = UDim2.new(0, 1, 1, -47),
-					BackgroundColor3 = tbl.Stroke,
-					BackgroundTransparency = 0.35,
-				}
-
-				tbl13.BorderSizePixel = 0
-
-				tbl13.Parent = Frame2
-				fn3("Frame", tbl13)
-
-				ScrollingFrame = fn3("ScrollingFrame", {
-					Size = UDim2.new(1, 0, 1, -28),
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					ScrollBarThickness = 0,
-					CanvasSize = UDim2.new(),
-					ScrollingDirection = Enum.ScrollingDirection.Y,
-					Parent = Frame9,
-				})
-
-				Frame5 = fn3("Frame", {
-					Position = UDim2.new(0, 8, 0, 17),
-					Size = UDim2.new(0, 3, 0, 14),
-					BackgroundColor3 = accent,
-					BorderSizePixel = 0,
-					ZIndex = 2,
-					Visible = false,
-					Parent = ScrollingFrame,
-				})
-
-				fn4(Frame5, 2)
-				fn16(Frame5, "BackgroundColor3")
-
-				local tbl14 = {
-					AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.new(0, 12, 1, -8),
-					Size = UDim2.new(1, -24, 0, 14),
-				}
-
-				local text
-
-				if isMobile then
-					text = ""
-				else
-					text = toggleKey.Name .. " to toggle"
-				end
-
-				tbl14.Text = text
-				tbl14.TextSize = 10
-				tbl14.TextColor3 = tbl.SubText
-				tbl14.TextTransparency = 0
-				tbl14.TextXAlignment = Enum.TextXAlignment.Left
-				tbl14.Parent = Frame9
-				v10 = fn7(tbl14)
-			end
-
-			local v11, Frame6
-			local tbl9 = { Name = "Content", Position = UDim2.new(0, 163, 0, 47), Size = UDim2.new(1, -163, 1, -47) }
-
-			tbl9.BackgroundTransparency = 1
-			tbl9.ClipsDescendants = true
-			tbl9.Parent = Frame2
-			Frame6 = fn3("Frame", tbl9)
-			local fn19
-			fn19 = nil
-			local tbl10
-			tbl10 = {}
-			local n12
-			n12 = 1
-			local str2
-			str2 = "idle"
-			local tbl11
-			tbl11 = {}
-			local flag2
-			flag2 = false
-			local Frame7, Frame8, v12, Frame9, ImageLabel, v13, v14, v15, fn20, fn21
-
-			do
-				local tbl12 = {
-					Name = "Pill",
-					Visible = false,
-					AnchorPoint = Vector2.new(1, 1),
-					Position = UDim2.new(1, -12, 1, -12),
-					Size = UDim2.new(0, 100, 0, 42),
-					BackgroundColor3 = tbl.Surface,
-				}
-
-				tbl12.BackgroundTransparency = 0.06
-				tbl12.BorderSizePixel = 0
-				tbl12.ClipsDescendants = true
-				tbl12.ZIndex = 20
-				tbl12.Parent = ScreenGui
-				Frame7 = fn3("Frame", tbl12)
-				fn4(Frame7, 10)
-				fn5(Frame7, tbl.Stroke, 0.2, 1)
-
-				local Frame10 = fn3("Frame", {
-					Name = "Idle",
-					Visible = false,
-					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Parent = Frame7,
-				})
-
-				local tbl13 = {
-					Position = UDim2.new(0, 14, 0.5, -3),
-					Size = UDim2.new(0, 6, 0, 6),
-					BackgroundColor3 = tbl.Success,
-					BorderSizePixel = 0,
-				}
-
-				tbl13.Parent = Frame10
-				Frame8 = fn3("Frame", tbl13)
-				fn4(Frame8, 3)
-
-				v12 = fn7({
-					Position = UDim2.new(0, 28, 0.5, -7),
-					Size = UDim2.new(1, -40, 0, 14),
-					Text = "online",
-					TextSize = 11,
-					TextColor3 = tbl.SubText,
-					TextTruncate = Enum.TextTruncate.AtEnd,
-					Parent = Frame10,
-				})
-
-				local Frame11 = fn3("Frame", {
-					Name = "Note",
-					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Parent = Frame7,
-				})
-
-				Frame9 = fn3("Frame", {
-					AnchorPoint = Vector2.new(0, 0.5),
-					Position = UDim2.new(0, 8, 0.5, 0),
-					Size = UDim2.new(0, 26, 0, 26),
-					BackgroundColor3 = accent,
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					Parent = Frame11,
-				})
-
-				fn4(Frame9, 7)
-
-				ImageLabel = fn3("ImageLabel", {
-					BackgroundTransparency = 1,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					Size = UDim2.new(0, 16, 0, 16),
-					Image = "rbxassetid://117194610053749",
-					ImageColor3 = Color3.new(1, 1, 1),
-					ImageTransparency = 1,
-					Parent = Frame9,
-				})
-
-				local tbl14 =
-					{ Position = UDim2.new(0, 44, 0, 6), Size = UDim2.new(1, -56, 0, 16), Font = tbl.FontBold }
-
-				tbl14.TextSize = 13
-				tbl14.TextColor3 = tbl.Text
-				tbl14.TextTransparency = 1
-				tbl14.TextTruncate = Enum.TextTruncate.AtEnd
-				tbl14.Parent = Frame11
-				local v31 = fn7(tbl14)
-
-				local v32 = fn7({
-					Position = UDim2.new(0, 44, 0, 22),
-					Size = UDim2.new(1, -56, 0, 15),
-					TextSize = 11,
-					TextColor3 = tbl.SubText,
-					TextTransparency = 1,
-					TextWrapped = true,
-					TextYAlignment = Enum.TextYAlignment.Top,
-					TextTruncate = Enum.TextTruncate.AtEnd,
-					Parent = Frame11,
-				})
-
-				local tbl15 = {}
-				local tbl16 = {}
-
-				tbl16[1] = Frame8
-				tbl16[2] = "BackgroundTransparency"
-				tbl15[1] = tbl16
-				tbl15[2] = { v12, "TextTransparency" }
-
-				local tbl17 = {
-					{ Frame9, "BackgroundTransparency" },
-					{ ImageLabel, "ImageTransparency" },
-					{ v31, "TextTransparency" },
-					{ v32, "TextTransparency" },
-				}
-
-				local function fn22(arg3, arg4)
-					for _, v33 in ipairs(arg3) do
-						v33[1][v33[2]] = arg4
-					end
-				end
-
-				local function fn23()
-					return math.clamp(40 + fn9(v12.Text, 11, tbl.Font), 100, 320)
-				end
-
-				local function fn24()
-					local n13 = #tbl10
-					if n13 == 0 then
-						return "online", tbl.SubText, tbl.Success
-					end
-
-					n12 = (n12 - 1) % n13 + 1
-					return tbl10[n12].text, tbl.Text, accent
-				end
-
-				fn20 = function()
-					local v33, v34, v35 = fn24()
-					v12.Text = v33
-					v12.TextColor3 = v34
-					Frame8.BackgroundColor3 = v35
-
-					if str2 == "idle" and yeagerHub.Alive then
-						fn2(Frame7, 0.24, { Size = UDim2.fromOffset(fn23(), 42) })
-						return
-					end
-				end
-
-				local tween = TweenService:Create(
-					Frame8,
-					TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-					{ BackgroundTransparency = 0.7 }
-				)
-
-				fn21 = function()
-					if str2 ~= "idle" then
-						tween:Cancel()
-						return
-					end
-
-					if yeagerHub.EffectsEnabled and #tbl10 > 0 then
-						tween:Play()
-						return
-					end
-
-					tween:Cancel()
-					Frame8.BackgroundTransparency = 0
-				end
-
-				local flag3 = false
-
-				local function fn25()
-					while yeagerHub.Alive do
-						if #tbl10 > 1 then
-							task.wait(2.6)
-
-							if yeagerHub.Alive and #tbl10 > 1 then
-								n12 += 1
-								fn2(v12, 0.15, { TextTransparency = 1 })
-								task.wait(0.16)
-								fn20()
-								fn2(v12, 0.2, { TextTransparency = 0 })
-							end
-
-							continue
-						end
-
-						break
-					end
-
-					flag3 = false
-				end
-
-				yeagerHub.SetStatus = function(arg3, arg4, text)
-					for i, v33 in ipairs(tbl10) do
-						if v33.key ~= arg4 then
-							continue
-						end
-
-						if text then
-							v33.text = text
-						else
-							table.remove(tbl10, i)
-						end
-
-						fn20()
-						fn21()
-						return
-					end
-
-					if text then
-						table.insert(tbl10, { key = arg4, text = text })
-						n12 = #tbl10
-
-						if #tbl10 > 1 and not flag3 then
-							flag3 = true
-							task.spawn(fn25)
-						end
-
-						fn20()
-						fn21()
-						return
-					end
-				end
-
-				yeagerHub.ClearStatus = function(arg3, arg4)
-					yeagerHub:SetStatus(arg4, nil)
-				end
-
-				fn22(tbl17, 1, 0)
-				Frame7.Size = UDim2.fromOffset(fn23(), 42)
-
-				local function fn26(arg3)
-					local v33 = arg3
-					local v34 = fn9(v33.Title, 13, tbl.FontBold)
-					local n14
-
-					if v33.Content ~= "" then
-						n14 = fn9(v33.Content, 11, tbl.Font)
-
-						if not n14 then
-							n14 = 0
-						end
-					else
-						n14 = 0
-					end
-
-					local n15 = math.max(220, math.min(400, ScreenGui.AbsoluteSize.X - 24))
-					local n16 = n15 - 64
-					local n17, n18
-
-					if not (n14 > 0) then
-						n17 = 0
-						n18 = math.clamp(44 + math.max(v34, n14) + 20, 220, n15)
-						if n17 == 0 then
-							return n18, 40, n17
-						end
-					else
-						n17 = math.clamp(math.ceil(n14 / n16), 1, 2)
-
-						if n17 >= 2 then
-							n18 = n15
-						else
-							n18 = math.clamp(44 + math.max(v34, n14) + 20, 220, n15)
-							if n17 == 0 then
-								return n18, 40, n17
-							end
-						end
-					end
-
-					return n18, 29 + n17 * 15, n17
-				end
-
-				local function fn27(arg3)
-					local v34 = arg3
-					local tbl18 = { Info = accent, Success = tbl.Success, Warn = tbl.Warn, Error = tbl.Error }
-
-					local tbl19 = {
-						Info = "rbxassetid://117194610053749",
-						Success = "rbxassetid://83827110621355",
-						Warn = "rbxassetid://76712741040235",
-						Error = "rbxassetid://73070135088117",
-					}
-
-					local type_
-
-					if tbl18[v34.Type] then
-						type_ = v34.Type or "Info"
-					else
-						type_ = "Info"
-					end
-
-					local v35, v36, v37 = fn26(v34)
-					tween:Cancel()
-					fn22(tbl15, 1, 0.14)
-					str2 = "note"
-					task.wait(0.1)
-
-					if yeagerHub.Alive then
-						Frame9.BackgroundColor3 = tbl18[type_]
-						local v38 = ImageLabel
-
-						v38.Image = tbl19[type_]
-						local v40 = v31
-
-						v40.Text = v34.Title
-						v32.Text = v34.Content
-						v32.Visible = v37 > 0
-						v32.Size = UDim2.new(1, -56, 0, math.max(v37, 1) * 15)
-						local v41 = v31
-						local udim2
-
-						if not (v37 > 0) then
-							udim2 = UDim2.new(0, 44, 0.5, -8)
-						else
-							udim2 = UDim2.new(0, 44, 0, 6)
-						end
-
-						v41.Position = udim2
-						Frame7.Visible = true
-						fn2(Frame7, 0.25, { Size = UDim2.fromOffset(v35, v36) })
-						task.wait(0.1)
-						fn22(tbl17, 0, 0.18)
-						local wait_ = task.wait
-						local n15
-
-						if #tbl11 > 0 then
-							n15 = math.min(v34.Duration, 1.5)
-						else
-							n15 = v34.Duration
-						end
-
-						wait_(n15)
-						return
-					end
-				end
-
-				local function fn28()
-					fn22(tbl17, 1, 0.12)
-					task.wait(0.13)
-
-					if yeagerHub.Alive then
-						str2 = "idle"
-						Frame7.Visible = false
-						return
-					end
-				end
-
-				local function fn29()
-					if flag2 then
-						return
-					end
-					flag2 = true
-
-					task.spawn(function()
-						while yeagerHub.Alive do
-							while #tbl11 > 0 do
-								if yeagerHub.Alive then
-									fn27(table.remove(tbl11, 1))
-									continue
-								end
-								break
-							end
-
-							if yeagerHub.Alive then
-								fn28()
-								if #tbl11 ~= 0 then
-									continue
-								end
-							end
-
-							break
-						end
-
-						flag2 = false
-					end)
-				end
-
-				yeagerHub.Notify = function(arg3, arg4)
-					local tbl18 = arg4 or {}
-					local tbl19 = {}
-					tbl19.Title = tostring(tbl18.Title or "Notice")
-					tbl19.Content = tostring(tbl18.Content or tbl18.Text or "")
-					tbl19.Type = tbl18.Type or "Info"
-					tbl19.Duration = tbl18.Duration or 3.5
-
-					if #tbl11 >= 5 then
-						table.remove(tbl11, 1)
-					end
-
-					table.insert(tbl11, tbl19)
-					fn29()
-				end
-			end
-
-			local buttonPosition
-			buttonPosition = tbl5.ButtonPosition or UDim2.new(0, 38, 0.44999998807907104, 0)
-
-			local TextButton
-
-			do
-				local tbl12 = {
-					Name = "OpenButton",
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = buttonPosition,
-					Size = UDim2.new(0, 0, 0, 0),
-					BackgroundColor3 = tbl.Surface,
-					BackgroundTransparency = 0.04,
-					AutoButtonColor = false,
-					Text = "",
-					ZIndex = 10,
-					Visible = false,
-				}
-
-				tbl12.Parent = ScreenGui
-				TextButton = fn3("TextButton", tbl12)
-				fn4(TextButton, 999)
-				local v17 = fn5(TextButton, Color3.new(1, 1, 1), 0, 1.5)
-
-				fn4(
-					fn3("ImageLabel", {
-						Size = UDim2.new(1, 0, 1, 0),
-						BackgroundTransparency = 1,
-						Image = "rbxassetid://109312391453397",
-						Parent = TextButton,
-					}),
-					999
-				)
-
-				if not isMobile then
-					TextButton.MouseEnter:Connect(function()
-						fn2(v17, 0.15, { Color = Color3.new(1, 1, 1), Transparency = 0 })
-						fn2(TextButton, 0.15, { BackgroundColor3 = tbl.Element })
-					end)
-
-					TextButton.MouseLeave:Connect(function()
-						fn2(v17, 0.18, { Color = Color3.new(1, 1, 1), Transparency = 0 })
-						fn2(TextButton, 0.18, { BackgroundColor3 = tbl.Surface })
-					end)
-				end
-
-				local function fn22(arg3)
-					local absoluteSize = ScreenGui.AbsoluteSize
-					local clamp = math.clamp
-					local v18 =
-						clamp(arg3.X.Scale * absoluteSize.X + arg3.X.Offset, n10 / 2 + 4, absoluteSize.X - n10 / 2 - 4)
-					local n14 = math.clamp(
-						arg3.Y.Scale * absoluteSize.Y + arg3.Y.Offset,
-						n10 / 2 + 4,
-						absoluteSize.Y - n10 / 2 - 4
-					)
-					return UDim2.fromOffset(v18, n14)
-				end
-
-				local v18 = nil
-				local flag3 = nil
-				local position = nil
-
-				fn11(TextButton, function(arg3)
-					v18 = arg3
-					flag3 = false
-					position = TextButton.Position
-					if yeagerHub.Busy then
-						return
-					end
-					fn2(TextButton, 0.1, { Size = UDim2.fromOffset(n10 - 4, n10 - 4) })
-				end, function(arg3)
-					if yeagerHub.Busy then
-						return
-					end
-					local n14 = arg3 - v18
-
-					if n14.Magnitude > 8 then
-						flag3 = true
-					end
-
-					if flag3 then
-						TextButton.Position = fn22(
-							UDim2.new(
-								position.X.Scale,
-								position.X.Offset + n14.X,
-								position.Y.Scale,
-								position.Y.Offset + n14.Y
-							)
-						)
-						return
-					end
-				end, function(arg3, arg4)
-					if yeagerHub.Busy then
-						return
-					end
-					fn2(TextButton, 0.18, { Size = UDim2.fromOffset(44, 44) })
-					if flag3 then
-						buttonPosition = TextButton.Position
-						return
-					end
-
-					if arg4 then
-						return
-					end
-					fn19(not yeagerHub.Open)
-				end)
-
-				fn19 = function(open)
-					if open ~= yeagerHub.Open then
-						if yeagerHub.Busy then
-							return
-						end
-
-						if not yeagerHub.Alive then
-							return
-						end
-
-						yeagerHub.Open = open
-						Frame.Visible = open
-						TextButton.Visible = true
-						local v19 = TextButton
-						local udim2 = UDim2.fromOffset
-
-						v19.Size = udim2(44, 44)
-
-						if open then
-							Frame.BackgroundTransparency = transparency
-							v.Transparency = 0.15
-							fn18()
-							return
-						end
-
-						fn17()
-						return
-					end
-				end
-
-				yeagerHub.Toggle = function()
-					fn19(not yeagerHub.Open)
-				end
-
-				local function setVisible(arg3, arg4)
-					fn19(arg4)
-				end
-
-				yeagerHub.SetVisible = setVisible
-
-				yeagerHub.SetToggleKey = function(arg3, arg4)
-					toggleKey = arg4
-					if isMobile then
-						return
-					end
-					v10.Text = arg4.Name .. " to toggle"
-				end
-
-				yeagerHub.SetOpacity = function(arg3, backgroundTransparency)
-					transparency = backgroundTransparency
-
-					if yeagerHub.Open and not yeagerHub.Busy then
-						Frame.BackgroundTransparency = backgroundTransparency
-						return
-					end
-				end
-
-				yeagerHub.SetBorderAnimation = function() end
-
-				yeagerHub.SetEffectsEnabled = function(arg3, arg4, arg5)
-					local effectsEnabled = arg4 == true
-					yeagerHub.EffectsEnabled = effectsEnabled
-
-					if yeagerHub.Open then
-						fn18()
-					else
-						fn17()
-					end
-
-					fn21()
-					if arg5 then
-						return
-					end
-					local v21 = yeagerHub
-					local notify = yeagerHub.Notify
-					local tbl13 = { Title = "Effects" }
-					local content
-
-					if effectsEnabled then
-						if isMobile then
-							content = "On. May lag on weak phones"
-						else
-							content = "Enabled"
-						end
-					else
-						content = "Disabled"
-					end
-
-					tbl13.Content = content
-					local type_
-
-					if effectsEnabled then
-						if isMobile then
-							type_ = "Warn"
-						else
-							type_ = "Success"
-						end
-					else
-						type_ = "Info"
-					end
-
-					tbl13.Type = type_
-					tbl13.Duration = 2.5
-					notify(v21, tbl13)
-				end
-
-				yeagerHub.SetAccent = function(arg3, arg4, arg5)
-					accent = arg4
-					accent2 = arg5
-					local v21, v22, v23 = ipairs(tbl6)
-					local v24 = __geniter(v21, v22, v23)
-
-					while true do
-						local v25 = table.pack(v24())
-
-						if not v25[1] then
-							break
-						end
-
-						local v26 = v25[3]
-						local exitTo = nil
-
-						while true do
-							if not v26[1].Parent then
-								exitTo = 1
-								break
-							end
-
-							local v27 = v26[1]
-							local v28 = v26[2]
-							local v29
-
-							if v26[3] == 2 then
-								v29 = accent2 or accent
-							else
-								v29 = accent
-							end
-
-							v27[v28] = v29
-							local v30 = table.pack(v24())
-							if v30[1] then
-								v26 = v30[3]
-								continue
-							end
-							break
-						end
-
-						if exitTo == 1 then
-							continue
-						end
-						break
-					end
-
-					if yeagerHub.Current then
-						yeagerHub.Current.IconLabel.ImageColor3 = accent
-					end
-
-					fn20()
-				end
-
-				yeagerHub.SetTheme = function(arg3, themeName)
-					local v21 = tbl2.Themes[themeName]
-
-					if v21 then
-						yeagerHub.ThemeName = themeName
-						yeagerHub:SetAccent(v21[1], v21[2])
-						return
-					end
-				end
-
-				local function destroy()
-					local alive = yeagerHub.Alive
-
-					if alive then
-						yeagerHub.Alive = false
-
-						if connection then
-							connection:Disconnect()
-						end
-
-						table.remove(tbl2.Windows, table.find(tbl2.Windows, yeagerHub))
-						for _, v26 in ipairs(yeagerHub.Connections) do
-							v26:Disconnect()
-						end
-
-						fn17()
-						ScreenGui:Destroy()
-						if genv.__yeagerHub ~= yeagerHub then
-							return
-						end
-						genv.__yeagerHub = nil
-						return
-					end
-				end
-
-				yeagerHub.Destroy = destroy
-
-				v6.MouseButton1Click:Connect(function()
-					fn19(false)
-				end)
-
-				fn15(UserInputService.InputBegan, function(arg3, arg4)
-					if yeagerHub.Listening then
-						return
-					end
-
-					if UserInputService:GetFocusedTextBox() then
-						return
-					end
-
-					if arg4 and toggleKey ~= Enum.KeyCode.LeftControl then
-						return
-					end
-
-					if arg3.KeyCode ~= toggleKey then
-						return
-					end
-					fn19(not yeagerHub.Open)
-				end)
-
-				local v23 = nil
-				local position2 = nil
-
-				local function fn23(arg3)
-					v23 = arg3
-					position2 = Frame.Position
-				end
-
-				local function fn24(arg3)
-					local n16 = arg3 - v23
-					Frame.Position = UDim2.new(
-						position2.X.Scale,
-						position2.X.Offset + n16.X,
-						position2.Y.Scale,
-						position2.Y.Offset + n16.Y
-					)
-				end
-
-				fn11(Frame3, fn23, fn24)
-
-				local ImageButton = fn3("ImageButton", {
-					Name = "ResizeHandle",
-					AnchorPoint = Vector2.new(1, 1),
-					Position = UDim2.new(1, -4, 1, -4),
-					Size = UDim2.new(0, 24, 0, 24),
-					BackgroundTransparency = 1,
-					AutoButtonColor = false,
-					Image = "rbxassetid://120997033468887",
-					ImageColor3 = tbl.SubText,
-					ZIndex = 5,
-					Parent = Frame,
-				})
-
-				local v26 = nil
-				local scale = nil
-				local position3 = nil
-
-				local function fn25(arg3)
-					v26 = arg3
-					scale = UIScale.Scale
-					position3 = Frame.Position
-				end
-
-				local function fn26(arg3)
-					if yeagerHub.Open then
-						local n17 = arg3 - v26
-						local n18 = math.min(
-							math.max(1, ScreenGui.AbsoluteSize.X - Frame.AbsolutePosition.X - 6) / n7,
-							math.max(1, ScreenGui.AbsoluteSize.Y - Frame.AbsolutePosition.Y - 6) / n8
-						)
-						local scale2 = math.clamp(
-							scale + (n17.X * n7 + n17.Y * n8) / (n7 * n7 + n8 * n8),
-							math.min(0.45, n18),
-							n18
-						)
-						local n19 = (scale2 - scale) / 2
-						Frame.Position =
-							UDim2.new(0.5, position3.X.Offset + n7 * n19, 0.5, position3.Y.Offset + n8 * n19)
-						UIScale.Scale = scale2
-						return
-					end
-				end
-
-				local function fn27(arg3, arg4)
-					if arg4 then
-						return
-					end
-
-					if yeagerHub.Alive then
-						if UIScale.Scale == scale then
-							return
-						end
-
-						local viewportSize = workspace.CurrentCamera.ViewportSize
-						local scale2 = UIScale.Scale
-						local v27
-
-						if isMobile then
-							n9 = scale2 / 1
-							v27 = writefile
-						else
-							n9 = scale2 / math.min(1, viewportSize.X / 1280, viewportSize.Y / 720)
-							v27 = writefile
-						end
-
-						if v27 then
-							local ok, result = pcall(function()
-								if isfolder and makefolder and not isfolder("YeagerUi") then
-									makefolder("YeagerUi")
-								end
-
-								writefile(str, tostring(n9))
-							end)
-
-							if not ok then
-								warn("[Yeager UI] Save scale failed", result)
-								return
-							end
-						end
-
-						return
-					end
-				end
-
-				fn11(ImageButton, fn25, fn26, fn27)
-			end
-
-			do
-				local fn22
-
-				fn22 = function(arg3, parent, arg4)
-					local v16 = parent
-					local n14 = 0
-
-					local function fn23()
-						n14 += 1
-						return n14
-					end
-
-					local function fn24(arg5, arg6, arg7)
-						local tbl12 = { Size = UDim2.new(1, 0, 0, arg5 or 38) }
-						local element
-
-						if arg6 then
-							element = accent or tbl.Element
-						else
-							element = tbl.Element
-						end
-
-						tbl12.BackgroundColor3 = element
-						local Frame10, v17
-
-						if arg6 then
-							tbl12.BackgroundTransparency = 0.08
-							tbl12.BorderSizePixel = 0
-							tbl12.LayoutOrder = fn23()
-							tbl12.Parent = parent
-							Frame10 = fn3("Frame", tbl12)
-							fn4(Frame10, 8)
-							v17 = fn5(Frame10, accent or tbl.Stroke, 0.25)
-							fn16(Frame10, "BackgroundColor3")
-							fn16(v17, "Color")
-							if not arg7 then
-								return Frame10, v17
-							end
-						else
-							tbl12.BackgroundTransparency = 0.35
-							tbl12.BorderSizePixel = 0
-							tbl12.LayoutOrder = fn23()
-							tbl12.Parent = parent
-							Frame10 = fn3("Frame", tbl12)
-							fn4(Frame10, 8)
-							v17 = fn5(Frame10, tbl.Stroke, 0.65)
-							if not arg7 then
-								return Frame10, v17
-							end
-						end
-
-						table.insert(tbl7, { Name = arg7, Query = string.lower(arg7), Frame = Frame10, Page = arg4 })
-						return Frame10, v17
-					end
-
-					local function fn25(arg5)
-						if not arg5.Desc then
-							return 38
-						end
-
-						if isMobile then
-							return 46
-						end
-						return 50
-					end
-
-					local function fn26(parent2, arg5, arg6, arg7)
-						if arg5.Desc then
-							local v17 = fn7({
-								Position = UDim2.new(0, 12, 0, 7),
-								Size = UDim2.new(1, -arg7, 0, 17),
-								Text = arg5.Name or arg6,
-								TextSize = 13,
-								TextTruncate = Enum.TextTruncate.AtEnd,
-								Parent = parent2,
-							})
-
-							local tbl12 = {
-								Position = UDim2.new(0, 12, 0, 26),
-								Size = UDim2.new(1, -arg7, 0, 14),
-								Name = "Description",
-								Text = arg5.Desc,
-								TextSize = 11,
-								TextColor3 = tbl.SubText,
-							}
-
-							tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-							tbl12.Parent = parent2
-							fn7(tbl12)
-							return v17
-						end
-
-						return fn7({
-							Position = UDim2.new(0, 12, 0, 0),
-							Size = UDim2.new(1, -arg7, 1, 0),
-							Text = arg5.Name or arg6,
-							TextSize = 13,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							Parent = parent2,
-						})
-					end
-
-					local function fn27(arg5, arg6, arg7, arg8, arg9)
-						local n15 = arg8 or 0.35
-						local n16 = math.max(n15 - 0.16, 0.04)
-						local n17 = math.max(n15 - 0.26, 0)
-
-						if not isMobile then
-							arg7.MouseEnter:Connect(function()
-								fn2(arg5, 0.14, { BackgroundTransparency = n16 })
-								if arg9 then
-									return
-								end
-								fn2(arg6, 0.14, { Color = tbl.Stroke, Transparency = 0.35 })
-							end)
-
-							arg7.MouseLeave:Connect(function()
-								fn2(arg5, 0.16, { BackgroundTransparency = n15 })
-								if arg9 then
-									return
-								end
-								fn2(arg6, 0.16, { Color = tbl.Stroke, Transparency = 0.65 })
-							end)
-						end
-
-						arg7.InputBegan:Connect(function(input)
-							if fn10(input) then
-								fn2(arg5, 0.08, { BackgroundTransparency = n17 })
-								local connection2 = nil
-
-								connection2 = input.Changed:Connect(function()
-									if input.UserInputState ~= Enum.UserInputState.End then
-										return
-									end
-									connection2:Disconnect()
-									fn2(arg5, 0.16, { BackgroundTransparency = n15 })
-								end)
-
-								return
-							end
-						end)
-					end
-
-					local function fn28(arg5, arg6)
-						fn11(
-							arg5,
-							function(arg7)
-								arg4.ScrollingEnabled = false
-								arg6(arg7)
-							end,
-							arg6,
-							function()
-								arg4.ScrollingEnabled = true
-							end
-						)
-					end
-
-					local function fn29(arg5, arg6)
-						if arg5.Flag then
-							tbl2.Flags[arg5.Flag] = arg6
-							return
-						end
-					end
-
-					arg3.Section = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-
-						local Frame10 = fn3("Frame", {
-							Size = UDim2.new(1, 0, 0, 0),
-							AutomaticSize = Enum.AutomaticSize.Y,
-							BackgroundColor3 = tbl.Surface,
-							BackgroundTransparency = 0.15,
-							BorderSizePixel = 0,
-							LayoutOrder = fn23(),
-							Parent = v16,
-						})
-
-						fn4(Frame10, 10)
-						fn5(Frame10, tbl.Stroke, 0.35)
-						local n16, n17, n18, n19
-
-						if isMobile then
-							n16 = 8
-							n17 = 8
-							n18 = 8
-
-							n19 = 8
-						else
-							n16 = 10
-							n17 = 10
-							n18 = 10
-							n19 = 10
-						end
-
-						fn6(Frame10, n16, n17, n18, n19)
-						local tbl12 = {}
-						local udim = UDim.new
-						local n20
-
-						if isMobile then
-							n20 = 4
-						else
-							n20 = 6
-						end
-
-						tbl12.Padding = udim(0, n20)
-						tbl12.SortOrder = Enum.SortOrder.LayoutOrder
-						tbl12.Parent = Frame10
-						fn3("UIListLayout", tbl12)
-						local Frame11 = fn3("Frame", {
-							Size = UDim2.new(1, 0, 0, 18),
-							BackgroundTransparency = 1,
-							LayoutOrder = 0,
-							Parent = Frame10,
-						})
-
-						fn7({
-							Position = UDim2.new(0, 2, 0, 0),
-							Size = UDim2.new(1, -4, 1, 0),
-							Text = string.upper(v18.Name or "Section"),
-							Font = tbl.FontBold,
-							TextSize = 11,
-							TextColor3 = tbl.SubText,
-							Parent = Frame11,
-						})
-
-						if arg3.Page then
-							parent = Frame10
-						end
-
-						local tbl13 = {}
-						fn22(tbl13, Frame10, arg4)
-						return tbl13
-					end
-
-					arg3.AddParagraph = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn24(0)
-						v18.AutomaticSize = Enum.AutomaticSize.Y
-						v18:SetAttribute("YeagerParagraphText", v17.Text or "")
-						fn6(v18, 12, 8, 12, 8)
-
-						fn3(
-							"UIListLayout",
-							{ Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = v18 }
-						)
-						local tbl12 = {}
-						local title = v17.Title
-						local tbl13, text
-
-						if title then
-							tbl12.Text = title
-							tbl12.Font = tbl.FontBold
-							tbl12.TextSize = 13
-							tbl12.TextWrapped = true
-							tbl12.Size = UDim2.new(1, 0, 0, 16)
-							tbl12.AutomaticSize = Enum.AutomaticSize.Y
-							tbl12.Parent = v18
-							fn7(tbl12)
-							tbl13 = { Name = "ParagraphBody" }
-							text = v17.Text or ""
-						else
-							tbl12.Text = ""
-							tbl12.Font = tbl.FontBold
-							tbl12.TextSize = 13
-							tbl12.TextWrapped = true
-							tbl12.Size = UDim2.new(1, 0, 0, 16)
-							tbl12.AutomaticSize = Enum.AutomaticSize.Y
-							tbl12.Parent = v18
-							fn7(tbl12)
-							tbl13 = { Name = "ParagraphBody" }
-							text = v17.Text or ""
-						end
-
-						tbl13.Text = text
-						tbl13.TextColor3 = tbl.SubText
-						tbl13.TextSize = 12
-						tbl13.TextWrapped = true
-						tbl13.LayoutOrder = 1
-						tbl13.Size = UDim2.new(1, 0, 0, 0)
-						tbl13.AutomaticSize = Enum.AutomaticSize.Y
-						tbl13.Parent = v18
-						local v21 = fn7(tbl13)
-						local tbl14 = { Instance = v18 }
-
-						local function set(arg7, text2)
-							if yeagerHub.Alive then
-								if v21.Text == text2 then
-									return
-								end
-
-								v21.Text = text2
-								return
-							end
-						end
-
-						tbl14.Set = set
-						return tbl14
-					end
-
-					arg3.Label = function(arg5, arg6)
-						local v17 = fn14(arg6)
-
-						local tbl12 = {
-							Size = UDim2.new(1, 0, 0, 18),
-							AutomaticSize = Enum.AutomaticSize.Y,
-							Text = v17.Name or v17.Text or "",
-							TextColor3 = tbl.SubText,
-							TextSize = 12,
-							TextWrapped = true,
-							LayoutOrder = fn23(),
-						}
-
-						tbl12.Parent = parent
-						local v18 = fn7(tbl12)
-						fn6(v18, 2, 2, 2, 2)
-
-						return {
-							Set = function(arg7, text)
-								v18.Text = text
-							end,
-						}
-					end
-
-					arg3.Button = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-
-						local callback = v18.Callback
-						local fn30, flag3, v19, name2
-
-						if callback then
-							fn30 = callback
-							flag3 = v18.Style == "Accent"
-							v19 = fn25(v18)
-							name2 = v18.Name or "Button"
-						else
-							fn30 = function() end
-
-							flag3 = v18.Style == "Accent"
-							v19 = fn25(v18)
-							name2 = v18.Name or "Button"
-						end
-
-						local v20, v21 = fn24(v19, flag3, name2)
-
-						local TextButton2 = fn3("TextButton", {
-							Size = UDim2.new(1, 0, 1, 0),
-							BackgroundTransparency = 1,
-							Text = "",
-							AutoButtonColor = false,
-							ClipsDescendants = true,
-							Parent = v20,
-						})
-
-						fn4(TextButton2, 8)
-						local v22, v23, n17
-
-						if flag3 then
-							local tbl12 = { Size = UDim2.new(1, 0, 1, 0) }
-							local name3 = v18.Name
-							local textXAlignment
-
-							if name3 then
-								tbl12.Text = name3
-								tbl12.Font = tbl.FontBold
-								tbl12.TextSize = 13
-								tbl12.TextColor3 = Color3.new(1, 1, 1)
-								textXAlignment = Enum.TextXAlignment
-							else
-								tbl12.Text = "Button"
-								tbl12.Font = tbl.FontBold
-								tbl12.TextSize = 13
-								tbl12.TextColor3 = Color3.new(1, 1, 1)
-								textXAlignment = Enum.TextXAlignment
-							end
-
-							tbl12.TextXAlignment = textXAlignment.Center
-							tbl12.Parent = v20
-							v22 = fn7(tbl12)
-							v23 = nil
-							n17 = 0.08
-						else
-							local button = fn26(v20, v18, "Button", 40)
-
-							local ImageLabel2 = fn3("ImageLabel", {
-								BackgroundTransparency = 1,
-								AnchorPoint = Vector2.new(1, 0.5),
-								Position = UDim2.new(1, -12, 0.5, 0),
-								Size = UDim2.new(0, 14, 0, 14),
-								Image = "rbxassetid://126507964682213",
-								ImageColor3 = tbl.SubText,
-								Parent = v20,
-							})
-
-							v23 = ImageLabel2
-							v22 = button
-							n17 = 0.35
-						end
-
-						fn27(v20, v21, TextButton2, n17, flag3)
-
-						if v23 and not isMobile then
-							TextButton2.MouseEnter:Connect(function()
-								fn2(v23, 0.14, { Position = UDim2.new(1, -10, 0.5, 0), ImageColor3 = tbl.Text })
-							end)
-
-							local mouseLeave = TextButton2.MouseLeave
-							local v24 = mouseLeave
-							local connect = mouseLeave.Connect
-
-							local function fn31()
-								fn2(v23, 0.16, { Position = UDim2.new(1, -12, 0.5, 0), ImageColor3 = tbl.SubText })
-							end
-
-							connect(v24, fn31)
-						end
-
-						local inputBegan = TextButton2.InputBegan
-						local v24 = inputBegan
-						local connect = inputBegan.Connect
-
-						local function fn31(arg7)
-							if fn10(arg7) then
-								fn13(TextButton2, arg7.Position.X, UIScale.Scale)
-								return
-							end
-						end
-
-						connect(v24, fn31)
-						local mouseButton1Click = TextButton2.MouseButton1Click
-						local v25 = mouseButton1Click
-						local connect2 = mouseButton1Click.Connect
-
-						local function fn32()
-							local spawn = task.spawn
-
-							spawn(fn30)
-						end
-
-						connect2(v25, fn32)
-						local tbl12 = {}
-
-						local function fire()
-							local spawn = task.spawn
-
-							spawn(fn30)
-						end
-
-						tbl12.Fire = fire
-
-						tbl12.SetText = function(arg7, text)
-							v22.Text = text
-						end
-
-						return tbl12
-					end
-
-					arg3.Toggle = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-
-						local callback = v18.Callback or function() end
-
-						local flag3 = v18.Default == true
-						local v19, v20 = fn24(fn25(v18), false, v18.Name or "Toggle")
-
-						local TextButton2 = fn3("TextButton", {
-							AnchorPoint = Vector2.new(1, 0.5),
-							Position = UDim2.new(1, -12, 0.5, 0),
-							Size = UDim2.new(0, 36, 0, 20),
-							BackgroundTransparency = 1,
-							Text = "",
-							AutoButtonColor = false,
-							Parent = v19,
-						})
-
-						fn26(v19, v18, "Toggle", 64)
-
-						local Frame10 = fn3("Frame", {
-							AnchorPoint = Vector2.new(1, 0.5),
-							Position = UDim2.new(1, -12, 0.5, 0),
-							Size = UDim2.new(0, 36, 0, 20),
-							BackgroundColor3 = tbl.Off,
-							BorderSizePixel = 0,
-							Parent = v19,
-						})
-
-						fn4(Frame10, 10)
-						local tbl12 = { Size = UDim2.new(1, 0, 1, 0), BackgroundColor3 = accent }
-						local backgroundTransparency
-
-						if flag3 then
-							backgroundTransparency = 0
-						else
-							backgroundTransparency = 1
-						end
-
-						tbl12.BackgroundTransparency = backgroundTransparency
-						tbl12.BorderSizePixel = 0
-						tbl12.Parent = Frame10
-						local Frame11 = fn3("Frame", tbl12)
-						fn4(Frame11, 10)
-						fn16(Frame11, "BackgroundColor3")
-
-						local Frame12 = fn3("Frame", {
-							Position = UDim2.new(0, 3, 0.5, -7),
-							Size = UDim2.new(0, 14, 0, 14),
-							BackgroundColor3 = tbl.SubText,
-							BorderSizePixel = 0,
-							ZIndex = 2,
-							Parent = Frame10,
-						})
-
-						fn4(Frame12, 7)
-						fn27(v19, v20, TextButton2)
-
-						local function fn30(arg7)
-							local n17
-
-							if arg7 then
-								n17 = 0.18
-							else
-								n17 = 0
-							end
-
-							if flag3 then
-								fn2(Frame11, n17, { BackgroundTransparency = 0 })
-								fn2(
-									Frame12,
-									n17,
-									{ Position = UDim2.new(1, -17, 0.5, -7), BackgroundColor3 = Color3.new(1, 1, 1) }
-								)
-								return
-							end
-
-							fn2(Frame11, n17, { BackgroundTransparency = 1 })
-							fn2(Frame12, n17, { Position = UDim2.new(0, 3, 0.5, -7), BackgroundColor3 = tbl.SubText })
-						end
-
-						local tbl13 = {}
-
-						local function set(arg7, arg8, arg9)
-							flag3 = arg8 == true
-							fn30(true)
-							fn29(v18, flag3)
-							if arg9 then
-								return
-							end
-							task.spawn(callback, flag3)
-						end
-
-						tbl13.Set = set
-
-						local function get()
-							return flag3
-						end
-
-						tbl13.Get = get
-						local mouseButton1Click = TextButton2.MouseButton1Click
-						local v24 = mouseButton1Click
-						local connect = mouseButton1Click.Connect
-
-						local function fn31()
-							tbl13:Set(not flag3)
-						end
-
-						connect(v24, fn31)
-						fn30(false)
-						fn29(v18, flag3)
-						if not v18.Flag then
-							return tbl13
-						end
-
-						tbl2.Controls[v18.Flag] = tbl13
-						return tbl13
-					end
-
-					arg3.Slider = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-
-						local callback = v18.Callback
-						local fn30, n17, max, n18
-
-						if callback then
-							fn30 = callback
-							local min = v18.Min
-
-							if min then
-								n17 = min
-								max = v18.Max
-								n18 = max or 100
-							else
-								local n19 = 0
-								n17 = n19
-								max = v18.Max
-								n18 = max or 100
-							end
-						else
-							fn30 = function() end
-
-							local min = v18.Min
-
-							if min then
-								n17 = min
-								max = v18.Max
-								n18 = max or 100
-							else
-								n17 = 0
-								n18 = v18.Max or 100
-							end
-						end
-
-						local increment = v18.Increment or 1
-						local n19 = math.clamp(v18.Default or n17, n17, n18)
-						local v19 = fn24(54, false, v18.Name or "Slider")
-						local tbl12 = { Position = UDim2.new(0, 12, 0, 8), Size = UDim2.new(1, -84, 0, 18) }
-						tbl12.Text = v18.Name or "Slider"
-						tbl12.TextSize = 13
-						tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-						tbl12.Parent = v19
-						fn7(tbl12)
-
-						local Frame10 = fn3("Frame", {
-							AnchorPoint = Vector2.new(1, 0),
-							Position = UDim2.new(1, -12, 0, 7),
-							Size = UDim2.new(0, 58, 0, 20),
-							BackgroundColor3 = tbl.Background,
-							BackgroundTransparency = 0.2,
-							BorderSizePixel = 0,
-							Parent = v19,
-						})
-
-						fn4(Frame10, 5)
-						fn5(Frame10, tbl.Stroke, 0.5)
-
-						local v20 = fn7({
-							Size = UDim2.new(1, 0, 1, 0),
-							TextXAlignment = Enum.TextXAlignment.Center,
-							Font = tbl.FontBold,
-							TextSize = 11,
-							TextColor3 = tbl.Text,
-							Parent = Frame10,
-						})
-
-						local Frame11 = fn3("Frame", {
-							Position = UDim2.new(0, 12, 0, 38),
-							Size = UDim2.new(1, -24, 0, 4),
-							BackgroundColor3 = tbl.Off,
-							BorderSizePixel = 0,
-							Parent = v19,
-						})
-
-						fn4(Frame11, 2)
-						local tbl13 = {
-							Size = UDim2.new(0, 0, 1, 0),
-							BackgroundColor3 = accent,
-							BorderSizePixel = 0,
-							Parent = Frame11,
-						}
-
-						local Frame12 = fn3("Frame", tbl13)
-						fn4(Frame12, 2)
-						fn16(Frame12, "BackgroundColor3")
-
-						local Frame13 = fn3("Frame", {
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.new(0, 0, 0.5, 0),
-							Size = UDim2.new(0, 12, 0, 12),
-							BackgroundColor3 = Color3.new(1, 1, 1),
-							BorderSizePixel = 0,
-							Parent = Frame11,
-						})
-
-						fn4(Frame13, 6)
-						fn5(Frame13, tbl.Background, 0.2, 1.5)
-
-						local TextButton2 = fn3("TextButton", {
-							Position = UDim2.new(0, 6, 0, 26),
-							Size = UDim2.new(1, -12, 0, 26),
-							BackgroundTransparency = 1,
-							Text = "",
-							AutoButtonColor = false,
-							Parent = v19,
-						})
-
-						local function fn31(arg7)
-							return math.clamp(
-								math.floor((math.floor((arg7 - n17) / increment + 0.5) * increment + n17) * 10000 + 0.5)
-									/ 10000,
-								n17,
-								n18
-							)
-						end
-
-						local function fn32(arg7)
-							local v22 = arg7
-							local n22, v23, v24
-
-							if n18 ~= n17 then
-								n22 = (n19 - n17) / (n18 - n17)
-
-								if v22 then
-									fn2(Frame12, 0.16, { Size = UDim2.new(n22, 0, 1, 0) })
-
-									fn2(Frame13, 0.16, { Position = UDim2.new(n22, 0, 0.5, 0) })
-								else
-									Frame12.Size = UDim2.new(n22, 0, 1, 0)
-
-									Frame13.Position = UDim2.new(n22, 0, 0.5, 0)
-								end
-							else
-								n22 = 0
-
-								if v22 then
-									fn2(Frame12, 0.16, { Size = UDim2.new(n22, 0, 1, 0) })
-
-									fn2(Frame13, 0.16, { Position = UDim2.new(n22, 0, 0.5, 0) })
-								else
-									Frame12.Size = UDim2.new(n22, 0, 1, 0)
-
-									Frame13.Position = UDim2.new(n22, 0, 0.5, 0)
-								end
-							end
-
-							v20.Text = tostring(n19) .. (v18.Suffix or "")
-						end
-
-						local function fn33(arg7)
-							local v22 = fn31(
-								n17
-									+ (n18 - n17)
-										* math.clamp(
-											(arg7 - Frame11.AbsolutePosition.X) / math.max(Frame11.AbsoluteSize.X, 1),
-											0,
-											1
-										)
-							)
-
-							if v22 ~= n19 then
-								n19 = v22
-								fn32(false)
-								if not v18.Flag then
-									task.spawn(fn30, n19)
-									return
-								end
-							end
-						end
-
-						local tbl14 = {}
-
-						local function set(arg7, arg8, arg9)
-							local v22 = fn31(arg8)
-							local flag3 = v22 ~= n19
-							n19 = v22
-							fn32(true)
-							fn29(v18, n19)
-
-							if flag3 and not arg9 then
-								task.spawn(fn30, n19)
-								return
-							end
-						end
-
-						tbl14.Set = set
-
-						tbl14.Get = function()
-							return n19
-						end
-
-						local function fn34(arg7)
-							arg4.ScrollingEnabled = false
-							fn2(Frame13, 0.12, { Size = UDim2.new(0, 15, 0, 15) })
-							fn33(arg7.X)
-						end
-
-						local function fn35(arg7)
-							fn33(arg7.X)
-						end
-
-						local function fn36()
-							arg4.ScrollingEnabled = true
-
-							fn2(Frame13, 0.14, { Size = UDim2.new(0, 12, 0, 12) })
-
-							if yeagerHub.Alive and v18.Flag then
-								if tbl2.Flags[v18.Flag] == n19 then
-									return
-								end
-
-								fn29(v18, n19)
-								task.spawn(fn30, n19)
-								return
-							end
-						end
-
-						fn11(TextButton2, fn34, fn35, fn36)
-						fn32(false)
-						fn29(v18, n19)
-						if not v18.Flag then
-							return tbl14
-						end
-
-						tbl2.Controls[v18.Flag] = tbl14
-						return tbl14
-					end
-
-					arg3.Dropdown = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-
-						local callback = v18.Callback or function() end
-
-						local options = v18.Options
-						local tbl12, multiSelect, tbl13, fn30, flag3, name2
-
-						if options then
-							tbl12 = options
-							multiSelect = v18.MultiSelect
-							local default = v18.Default
-
-							if multiSelect then
-								if type(default) ~= "table" then
-									tbl13 = {}
-								else
-									tbl13 = default
-								end
-							else
-								tbl13 = default
-							end
-
-							fn30 = function()
-								if multiSelect then
-									if #tbl13 > 0 then
-										local str3 = table.concat(tbl13, ", ")
-										if str3 then
-											return str3
-										end
-									end
-
-									return "none"
-								end
-
-								if tbl13 ~= nil then
-									return (tostring(tbl13))
-								end
-								return "none"
-							end
-
-							flag3 = false
-							name2 = v18.Name or "Dropdown"
-						else
-							tbl12 = {}
-							multiSelect = v18.MultiSelect
-							local default = v18.Default
-
-							if multiSelect then
-								if type(default) ~= "table" then
-									tbl13 = {}
-								else
-									tbl13 = default
-								end
-							else
-								tbl13 = default
-							end
-
-							fn30 = function()
-								if multiSelect then
-									if #tbl13 > 0 then
-										local str3 = table.concat(tbl13, ", ")
-										if str3 then
-											return str3
-										end
-									end
-
-									return "none"
-								end
-
-								if tbl13 ~= nil then
-									return (tostring(tbl13))
-								end
-								return "none"
-							end
-
-							flag3 = false
-							name2 = v18.Name or "Dropdown"
-						end
-
-						local v19, v20 = fn24(38, false, name2)
-						v19.ClipsDescendants = true
-
-						local TextButton2 = fn3("TextButton", {
-							Size = UDim2.new(1, 0, 0, 38),
-							BackgroundTransparency = 1,
-							Text = "",
-							AutoButtonColor = false,
-							Parent = v19,
-						})
-
-						fn7({
-							Position = UDim2.new(0, 12, 0, 0),
-							Size = UDim2.new(0.5, -12, 0, 38),
-							Text = v18.Name or "Dropdown",
-							TextSize = 13,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							Parent = v19,
-						})
-
-						local v21 = fn7({
-							AnchorPoint = Vector2.new(1, 0),
-							Position = UDim2.new(1, -32, 0, 0),
-							Size = UDim2.new(0.5, -32, 0, 38),
-							TextSize = 12,
-							TextXAlignment = Enum.TextXAlignment.Right,
-							TextColor3 = tbl.SubText,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							Text = fn30(),
-							Parent = v19,
-						})
-
-						local ImageLabel2 = fn3("ImageLabel", {
-							BackgroundTransparency = 1,
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.new(1, -18, 0, 19),
-							Size = UDim2.new(0, 12, 0, 12),
-							Image = "rbxassetid://95086910949405",
-							ImageColor3 = tbl.SubText,
-							Parent = v19,
-						})
-
-						local ScrollingFrame2 = fn3("ScrollingFrame", {
-							Position = UDim2.new(0, 6, 0, 42),
-							Size = UDim2.new(1, -12, 1, -48),
-							BackgroundTransparency = 1,
-							BorderSizePixel = 0,
-							ScrollBarThickness = 2,
-							Visible = false,
-							ScrollingEnabled = false,
-							CanvasSize = UDim2.new(),
-							AutomaticCanvasSize = Enum.AutomaticSize.Y,
-							Parent = v19,
-						})
-
-						fn16(ScrollingFrame2, "ScrollBarImageColor3")
-						fn3("UIListLayout", {
-							Padding = UDim.new(0, 2),
-							SortOrder = Enum.SortOrder.LayoutOrder,
-							Parent = ScrollingFrame2,
-						})
-						fn27(v19, v20, TextButton2)
-						local tbl14 = {}
-
-						local function fn31()
-							return 42 + math.min(#tbl12, 5) * 28 + 6
-						end
-
-						local tbl15 = {}
-
-						local function fn32()
-							local v22 = pairs
-
-							for k, v23 in v22(tbl14) do
-								local flag4
-
-								if multiSelect then
-									flag4 = table.find(tbl13, k) or k == tbl13
-								else
-									flag4 = k == tbl13
-								end
-
-								local tbl16 = {}
-								local backgroundTransparency
-
-								if flag4 then
-									backgroundTransparency = 0.15
-								else
-									backgroundTransparency = 1
-								end
-
-								tbl16.BackgroundTransparency = backgroundTransparency
-								local text
-
-								if flag4 then
-									text = tbl.Text or tbl.SubText
-								else
-									text = tbl.SubText
-									tbl16.TextColor3 = text
-									fn2(v23, 0.14, tbl16)
-									continue
-								end
-
-								tbl16.TextColor3 = text
-								fn2(v23, 0.14, tbl16)
-							end
-						end
-
-						local function fn33(visible)
-							flag3 = visible
-							ScrollingFrame2.Visible = visible
-							ScrollingFrame2.ScrollingEnabled = visible
-							local tbl16 = {}
-							local udim2 = UDim2.new
-							local n22
-
-							if visible then
-								n22 = fn31() or 38
-							else
-								n22 = 38
-							end
-
-							tbl16.Size = udim2(1, 0, 0, n22)
-							fn2(v19, 0.2, tbl16)
-							local tbl17 = {}
-							local rotation
-
-							if visible then
-								rotation = 180
-							else
-								rotation = 0
-							end
-
-							tbl17.Rotation = rotation
-							fn2(ImageLabel2, 0.2, tbl17)
-						end
-
-						local function fn34()
-							for _, v27 in pairs(tbl14) do
-								v27:Destroy()
-							end
-
-							tbl14 = {}
-							for v32, v33 in ipairs(tbl12) do
-								local TextButton3 = fn3("TextButton", {
-									Size = UDim2.new(1, 0, 0, 26),
-									BackgroundColor3 = tbl.ElementHover,
-									BackgroundTransparency = 1,
-									AutoButtonColor = false,
-									Text = tostring(v33),
-									Font = tbl.Font,
-									TextSize = 12,
-									TextColor3 = tbl.SubText,
-									TextXAlignment = Enum.TextXAlignment.Left,
-									LayoutOrder = v32,
-									Parent = ScrollingFrame2,
-								})
-
-								fn4(TextButton3, 6)
-								fn6(TextButton3, 10, 0, 10, 0)
-								tbl14[v33] = TextButton3
-								local mouseButton1Click = TextButton3.MouseButton1Click
-								local v34 = mouseButton1Click
-								local connect = mouseButton1Click.Connect
-
-								local function fn35()
-									if multiSelect then
-										local v35 = table.clone(tbl13)
-										local v36 = table.find(v35, v33)
-
-										if v36 then
-											table.remove(v35, v36)
-										else
-											table.insert(v35, v33)
-										end
-
-										tbl15:Set(v35)
-										return
-									end
-
-									tbl15:Set(v33)
-									fn33(false)
-								end
-
-								connect(v34, fn35)
-							end
-
-							fn32()
-							if flag3 then
-								v19.Size = UDim2.new(1, 0, 0, fn31())
-								return
-							end
-						end
-
-						tbl15.Set = function(arg7, arg8, arg9)
-							tbl13 = arg8
-							v21.Text = fn30()
-							fn32()
-							fn29(v18, arg8)
-							if arg9 then
-								return
-							end
-							task.spawn(callback, arg8)
-						end
-
-						tbl15.Get = function()
-							return tbl13
-						end
-
-						local function refresh(arg7, arg8)
-							tbl12 = arg8 or {}
-							fn34()
-						end
-
-						tbl15.Refresh = refresh
-
-						TextButton2.MouseButton1Click:Connect(function()
-							fn33(not flag3)
-						end)
-
-						fn34()
-						fn29(v18, tbl13)
-						return tbl15
-					end
-
-					arg3.Textbox = function(arg5, arg6)
-						local v17 = arg6
-
-						local v19 = fn14(v17)
-
-						local callback = v19.Callback or function() end
-
-						local name2 = v19.Name
-						local textbox, tbl12, v20, tbl13, placeholder, text, text2
-
-						if name2 then
-							textbox = fn24(38, false, name2)
-							tbl12 =
-								{ Position = UDim2.new(0, 12, 0, 0), Size = UDim2.new(0.44999998807907104, -12, 1, 0) }
-							local name3 = v19.Name
-
-							if name3 then
-								tbl12.Text = name3
-								tbl12.TextSize = 13
-
-								tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-								tbl12.Parent = textbox
-								fn7(tbl12)
-
-								tbl13 = {
-									AnchorPoint = Vector2.new(1, 0.5),
-									Position = UDim2.new(1, -8, 0.5, 0),
-									Size = UDim2.new(0.5, -4, 0, 26),
-									BackgroundColor3 = tbl.Background,
-									BackgroundTransparency = 0.2,
-									BorderSizePixel = 0,
-									ClearTextOnFocus = false,
-								}
-
-								local default = v19.Default
-
-								if default then
-									tbl13.Text = default
-									placeholder = v19.Placeholder or "type here"
-								else
-									text = ""
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								end
-							else
-								text2 = "Textbox"
-								tbl12.Text = text2
-								tbl12.TextSize = 13
-
-								tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-								tbl12.Parent = textbox
-								fn7(tbl12)
-
-								tbl13 = {
-									AnchorPoint = Vector2.new(1, 0.5),
-									Position = UDim2.new(1, -8, 0.5, 0),
-									Size = UDim2.new(0.5, -4, 0, 26),
-									BackgroundColor3 = tbl.Background,
-									BackgroundTransparency = 0.2,
-									BorderSizePixel = 0,
-									ClearTextOnFocus = false,
-								}
-
-								text = v19.Default
-
-								if text then
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								else
-									text = ""
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								end
-							end
-						else
-							textbox = fn24(38, false, "Textbox")
-							tbl12 =
-								{ Position = UDim2.new(0, 12, 0, 0), Size = UDim2.new(0.44999998807907104, -12, 1, 0) }
-							text2 = v19.Name
-
-							if text2 then
-								tbl12.Text = text2
-								tbl12.TextSize = 13
-
-								tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-								tbl12.Parent = textbox
-								fn7(tbl12)
-
-								tbl13 = {
-									AnchorPoint = Vector2.new(1, 0.5),
-									Position = UDim2.new(1, -8, 0.5, 0),
-									Size = UDim2.new(0.5, -4, 0, 26),
-									BackgroundColor3 = tbl.Background,
-									BackgroundTransparency = 0.2,
-									BorderSizePixel = 0,
-									ClearTextOnFocus = false,
-								}
-
-								text = v19.Default
-
-								if text then
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								else
-									text = ""
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								end
-							else
-								tbl12.Text = "Textbox"
-								tbl12.TextSize = 13
-
-								tbl12.TextTruncate = Enum.TextTruncate.AtEnd
-								tbl12.Parent = textbox
-								fn7(tbl12)
-
-								tbl13 = {
-									AnchorPoint = Vector2.new(1, 0.5),
-									Position = UDim2.new(1, -8, 0.5, 0),
-									Size = UDim2.new(0.5, -4, 0, 26),
-									BackgroundColor3 = tbl.Background,
-									BackgroundTransparency = 0.2,
-									BorderSizePixel = 0,
-									ClearTextOnFocus = false,
-								}
-
-								text = v19.Default
-
-								if text then
-									tbl13.Text = text
-									placeholder = v19.Placeholder or "type here"
-								else
-									tbl13.Text = ""
-									placeholder = v19.Placeholder or "type here"
-								end
-							end
-						end
-
-						tbl13.PlaceholderText = placeholder
-						tbl13.PlaceholderColor3 = tbl.SubText
-						tbl13.Font = tbl.Font
-						tbl13.TextSize = 12
-						tbl13.TextColor3 = tbl.Text
-						tbl13.TextXAlignment = Enum.TextXAlignment.Left
-						tbl13.TextTruncate = Enum.TextTruncate.AtEnd
-						tbl13.Parent = textbox
-						local TextBox = fn3("TextBox", tbl13)
-						fn4(TextBox, 6)
-						fn6(TextBox, 8, 0, 8, 0)
-						local v21 = fn5(TextBox, tbl.Stroke, 0.45)
-						local focused = TextBox.Focused
-						local v22 = focused
-						local connect = focused.Connect
-
-						local function fn30()
-							fn2(v21, 0.14, { Color = accent, Transparency = 0.1 })
-						end
-
-						connect(v22, fn30)
-						local focusLost = TextBox.FocusLost
-						local v23 = focusLost
-						local connect2 = focusLost.Connect
-
-						local function fn31(arg7)
-							local tbl14 = { Color = tbl.Stroke }
-
-							tbl14.Transparency = 0.45
-							fn2(v21, 0.16, tbl14)
-							fn29(v19, TextBox.Text)
-							task.spawn(callback, TextBox.Text, arg7)
-						end
-
-						connect2(v23, fn31)
-
-						local function fn32(arg7, text3)
-							TextBox.Text = text3
-							fn29(v19, text3)
-						end
-
-						local tbl14 = { Set = fn32 }
-
-						local function get()
-							return TextBox.Text
-						end
-
-						tbl14.Get = get
-						fn29(v19, TextBox.Text)
-						return tbl14
-					end
-
-					arg3.Keybind = function(arg5, arg6)
-						local v17 = arg6
-						local v18 = fn14(v17)
-						local callback = v18.Callback
-						local fn30, default, e, flag3, name2
-
-						if callback then
-							fn30 = callback
-							default = v18.Default
-
-							if default then
-								e = default
-								flag3 = false
-								name2 = v18.Name or "Keybind"
-							else
-								e = Enum.KeyCode.E
-								flag3 = false
-								name2 = v18.Name or "Keybind"
-							end
-						else
-							fn30 = function() end
-
-							default = v18.Default
-
-							if default then
-								e = default
-								flag3 = false
-								name2 = v18.Name or "Keybind"
-							else
-								e = Enum.KeyCode.E
-								flag3 = false
-								name2 = v18.Name or "Keybind"
-							end
-						end
-
-						local v19, v20 = fn24(38, false, name2)
-
-						fn7({
-							Position = UDim2.new(0, 12, 0, 0),
-							Size = UDim2.new(1, -104, 1, 0),
-							Text = v18.Name or "Keybind",
-							TextSize = 13,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							Parent = v19,
-						})
-
-						local tbl12 = {
-							AnchorPoint = Vector2.new(1, 0.5),
-							Position = UDim2.new(1, -8, 0.5, 0),
-							Size = UDim2.new(0, 80, 0, 24),
-							BackgroundColor3 = tbl.Background,
-							BackgroundTransparency = 0.2,
-							AutoButtonColor = false,
-							Text = e.Name,
-						}
-
-						tbl12.Font = tbl.FontBold
-						tbl12.TextSize = 11
-						tbl12.TextColor3 = tbl.Text
-						tbl12.Parent = v19
-						local TextButton2 = fn3("TextButton", tbl12)
-						fn4(TextButton2, 6)
-						fn5(TextButton2, tbl.Stroke, 0.45)
-						fn27(v19, v20, TextButton2)
-						local mouseButton1Click = TextButton2.MouseButton1Click
-						local v22 = mouseButton1Click
-						local connect = mouseButton1Click.Connect
-
-						local function fn31()
-							flag3 = true
-							yeagerHub.Listening = true
-							TextButton2.Text = "..."
-							local tbl13 = { TextColor3 = accent }
-
-							fn2(TextButton2, 0.12, tbl13)
-						end
-
-						connect(v22, fn31)
-
-						local function fn32(arg7, arg8)
-							local v23 = arg7
-							local v24 = arg8
-
-							if flag3 then
-								if v23.UserInputType ~= userInputType.Keyboard then
-									return
-								end
-								flag3 = false
-								local delay = task.delay
-
-								local function fn33()
-									yeagerHub.Listening = false
-								end
-
-								delay(0.1, fn33)
-
-								if v23.KeyCode ~= Enum.KeyCode.Escape then
-									e = v23.KeyCode
-								end
-
-								TextButton2.Text = e.Name
-								fn29(v18, e)
-								fn2(TextButton2, 0.15, { TextColor3 = tbl.Text })
-
-								if v18.Changed then
-									task.spawn(v18.Changed, e)
-								end
-
-								return
-							end
-
-							if not v24 and v23.KeyCode == e then
-								task.spawn(fn30, e)
-								return
-							end
-						end
-
-						fn15(UserInputService.InputBegan, fn32)
-
-						local function fn33(arg7, arg8)
-							e = arg8
-							TextButton2.Text = arg8.Name
-							fn29(v18, arg8)
-						end
-
-						local tbl13 = { Set = fn33 }
-
-						local function get()
-							return e
-						end
-
-						tbl13.Get = get
-						fn29(v18, e)
-						return tbl13
-					end
-
-					arg3.ColorPicker = function(arg5, arg6)
-						local v17 = arg6
-
-						local v18 = fn14(v17)
-
-						local callback = v18.Callback or function() end
-
-						local default = v18.Default or Color3.new(1, 1, 1)
-						local n18, n19, n20 = default:ToHSV()
-						local flag3 = false
-						local v19, v20 = fn24(38, false, v18.Name or "ColorPicker")
-						v19.ClipsDescendants = true
-
-						local TextButton2 = fn3("TextButton", {
-							Size = UDim2.new(1, 0, 0, 38),
-							BackgroundTransparency = 1,
-							Text = "",
-							AutoButtonColor = false,
-							Parent = v19,
-						})
-
-						fn7({
-							Position = UDim2.new(0, 12, 0, 0),
-							Size = UDim2.new(1, -64, 0, 38),
-							Text = v18.Name or "Color",
-							TextSize = 13,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							Parent = v19,
-						})
-
-						local tbl12 = {
-							AnchorPoint = Vector2.new(1, 0.5),
-							Position = UDim2.new(1, -12, 0, 19),
-							Size = UDim2.new(0, 30, 0, 18),
-						}
-
-						tbl12.BackgroundColor3 = default
-						tbl12.BorderSizePixel = 0
-						tbl12.Parent = v19
-						local Frame10 = fn3("Frame", tbl12)
-						fn4(Frame10, 5)
-						fn5(Frame10, tbl.Stroke, 0.35)
-						fn27(v19, v20, TextButton2)
-						local tbl13 = {}
-
-						tbl13.Position = UDim2.new(0, 10, 0, 44)
-						tbl13.Size = UDim2.new(1, -20, 0, 120)
-						tbl13.BackgroundTransparency = 1
-						tbl13.Parent = v19
-						local Frame11 = fn3("Frame", tbl13)
-
-						local TextButton3 = fn3("TextButton", {
-							Size = UDim2.new(1, -32, 1, 0),
-							BackgroundColor3 = Color3.fromHSV(n18, 1, 1),
-							AutoButtonColor = false,
-							Text = "",
-							ClipsDescendants = true,
-							Parent = Frame11,
-						})
-
-						fn4(TextButton3, 6)
-
-						local Frame12 = fn3("Frame", {
-							Size = UDim2.new(1, 0, 1, 0),
-							BackgroundColor3 = Color3.new(1, 1, 1),
-							BorderSizePixel = 0,
-							Parent = TextButton3,
-						})
-
-						local new = NumberSequenceKeypoint.new
-
-						fn3("UIGradient", {
-							Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), new(1, 1) }),
-							Parent = Frame12,
-						})
-
-						local Frame13 = fn3("Frame", {
-							Size = UDim2.new(1, 0, 1, 0),
-							BackgroundColor3 = Color3.new(0, 0, 0),
-							BorderSizePixel = 0,
-							Parent = TextButton3,
-						})
-
-						local new2 = NumberSequenceKeypoint.new
-
-						fn3("UIGradient", {
-							Rotation = 90,
-							Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), new2(1, 0) }),
-							Parent = Frame13,
-						})
-
-						local tbl14 = {}
-
-						tbl14.AnchorPoint = Vector2.new(0.5, 0.5)
-						tbl14.Size = UDim2.new(0, 10, 0, 10)
-						tbl14.BackgroundTransparency = 1
-						tbl14.Parent = TextButton3
-						local Frame14 = fn3("Frame", tbl14)
-						fn4(Frame14, 5)
-						fn5(Frame14, Color3.new(1, 1, 1), 0, 1.5)
-
-						local TextButton4 = fn3("TextButton", {
-							AnchorPoint = Vector2.new(1, 0),
-							Position = UDim2.new(1, 0, 0, 0),
-							Size = UDim2.new(0, 22, 1, 0),
-							BackgroundColor3 = Color3.new(1, 1, 1),
-							AutoButtonColor = false,
-							Text = "",
-							Parent = Frame11,
-						})
-
-						fn4(TextButton4, 6)
-						local tbl15 = { Rotation = 90 }
-						local colorSequence = ColorSequence.new
-						local tbl16 = {}
-						local v25 = ColorSequenceKeypoint.new(0, Color3.new(1, 0, 0))
-
-						local v26 = ColorSequenceKeypoint.new(0.167, Color3.new(1, 1, 0))
-						local v27 = ColorSequenceKeypoint.new(0.333, Color3.new(0, 1, 0))
-						local v28 = ColorSequenceKeypoint.new(0.5, Color3.new(0, 1, 1))
-						local v29 = ColorSequenceKeypoint.new(0.667, Color3.new(0, 0, 1))
-						local v30 = ColorSequenceKeypoint.new(0.833, Color3.new(1, 0, 1))
-						local new3 = ColorSequenceKeypoint.new
-
-						tbl16[1] = v25
-						tbl16[2] = v26
-						tbl16[3] = v27
-						tbl16[4] = v28
-						tbl16[5] = v29
-						tbl16[6] = v30
-
-						do
-							local values = table.pack(new3(1, Color3.new(1, 0, 0)))
-							table.move(values, 1, values.n, 7, tbl16)
-						end
-
-						tbl15.Color = colorSequence(tbl16)
-						tbl15.Parent = TextButton4
-						fn3("UIGradient", tbl15)
-
-						local Frame15 = fn3("Frame", {
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Size = UDim2.new(1, 4, 0, 4),
-							BackgroundColor3 = Color3.new(1, 1, 1),
-							BorderSizePixel = 0,
-							Parent = TextButton4,
-						})
-
-						fn4(Frame15, 2)
-						fn5(Frame15, Color3.new(0, 0, 0), 0.5, 1)
-						local tbl17 = {}
-
-						local function fn30(arg7)
-							default = Color3.fromHSV(n18, n19, n20)
-							Frame10.BackgroundColor3 = default
-							TextButton3.BackgroundColor3 = Color3.fromHSV(n18, 1, 1)
-							Frame14.Position = UDim2.fromScale(n19, 1 - n20)
-							Frame15.Position = UDim2.new(0.5, 0, n18, 0)
-							fn29(v18, default)
-							if arg7 then
-								task.spawn(callback, default)
-								return
-							end
-						end
-
-						local function fn31(arg7)
-							n19 = math.clamp(
-								(arg7.X - TextButton3.AbsolutePosition.X) / math.max(TextButton3.AbsoluteSize.X, 1),
-								0,
-								1
-							)
-							local y = TextButton3.AbsoluteSize.Y
-							local n24 = math.clamp((arg7.Y - TextButton3.AbsolutePosition.Y) / math.max(y, 1), 0, 1)
-
-							if y then
-								n20 = 1 - n24
-							end
-
-							fn30(true)
-						end
-
-						fn28(TextButton3, fn31)
-
-						fn28(TextButton4, function(arg7)
-							n18 = math.clamp(
-								(arg7.Y - TextButton4.AbsolutePosition.Y) / math.max(TextButton4.AbsoluteSize.Y, 1),
-								0,
-								0.999
-							)
-							fn30(true)
-						end)
-
-						local mouseButton1Click = TextButton2.MouseButton1Click
-
-						local v37 = mouseButton1Click
-						local connect = mouseButton1Click.Connect
-
-						local function fn32()
-							flag3 = not flag3
-							local tbl18 = {}
-							local udim2 = UDim2.new
-							local n24
-
-							if flag3 then
-								n24 = 176
-							else
-								n24 = 38
-							end
-
-							tbl18.Size = udim2(1, 0, 0, n24)
-							fn2(v19, 0.2, tbl18)
-						end
-
-						connect(v37, fn32)
-
-						tbl17.Set = function(arg7, arg8, arg9)
-							local v40, v41, v42 = arg8:ToHSV()
-							n18 = v40
-							n19 = v41
-							n20 = v42
-							fn30(not arg9)
-						end
-
-						local function get()
-							return default
-						end
-
-						tbl17.Get = get
-						fn30(false)
-						return tbl17
-					end
-				end
-
-				local function fn23(arg3, arg4)
-					local tabButton = arg3.TabButton
-					local tbl12 = {}
-					local backgroundTransparency
-
-					if arg4 then
-						backgroundTransparency = 0.25
-					else
-						backgroundTransparency = 1
-					end
-
-					tbl12.BackgroundTransparency = backgroundTransparency
-					fn2(tabButton, 0.16, tbl12)
-					local nameLabel = arg3.NameLabel
-					local tbl13 = {}
-					local text
-
-					if arg4 then
-						text = tbl.Text or tbl.SubText
-					else
-						text = tbl.SubText
-					end
-
-					tbl13.TextColor3 = text
-					fn2(nameLabel, 0.16, tbl13)
-					local iconLabel = arg3.IconLabel
-					local tbl14 = {}
-					local subText
-
-					if arg4 then
-						subText = accent or tbl.SubText
-					else
-						subText = tbl.SubText
-						tbl14.ImageColor3 = subText
-						fn2(iconLabel, 0.16, tbl14)
-						return
-					end
-
-					tbl14.ImageColor3 = subText
-					fn2(iconLabel, 0.16, tbl14)
-				end
-
-				yeagerHub.AddTab = function(arg3, arg4)
-					local v16 = fn14(arg4)
-					local n15 = #yeagerHub.Tabs + 1
-					local tbl12 = { Index = n15 }
-
-					local TextButton2 = fn3("TextButton", {
-						Position = UDim2.new(0, 8, 0, 8 + (n15 - 1) * 36),
-						Size = UDim2.new(1, -16, 0, 32),
-						BackgroundColor3 = tbl.Element,
-						BackgroundTransparency = 1,
-						AutoButtonColor = false,
-						Text = "",
-						ClipsDescendants = true,
-						Parent = ScrollingFrame,
-					})
-
-					fn4(TextButton2, 7)
-
-					local ImageLabel2 = fn3("ImageLabel", {
-						Position = UDim2.new(0, 10, 0.5, -9),
-						Size = UDim2.new(0, 18, 0, 18),
-						BackgroundTransparency = 1,
-						Image = tbl3[v16.Icon] or v16.Icon or "rbxassetid://88105946054940",
-						ImageColor3 = tbl.SubText,
-						Parent = TextButton2,
-					})
-
-					local tbl13 = {
-						Position = UDim2.new(0, 34, 0, 0),
-						Size = UDim2.new(1, -40, 1, 0),
-						Text = v16.Name or "Tab",
-						TextSize = 13,
-					}
-
-					tbl13.TextColor3 = tbl.SubText
-					tbl13.TextTruncate = Enum.TextTruncate.AtEnd
-					tbl13.Parent = TextButton2
-					local v18 = fn7(tbl13)
-
-					local tbl14 = {
-						Name = v16.Name or "Tab",
-						Size = UDim2.new(1, 0, 1, 0),
-						BackgroundTransparency = 1,
-						BorderSizePixel = 0,
-						ScrollBarThickness = 3,
-						ScrollBarImageTransparency = 0.5,
-						CanvasSize = UDim2.new(),
-					}
-
-					tbl14.AutomaticCanvasSize = Enum.AutomaticSize.Y
-					tbl14.ScrollingDirection = Enum.ScrollingDirection.Y
-					tbl14.Visible = false
-					tbl14.Parent = Frame6
-					local ScrollingFrame2 = fn3("ScrollingFrame", tbl14)
-					fn16(ScrollingFrame2, "ScrollBarImageColor3")
-					local n16
-
-					if isMobile then
-						n16 = 8
-					else
-						n16 = 12
-					end
-
-					local n17 = isMobile and 8
-					n17 = n17 or 12
-					local n18 = isMobile and 8
-					n18 = n18 or 12
-					local n19 = isMobile and 8
-					fn6(ScrollingFrame2, n16, n17, n18, n19 or 12)
-					local tbl15 = {}
-					local udim = UDim.new
-					local n20
-
-					if isMobile then
-						n20 = 6
-					else
-						n20 = 10
-					end
-
-					local v20 = udim(0, n20)
-
-					tbl15.Padding = v20
-
-					tbl15.SortOrder = Enum.SortOrder.LayoutOrder
-					tbl15.Parent = ScrollingFrame2
-					fn3("UIListLayout", tbl15)
-					tbl12.TabButton = TextButton2
-					tbl12.IconLabel = ImageLabel2
-					tbl12.NameLabel = v18
-					tbl12.Page = ScrollingFrame2
-					fn22(tbl12, ScrollingFrame2, ScrollingFrame2)
-
-					if not isMobile then
-						local mouseEnter = TextButton2.MouseEnter
-						local v23 = mouseEnter
-						local connect = mouseEnter.Connect
-
-						local function fn24()
-							if yeagerHub.Current ~= tbl12 then
-								fn2(TextButton2, 0.14, { BackgroundTransparency = 0.6 })
-								fn2(v18, 0.14, { TextColor3 = tbl.Text })
-								return
-							end
-						end
-
-						connect(v23, fn24)
-						local mouseLeave = TextButton2.MouseLeave
-						local v24 = mouseLeave
-						local connect2 = mouseLeave.Connect
-
-						local function fn25()
-							if yeagerHub.Current ~= tbl12 then
-								fn2(TextButton2, 0.16, { BackgroundTransparency = 1 })
-								fn2(v18, 0.16, { TextColor3 = tbl.SubText })
-								return
-							end
-						end
-
-						connect2(v24, fn25)
-					end
-
-					local v23 = nil
-					local canvasPosition = nil
-					local flag3 = nil
-
-					local function fn24(arg5)
-						v23 = arg5
-						local v24 = ScrollingFrame
-
-						canvasPosition = v24.CanvasPosition
-						flag3 = false
-					end
-
-					local function fn25(arg5)
-						local magnitude = (arg5 - v23).Magnitude
-
-						if not (magnitude > 8) then
-							return
-						end
-						flag3 = true
-					end
-
-					local function fn26(arg5, arg6)
-						if
-							not arg6
-							and not flag3
-							and (ScrollingFrame.CanvasPosition - canvasPosition).Magnitude <= 8
-						then
-							yeagerHub:SelectTab(tbl12)
-							return
-						end
-					end
-
-					fn11(TextButton2, fn24, fn25, fn26)
-					table.insert(yeagerHub.Tabs, tbl12)
-					ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 16 + #yeagerHub.Tabs * 36)
-					if n15 ~= 1 then
-						return tbl12
-					end
-					yeagerHub:SelectTab(tbl12)
-					return tbl12
-				end
-
-				yeagerHub.SelectTab = function(arg3, current)
-					if yeagerHub.Current == current then
-						return
-					end
-
-					if yeagerHub.Current then
-						yeagerHub.Current.Page.Visible = false
-						fn23(yeagerHub.Current, false)
-					end
-
-					yeagerHub.Current = current
-					current.Page.Visible = true
-					fn23(current, true)
-					Frame5.Position = UDim2.new(0, 8, 0, 8 + (current.Index - 1) * 36 + 9)
-					Frame5.Visible = true
-				end
-			end
-
-			do
-				local TextBox = fn3("TextBox", {
-					Name = "FunctionSearch",
-					Position = UDim2.new(1, -190, 0.5, -13),
-					Size = UDim2.new(0, 140, 0, 26),
-					BackgroundColor3 = tbl.Element,
-					BorderSizePixel = 0,
-					ClearTextOnFocus = false,
-					Text = "",
-					PlaceholderText = "Search functions...",
-					PlaceholderColor3 = tbl.SubText,
-					Font = tbl.Font,
-					TextSize = 12,
-					TextColor3 = tbl.Text,
-					Parent = Frame3,
-				})
-
-				fn4(TextBox, 6)
-				fn6(TextBox, 8, 0, 8, 0)
-
-				local ScrollingFrame2 = fn3("ScrollingFrame", {
-					Name = "SearchResults",
-					Size = UDim2.new(1, 0, 1, 0),
-					BackgroundColor3 = tbl.Surface,
-					BorderSizePixel = 0,
-					ScrollBarThickness = 3,
-					CanvasSize = UDim2.new(),
-					AutomaticCanvasSize = Enum.AutomaticSize.Y,
-					Visible = false,
-					ZIndex = 3,
-					Parent = Frame6,
-				})
-
-				fn6(ScrollingFrame2, 8, 8, 8, 8)
-				fn3(
-					"UIListLayout",
-					{ Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = ScrollingFrame2 }
-				)
-
-				local v16 = fn7({
-					Text = "No matching functions",
-					Size = UDim2.new(1, 0, 0, 32),
-					TextColor3 = tbl.SubText,
-					ZIndex = 4,
-					Parent = ScrollingFrame2,
-				})
-
-				local tbl12 = {}
-
-				fn15(TextBox:GetPropertyChangedSignal("Text"), function()
-					local match = string.lower(TextBox.Text):match("^%s*(.-)%s*$")
-
-					ScrollingFrame2.Visible = match ~= ""
-
-					if match ~= "" then
-						ScrollingFrame2.CanvasPosition = Vector2.zero
-						local v17, v18, v19 = ipairs(tbl7)
-						local n15 = 0
-						local v20 = __geniter(v17, v18, v19)
-						local exitTo2 = nil
-						local exitTo5
-
-						while true do
-							local v21 = table.pack(v20())
-
-							if not v21[1] then
-								break
-							end
-
-							local v22 = v21[3]
-							local exitTo3, v23, exitTo4, TextButton2, tbl13, activated, n16, fn22, v24, exitTo7
-
-							if v22.Frame.Parent then
-								exitTo3 = nil
-								exitTo5 = nil
-
-								while string.find(v22.Query, match, 1, true) do
-									n15 += 1
-									v23 = tbl12[n15]
-
-									if not v23 then
-										exitTo5 = 1
-										break
-									else
-										v23.Entry = v22
-										v23.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-										v23.Button.Visible = true
-
-										if n15 == 30 then
-											exitTo5 = 2
-											break
-										end
-
-										local v25 = table.pack(v20())
-
-										if not v25[1] then
-											exitTo5 = 3
-											break
-										end
-
-										v22 = v25[3]
-										exitTo4 = nil
-
-										while not v22.Frame.Parent do
-											local v26 = table.pack(v20())
-
-											if v26[1] then
-												v22 = v26[3]
-											else
-												exitTo4 = 1
-												break
-											end
-										end
-
-										if exitTo4 == 1 then
-											exitTo5 = 4
-											break
-										end
-									end
-								end
-
-								if exitTo5 == 1 then
-									TextButton2 = fn3("TextButton", {
-										Size = UDim2.new(1, 0, 0, 38),
-										BackgroundColor3 = tbl.Element,
-										BorderSizePixel = 0,
-										AutoButtonColor = true,
-										Text = "",
-										Font = tbl.Font,
-										TextSize = 12,
-										TextColor3 = tbl.Text,
-										TextXAlignment = Enum.TextXAlignment.Left,
-										TextTruncate = Enum.TextTruncate.AtEnd,
-										LayoutOrder = n15,
-										ZIndex = 4,
-										Parent = ScrollingFrame2,
-									})
-
-									fn4(TextButton2, 6)
-									fn6(TextButton2, 10, 0, 10, 0)
-									tbl13 = { Button = TextButton2 }
-									tbl12[n15] = tbl13
-									activated = TextButton2.Activated
-
-									fn22 = function()
-										local entry = tbl13.Entry
-
-										if entry.Frame.Parent then
-											local v25, v26, v27 = ipairs(yeagerHub.Tabs)
-											local v28 = __geniter(v25, v26, v27)
-											local v29 = table.pack(v28())
-
-											if not v29[1] then
-												return
-											end
-
-											local v30 = v29[3]
-											local page
-
-											if v30.Page ~= entry.Page then
-												while true do
-													local v31 = table.pack(v28())
-
-													if not v31[1] then
-														break
-													end
-
-													v30 = v31[3]
-													if v30.Page ~= entry.Page then
-														continue
-													end
-													yeagerHub:SelectTab(v30)
-													TextBox.Text = ""
-													TextBox:ReleaseFocus()
-													page = entry.Page
-													page.CanvasPosition = Vector2.new(
-														0,
-														math.clamp(
-															entry.Frame.AbsolutePosition.Y
-																- page.AbsolutePosition.Y
-																+ page.CanvasPosition.Y
-																- 12 * UIScale.Scale,
-															0,
-															math.max(
-																0,
-																page.AbsoluteCanvasSize.Y - page.AbsoluteWindowSize.Y
-															)
-														)
-													)
-													return
-												end
-
-												return
-											end
-
-											yeagerHub:SelectTab(v30)
-											TextBox.Text = ""
-											TextBox:ReleaseFocus()
-											page = entry.Page
-											page.CanvasPosition = Vector2.new(
-												0,
-												math.clamp(
-													entry.Frame.AbsolutePosition.Y
-														- page.AbsolutePosition.Y
-														+ page.CanvasPosition.Y
-														- 12 * UIScale.Scale,
-													0,
-													math.max(0, page.AbsoluteCanvasSize.Y - page.AbsoluteWindowSize.Y)
-												)
-											)
-											return
-										end
-									end
-
-									fn15(activated, fn22)
-									tbl13.Entry = v22
-									tbl13.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-									tbl13.Button.Visible = true
-
-									if n15 ~= 30 then
-										local v25 = table.pack(v20())
-
-										if v25[1] then
-											v22 = v25[3]
-											exitTo4 = nil
-
-											while not v22.Frame.Parent do
-												local v26 = table.pack(v20())
-
-												if v26[1] then
-													v22 = v26[3]
-												else
-													exitTo4 = 1
-													break
-												end
-											end
-
-											if exitTo4 == 1 then
-												exitTo3 = 4
-
-												if exitTo3 == 1 then
-													exitTo2 = 2
-													break
-												elseif exitTo3 == 2 then
-													exitTo2 = 3
-													break
-												elseif exitTo3 == 3 then
-													exitTo2 = 4
-													break
-												elseif exitTo3 == 4 then
-													exitTo2 = 1
-													break
-												end
-											else
-												exitTo7 = nil
-
-												while true do
-													exitTo5 = nil
-
-													while string.find(v22.Query, match, 1, true) do
-														n15 += 1
-														v23 = tbl12[n15]
-
-														if not v23 then
-															exitTo5 = 1
-															break
-														else
-															v23.Entry = v22
-															v23.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-															v23.Button.Visible = true
-
-															if n15 == 30 then
-																exitTo5 = 2
-																break
-															end
-
-															local v26 = table.pack(v20())
-
-															if not v26[1] then
-																exitTo5 = 3
-																break
-															end
-
-															v22 = v26[3]
-															exitTo4 = nil
-
-															while not v22.Frame.Parent do
-																local v27 = table.pack(v20())
-
-																if v27[1] then
-																	v22 = v27[3]
-																else
-																	exitTo4 = 1
-																	break
-																end
-															end
-
-															if exitTo4 == 1 then
-																exitTo5 = 4
-																break
-															end
-														end
-													end
-
-													if exitTo5 == 1 then
-														TextButton2 = fn3("TextButton", {
-															Size = UDim2.new(1, 0, 0, 38),
-															BackgroundColor3 = tbl.Element,
-															BorderSizePixel = 0,
-															AutoButtonColor = true,
-															Text = "",
-															Font = tbl.Font,
-															TextSize = 12,
-															TextColor3 = tbl.Text,
-															TextXAlignment = Enum.TextXAlignment.Left,
-															TextTruncate = Enum.TextTruncate.AtEnd,
-															LayoutOrder = n15,
-															ZIndex = 4,
-															Parent = ScrollingFrame2,
-														})
-
-														fn4(TextButton2, 6)
-														fn6(TextButton2, 10, 0, 10, 0)
-														tbl13 = { Button = TextButton2 }
-														tbl12[n15] = tbl13
-														activated = TextButton2.Activated
-
-														fn22 = function()
-															local entry = tbl13.Entry
-
-															if entry.Frame.Parent then
-																local v26, v27, v28 = ipairs(yeagerHub.Tabs)
-																local v29 = __geniter(v26, v27, v28)
-																local v30 = table.pack(v29())
-
-																if not v30[1] then
-																	return
-																end
-
-																local v31 = v30[3]
-																local page
-
-																if v31.Page ~= entry.Page then
-																	while true do
-																		local v32 = table.pack(v29())
-
-																		if not v32[1] then
-																			break
-																		end
-
-																		v31 = v32[3]
-																		if v31.Page ~= entry.Page then
-																			continue
-																		end
-																		yeagerHub:SelectTab(v31)
-																		TextBox.Text = ""
-																		TextBox:ReleaseFocus()
-																		page = entry.Page
-																		page.CanvasPosition = Vector2.new(
-																			0,
-																			math.clamp(
-																				entry.Frame.AbsolutePosition.Y
-																					- page.AbsolutePosition.Y
-																					+ page.CanvasPosition.Y
-																					- 12 * UIScale.Scale,
-																				0,
-																				math.max(
-																					0,
-																					page.AbsoluteCanvasSize.Y
-																						- page.AbsoluteWindowSize.Y
-																				)
-																			)
-																		)
-																		return
-																	end
-
-																	return
-																end
-
-																yeagerHub:SelectTab(v31)
-																TextBox.Text = ""
-																TextBox:ReleaseFocus()
-																page = entry.Page
-																page.CanvasPosition = Vector2.new(
-																	0,
-																	math.clamp(
-																		entry.Frame.AbsolutePosition.Y
-																			- page.AbsolutePosition.Y
-																			+ page.CanvasPosition.Y
-																			- 12 * UIScale.Scale,
-																		0,
-																		math.max(
-																			0,
-																			page.AbsoluteCanvasSize.Y
-																				- page.AbsoluteWindowSize.Y
-																		)
-																	)
-																)
-																return
-															end
-														end
-
-														fn15(activated, fn22)
-														tbl13.Entry = v22
-														tbl13.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-														tbl13.Button.Visible = true
-
-														if n15 == 30 then
-															exitTo7 = 1
-															break
-														end
-
-														local v26 = table.pack(v20())
-
-														if not v26[1] then
-															exitTo7 = 2
-															break
-														end
-
-														v22 = v26[3]
-														exitTo4 = nil
-
-														while not v22.Frame.Parent do
-															local v27 = table.pack(v20())
-
-															if v27[1] then
-																v22 = v27[3]
-															else
-																exitTo4 = 1
-																break
-															end
-														end
-
-														if exitTo4 ~= 1 then
-															continue
-														end
-
-														exitTo7 = 3
-														break
-													end
-
-													break
-												end
-
-												if exitTo7 == 1 then
-													exitTo3 = 2
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo7 == 2 then
-													exitTo3 = 3
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo7 == 3 then
-													exitTo3 = 4
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo5 == 2 then
-													exitTo3 = 1
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo5 == 3 then
-													exitTo3 = 3
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo5 == 4 then
-													exitTo3 = 4
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												elseif exitTo3 == 1 then
-													exitTo2 = 2
-													break
-												elseif exitTo3 == 2 then
-													exitTo2 = 3
-													break
-												elseif exitTo3 == 3 then
-													exitTo2 = 4
-													break
-												elseif exitTo3 == 4 then
-													exitTo2 = 1
-													break
-												end
-											end
-										else
-											exitTo3 = 3
-
-											if exitTo3 == 1 then
-												exitTo2 = 2
-												break
-											elseif exitTo3 == 2 then
-												exitTo2 = 3
-												break
-											elseif exitTo3 == 3 then
-												exitTo2 = 4
-												break
-											elseif exitTo3 == 4 then
-												exitTo2 = 1
-												break
-											end
-										end
-									else
-										exitTo3 = 2
-
-										if exitTo3 == 1 then
-											exitTo2 = 2
-											break
-										elseif exitTo3 == 2 then
-											exitTo2 = 3
-											break
-										elseif exitTo3 == 3 then
-											exitTo2 = 4
-											break
-										elseif exitTo3 == 4 then
-											exitTo2 = 1
-											break
-										end
-									end
-								elseif exitTo5 == 2 then
-									exitTo3 = 1
-
-									if exitTo3 == 1 then
-										exitTo2 = 2
-										break
-									elseif exitTo3 == 2 then
-										exitTo2 = 3
-										break
-									elseif exitTo3 == 3 then
-										exitTo2 = 4
-										break
-									elseif exitTo3 == 4 then
-										exitTo2 = 1
-										break
-									end
-								elseif exitTo5 == 3 then
-									exitTo3 = 3
-
-									if exitTo3 == 1 then
-										exitTo2 = 2
-										break
-									elseif exitTo3 == 2 then
-										exitTo2 = 3
-										break
-									elseif exitTo3 == 3 then
-										exitTo2 = 4
-										break
-									elseif exitTo3 == 4 then
-										exitTo2 = 1
-										break
-									end
-								elseif exitTo5 == 4 then
-									exitTo3 = 4
-
-									if exitTo3 == 1 then
-										exitTo2 = 2
-										break
-									elseif exitTo3 == 2 then
-										exitTo2 = 3
-										break
-									elseif exitTo3 == 3 then
-										exitTo2 = 4
-										break
-									elseif exitTo3 == 4 then
-										exitTo2 = 1
-										break
-									end
-								elseif exitTo3 == 1 then
-									exitTo2 = 2
-									break
-								elseif exitTo3 == 2 then
-									exitTo2 = 3
-									break
-								elseif exitTo3 == 3 then
-									exitTo2 = 4
-									break
-								elseif exitTo3 == 4 then
-									exitTo2 = 1
-									break
-								end
-							else
-								local exitTo = nil
-
-								while true do
-									local v25 = table.pack(v20())
-
-									if not v25[1] then
-										exitTo = 1
-										break
-									end
-
-									v22 = v25[3]
-									if not v22.Frame.Parent then
-										continue
-									end
-									break
-								end
-
-								if exitTo == 1 then
-									exitTo2 = 1
-									break
-								else
-									exitTo3 = nil
-									local exitTo6 = nil
-
-									while string.find(v22.Query, match, 1, true) do
-										n15 += 1
-										v23 = tbl12[n15]
-
-										if not v23 then
-											exitTo6 = 1
-											break
-										else
-											v23.Entry = v22
-											v23.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-											v23.Button.Visible = true
-
-											if n15 == 30 then
-												exitTo6 = 2
-												break
-											end
-
-											local v25 = table.pack(v20())
-
-											if not v25[1] then
-												exitTo6 = 3
-												break
-											end
-
-											v22 = v25[3]
-											exitTo4 = nil
-
-											while not v22.Frame.Parent do
-												local v26 = table.pack(v20())
-
-												if v26[1] then
-													v22 = v26[3]
-												else
-													exitTo4 = 1
-													break
-												end
-											end
-
-											if exitTo4 == 1 then
-												exitTo6 = 4
-												break
-											end
-										end
-									end
-
-									if exitTo6 == 1 then
-										TextButton2 = fn3("TextButton", {
-											Size = UDim2.new(1, 0, 0, 38),
-											BackgroundColor3 = tbl.Element,
-											BorderSizePixel = 0,
-											AutoButtonColor = true,
-											Text = "",
-											Font = tbl.Font,
-											TextSize = 12,
-											TextColor3 = tbl.Text,
-											TextXAlignment = Enum.TextXAlignment.Left,
-											TextTruncate = Enum.TextTruncate.AtEnd,
-											LayoutOrder = n15,
-											ZIndex = 4,
-											Parent = ScrollingFrame2,
-										})
-
-										fn4(TextButton2, 6)
-										fn6(TextButton2, 10, 0, 10, 0)
-										tbl13 = { Button = TextButton2 }
-										tbl12[n15] = tbl13
-										activated = TextButton2.Activated
-
-										fn22 = function()
-											local entry = tbl13.Entry
-
-											if entry.Frame.Parent then
-												local v25, v26, v27 = ipairs(yeagerHub.Tabs)
-												local v28 = __geniter(v25, v26, v27)
-												local v29 = table.pack(v28())
-
-												if not v29[1] then
-													return
-												end
-
-												local v30 = v29[3]
-												local page
-
-												if v30.Page ~= entry.Page then
-													while true do
-														local v31 = table.pack(v28())
-
-														if not v31[1] then
-															break
-														end
-
-														v30 = v31[3]
-														if v30.Page ~= entry.Page then
-															continue
-														end
-														yeagerHub:SelectTab(v30)
-														TextBox.Text = ""
-														TextBox:ReleaseFocus()
-														page = entry.Page
-														page.CanvasPosition = Vector2.new(
-															0,
-															math.clamp(
-																entry.Frame.AbsolutePosition.Y
-																	- page.AbsolutePosition.Y
-																	+ page.CanvasPosition.Y
-																	- 12 * UIScale.Scale,
-																0,
-																math.max(
-																	0,
-																	page.AbsoluteCanvasSize.Y
-																		- page.AbsoluteWindowSize.Y
-																)
-															)
-														)
-														return
-													end
-
-													return
-												end
-
-												yeagerHub:SelectTab(v30)
-												TextBox.Text = ""
-												TextBox:ReleaseFocus()
-												page = entry.Page
-												page.CanvasPosition = Vector2.new(
-													0,
-													math.clamp(
-														entry.Frame.AbsolutePosition.Y
-															- page.AbsolutePosition.Y
-															+ page.CanvasPosition.Y
-															- 12 * UIScale.Scale,
-														0,
-														math.max(
-															0,
-															page.AbsoluteCanvasSize.Y - page.AbsoluteWindowSize.Y
-														)
-													)
-												)
-												return
-											end
-										end
-
-										fn15(activated, fn22)
-										tbl13.Entry = v22
-										tbl13.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-										tbl13.Button.Visible = true
-
-										if n15 ~= 30 then
-											local v25 = table.pack(v20())
-
-											if v25[1] then
-												v22 = v25[3]
-												exitTo4 = nil
-
-												while not v22.Frame.Parent do
-													local v26 = table.pack(v20())
-
-													if v26[1] then
-														v22 = v26[3]
-													else
-														exitTo4 = 1
-														break
-													end
-												end
-
-												if exitTo4 == 1 then
-													exitTo3 = 4
-
-													if exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												else
-													exitTo7 = nil
-
-													while true do
-														exitTo5 = nil
-
-														while string.find(v22.Query, match, 1, true) do
-															n15 += 1
-															v23 = tbl12[n15]
-
-															if not v23 then
-																exitTo5 = 1
-																break
-															else
-																v23.Entry = v22
-																v23.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-																v23.Button.Visible = true
-
-																if n15 == 30 then
-																	exitTo5 = 2
-																	break
-																end
-
-																local v26 = table.pack(v20())
-
-																if not v26[1] then
-																	exitTo5 = 3
-																	break
-																end
-
-																v22 = v26[3]
-																exitTo4 = nil
-
-																while not v22.Frame.Parent do
-																	local v27 = table.pack(v20())
-
-																	if v27[1] then
-																		v22 = v27[3]
-																	else
-																		exitTo4 = 1
-																		break
-																	end
-																end
-
-																if exitTo4 == 1 then
-																	exitTo5 = 4
-																	break
-																end
-															end
-														end
-
-														if exitTo5 == 1 then
-															TextButton2 = fn3("TextButton", {
-																Size = UDim2.new(1, 0, 0, 38),
-																BackgroundColor3 = tbl.Element,
-																BorderSizePixel = 0,
-																AutoButtonColor = true,
-																Text = "",
-																Font = tbl.Font,
-																TextSize = 12,
-																TextColor3 = tbl.Text,
-																TextXAlignment = Enum.TextXAlignment.Left,
-																TextTruncate = Enum.TextTruncate.AtEnd,
-																LayoutOrder = n15,
-																ZIndex = 4,
-																Parent = ScrollingFrame2,
-															})
-
-															fn4(TextButton2, 6)
-															fn6(TextButton2, 10, 0, 10, 0)
-															tbl13 = { Button = TextButton2 }
-															tbl12[n15] = tbl13
-															activated = TextButton2.Activated
-
-															fn22 = function()
-																local entry = tbl13.Entry
-
-																if entry.Frame.Parent then
-																	local v26, v27, v28 = ipairs(yeagerHub.Tabs)
-																	local v29 = __geniter(v26, v27, v28)
-																	local v30 = table.pack(v29())
-
-																	if not v30[1] then
-																		return
-																	end
-
-																	local v31 = v30[3]
-																	local page
-
-																	if v31.Page ~= entry.Page then
-																		while true do
-																			local v32 = table.pack(v29())
-
-																			if not v32[1] then
-																				break
-																			end
-
-																			v31 = v32[3]
-																			if v31.Page ~= entry.Page then
-																				continue
-																			end
-																			yeagerHub:SelectTab(v31)
-																			TextBox.Text = ""
-																			TextBox:ReleaseFocus()
-																			page = entry.Page
-																			page.CanvasPosition = Vector2.new(
-																				0,
-																				math.clamp(
-																					entry.Frame.AbsolutePosition.Y
-																						- page.AbsolutePosition.Y
-																						+ page.CanvasPosition.Y
-																						- 12 * UIScale.Scale,
-																					0,
-																					math.max(
-																						0,
-																						page.AbsoluteCanvasSize.Y
-																							- page.AbsoluteWindowSize.Y
-																					)
-																				)
-																			)
-																			return
-																		end
-
-																		return
-																	end
-
-																	yeagerHub:SelectTab(v31)
-																	TextBox.Text = ""
-																	TextBox:ReleaseFocus()
-																	page = entry.Page
-																	page.CanvasPosition = Vector2.new(
-																		0,
-																		math.clamp(
-																			entry.Frame.AbsolutePosition.Y
-																				- page.AbsolutePosition.Y
-																				+ page.CanvasPosition.Y
-																				- 12 * UIScale.Scale,
-																			0,
-																			math.max(
-																				0,
-																				page.AbsoluteCanvasSize.Y
-																					- page.AbsoluteWindowSize.Y
-																			)
-																		)
-																	)
-																	return
-																end
-															end
-
-															fn15(activated, fn22)
-															tbl13.Entry = v22
-															tbl13.Button.Text = v22.Name .. "  /  " .. v22.Page.Name
-															tbl13.Button.Visible = true
-
-															if n15 == 30 then
-																exitTo7 = 1
-																break
-															end
-
-															local v26 = table.pack(v20())
-
-															if not v26[1] then
-																exitTo7 = 2
-																break
-															end
-
-															v22 = v26[3]
-															exitTo4 = nil
-
-															while not v22.Frame.Parent do
-																local v27 = table.pack(v20())
-
-																if v27[1] then
-																	v22 = v27[3]
-																else
-																	exitTo4 = 1
-																	break
-																end
-															end
-
-															if exitTo4 ~= 1 then
-																continue
-															end
-
-															exitTo7 = 3
-															break
-														end
-
-														break
-													end
-
-													if exitTo7 == 1 then
-														exitTo3 = 2
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo7 == 2 then
-														exitTo3 = 3
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo7 == 3 then
-														exitTo3 = 4
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo5 == 2 then
-														exitTo3 = 1
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo5 == 3 then
-														exitTo3 = 3
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo5 == 4 then
-														exitTo3 = 4
-
-														if exitTo3 == 1 then
-															exitTo2 = 2
-															break
-														elseif exitTo3 == 2 then
-															exitTo2 = 3
-															break
-														elseif exitTo3 == 3 then
-															exitTo2 = 4
-															break
-														elseif exitTo3 == 4 then
-															exitTo2 = 1
-															break
-														end
-													elseif exitTo3 == 1 then
-														exitTo2 = 2
-														break
-													elseif exitTo3 == 2 then
-														exitTo2 = 3
-														break
-													elseif exitTo3 == 3 then
-														exitTo2 = 4
-														break
-													elseif exitTo3 == 4 then
-														exitTo2 = 1
-														break
-													end
-												end
-											else
-												exitTo3 = 3
-
-												if exitTo3 == 1 then
-													exitTo2 = 2
-													break
-												elseif exitTo3 == 2 then
-													exitTo2 = 3
-													break
-												elseif exitTo3 == 3 then
-													exitTo2 = 4
-													break
-												elseif exitTo3 == 4 then
-													exitTo2 = 1
-													break
-												end
-											end
-										else
-											exitTo3 = 2
-
-											if exitTo3 == 1 then
-												exitTo2 = 2
-												break
-											elseif exitTo3 == 2 then
-												exitTo2 = 3
-												break
-											elseif exitTo3 == 3 then
-												exitTo2 = 4
-												break
-											elseif exitTo3 == 4 then
-												exitTo2 = 1
-												break
-											end
-										end
-									elseif exitTo6 == 2 then
-										exitTo3 = 1
-
-										if exitTo3 == 1 then
-											exitTo2 = 2
-											break
-										elseif exitTo3 == 2 then
-											exitTo2 = 3
-											break
-										elseif exitTo3 == 3 then
-											exitTo2 = 4
-											break
-										elseif exitTo3 == 4 then
-											exitTo2 = 1
-											break
-										end
-									elseif exitTo6 == 3 then
-										exitTo3 = 3
-
-										if exitTo3 == 1 then
-											exitTo2 = 2
-											break
-										elseif exitTo3 == 2 then
-											exitTo2 = 3
-											break
-										elseif exitTo3 == 3 then
-											exitTo2 = 4
-											break
-										elseif exitTo3 == 4 then
-											exitTo2 = 1
-											break
-										end
-									elseif exitTo6 == 4 then
-										exitTo3 = 4
-
-										if exitTo3 == 1 then
-											exitTo2 = 2
-											break
-										elseif exitTo3 == 2 then
-											exitTo2 = 3
-											break
-										elseif exitTo3 == 3 then
-											exitTo2 = 4
-											break
-										elseif exitTo3 == 4 then
-											exitTo2 = 1
-											break
-										end
-									elseif exitTo3 == 1 then
-										exitTo2 = 2
-										break
-									elseif exitTo3 == 2 then
-										exitTo2 = 3
-										break
-									elseif exitTo3 == 3 then
-										exitTo2 = 4
-										break
-									elseif exitTo3 == 4 then
-										exitTo2 = 1
-										break
-									end
-								end
-							end
-						end
-
-						local n16, n17, n18, v21
-
-						if exitTo2 == 1 then
-							n16 = 1
-							n17 = #tbl12 + 0
-							n18 = n15 + 1 - n16 + n16
-
-							if n18 <= n17 then
-								v21 = n18
-
-								while true do
-									tbl12[v21].Button.Visible = false
-									n18 += n16
-
-									if n18 <= n17 then
-										v21 = n18
-									else
-										break
-									end
-								end
-							end
-						elseif exitTo2 == 2 then
-							n16 = 1
-							n17 = #tbl12 + 0
-							n18 = n15 + 1 - n16 + n16
-
-							if n18 <= n17 then
-								v21 = n18
-
-								while true do
-									tbl12[v21].Button.Visible = false
-									n18 += n16
-
-									if n18 <= n17 then
-										v21 = n18
-									else
-										break
-									end
-								end
-							end
-						elseif exitTo2 == 3 then
-							n16 = 1
-							n17 = #tbl12 + 0
-							n18 = n15 + 1 - n16 + n16
-
-							if n18 <= n17 then
-								v21 = n18
-
-								while true do
-									tbl12[v21].Button.Visible = false
-									n18 += n16
-
-									if n18 <= n17 then
-										v21 = n18
-									else
-										break
-									end
-								end
-							end
-						elseif exitTo2 == 4 then
-							n16 = 1
-							n17 = #tbl12 + 0
-							n18 = n15 + 1 - n16 + n16
-
-							if n18 <= n17 then
-								v21 = n18
-
-								while true do
-									tbl12[v21].Button.Visible = false
-									n18 += n16
-
-									if n18 <= n17 then
-										v21 = n18
-									else
-										break
-									end
-								end
-							end
-						else
-							n16 = 1
-							n17 = #tbl12 + 0
-							local n19 = n15 + 1 - n16 + n16
-
-							if n19 <= n17 then
-								tbl12[n19].Button.Visible = false
-								n18 = n19 + n16
-
-								if n18 <= n17 then
-									v21 = n18
-
-									while true do
-										tbl12[v21].Button.Visible = false
-										n18 += n16
-
-										if n18 <= n17 then
-											v21 = n18
-										else
-											break
-										end
-									end
-								end
-							end
-						end
-
-						v16.Visible = n15 == 0
-						return
-					end
-				end)
-			end
-
-			yeagerHub.AddSettingsTab = function(arg3, arg4)
-				local v16 = arg4
-				local v17 = fn14(v16)
-				local name2 = v17.Name or "Settings"
-				local v18 = yeagerHub:AddTab({ Name = name2, Icon = v17.Icon or "≡" })
-				yeagerHub.EffectsHint = name2 .. " > Effects"
-				local Interface = v18:Section("Interface")
-
-				Interface:Dropdown({
-					Name = "Theme",
-					Options = tbl2.ThemeNames,
-					Default = yeagerHub.ThemeName,
-					Callback = function(arg5)
-						yeagerHub:SetTheme(arg5)
-					end,
-				})
-
-				Interface:Slider({
-					Name = "Window Transparency",
-					Min = 0,
-					Max = 60,
-					Default = math.floor(transparency * 100 + 0.5),
-					Suffix = "%",
-					Callback = function(arg5)
-						yeagerHub:SetOpacity(arg5 / 100)
-					end,
-				})
-
-				Interface:Keybind({
-					Name = "Toggle Menu Key",
-					Default = toggleKey,
-					Changed = function(arg5)
-						yeagerHub:SetToggleKey(arg5)
-						yeagerHub:Notify({
-							Title = "Keybind",
-							Content = "Menu key is now " .. arg5.Name,
-							Duration = 2.5,
-						})
-					end,
-				})
-
-				local Effects = v18:Section("Effects")
-				local v19 = Effects
-				local toggle = Effects.Toggle
-				local tbl12 = { Name = "Enable Effects" }
-				local desc
-
-				if isMobile then
-					desc = "Off on mobile to avoid lag"
-				else
-					desc = "Ambient background particles"
-				end
-
-				tbl12.Desc = desc
-				tbl12.Default = yeagerHub.EffectsEnabled
-
-				tbl12.Callback = function(arg5)
-					yeagerHub:SetEffectsEnabled(arg5)
-				end
-
-				toggle(v19, tbl12)
-
-				local function fn22(arg5)
-					yeagerHub:SetEffect(arg5)
-				end
-
-				Effects:Dropdown({ Name = "Effect", Options = tbl2.EffectNames, Default = tbl8.Name, Callback = fn22 })
-
-				Effects:Dropdown({
-					Name = "Area",
-					Options = { "Window", "Screen" },
-					Default = tbl8.Area,
-					Callback = function(arg5)
-						yeagerHub:SetEffectOption("Area", arg5)
-					end,
-				})
-
-				local function fn23(arg5)
-					yeagerHub:SetEffectOption("Amount", arg5)
-				end
-
-				Effects:Slider({ Name = "Amount", Min = 5, Max = 80, Default = tbl8.Amount, Callback = fn23 })
-
-				Effects:Slider({
-					Name = "Speed",
-					Min = 0.5,
-					Max = 3,
-					Default = 1,
-					Increment = 0.1,
-					Suffix = "x",
-					Callback = function(arg5)
-						yeagerHub:SetEffectOption("Speed", arg5)
-					end,
-				})
-
-				local colorPicker = Effects.ColorPicker
-				local tbl13 = { Name = "Particle Color", Default = Color3.new(1, 1, 1) }
-
-				local function callback(arg5)
-					yeagerHub:SetEffectColor(arg5)
-				end
-
-				tbl13.Callback = callback
-				colorPicker(Effects, tbl13)
-
-				local function fn24()
-					yeagerHub:SetEffectColor(nil)
-					yeagerHub:Notify({
-						Title = "Effects",
-						Content = "Color reset to the effect default",
-						Duration = 2.5,
-					})
-				end
-
-				Effects:Button({ Name = "Reset Particle Color", Callback = fn24 })
-
-				local function fn25()
-					yeagerHub:Destroy()
-				end
-
-				v18:Section("Menu")
-					:Button({ Name = "Unload UI", Desc = "Completely removes the menu from the game", Callback = fn25 })
-				return v18
-			end
-
-			yeagerHub.Busy = false
-			TextButton.Position = buttonPosition
-			TextButton.Size = UDim2.new(0, 44, 0, 44)
-			TextButton.Visible = true
-
-			if flag then
-				fn19(true)
-			end
-
-			if not isMobile then
-				return yeagerHub
-			end
-
-			if tbl5.Effects == nil then
-				yeagerHub:Notify({
-					Title = "Performance mode",
-					Content = "Effects are off on mobile to stop lag. Turn them on in "
-						.. (yeagerHub.EffectsHint or "your settings"),
-					Type = "Warn",
-					Duration = 6,
-				})
-			end
-
-			return yeagerHub
-		end
-
-		return tbl2
-	end,
-	["https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/main.luau"] = function()
-		local n = 321293767
-		local n2 = 1769855793
-		local n3 = 492769697
-		local v = cloneref
-		local v2, v3, v4, v5, userInputService, tweenService, httpService, mouse, fn, n4
-
-		if v then
-			local v6 = v
-			v2 = delfile or deletefile
-			v3 = makefolder
-			v4 = writefile
-			v5 = readfile
-
-			local obj = setmetatable({}, {
-				__index = function(arg, arg2)
-					rawset(arg, arg2, v6(game:GetService(arg2)))
-					return rawget(arg, arg2)
-				end,
-			})
-
-			userInputService = obj.UserInputService
-			tweenService = obj.TweenService
-			httpService = obj.HttpService
-			mouse = obj.Players.LocalPlayer:GetMouse()
-			fn = gethui
-			n4 = n + n2
-
-			fn = fn or function()
-				return obj.CoreGui
-			end
-		else
-			local function fn2(...)
-				return ...
-			end
-
-			v2 = delfile or deletefile
-			v3 = makefolder
-			v4 = writefile
-			v5 = readfile
-
-			local obj = setmetatable({}, {
-				__index = function(arg, arg2)
-					rawset(arg, arg2, fn2(game:GetService(arg2)))
-					return rawget(arg, arg2)
-				end,
-			})
-
-			userInputService = obj.UserInputService
-			tweenService = obj.TweenService
-			httpService = obj.HttpService
-			mouse = obj.Players.LocalPlayer:GetMouse()
-			fn = gethui
-			n4 = n + n2
-
-			fn = fn or function()
-				return obj.CoreGui
-			end
-		end
-
-		local v6 = fn()
-		local themes = {}
-		local darker = {}
-		local colors = {}
-		local colorSequence = ColorSequence.new
-		local tbl = {}
-		local v7 =
-			ColorSequenceKeypoint.new(0, Color3.new(0.098039217293262482, 0.098039217293262482, 0.098039217293262482))
-		local v8 = ColorSequenceKeypoint.new(0.5, Color3.fromRGB(32.5, 32.5, 32.5))
-		local new = ColorSequenceKeypoint.new
-		tbl[1] = v7
-		tbl[2] = v8
-
-		do
-			local values =
-				table.pack(new(1, Color3.new(0.098039217293262482, 0.098039217293262482, 0.098039217293262482)))
-			table.move(values, 1, values.n, 3, tbl)
-		end
-
-		colors.Background = colorSequence(tbl)
-		colors.Primary = Color3.new(0.34509804844856262, 0.3960784375667572, 0.94901961088180542)
-		colors.OnPrimary = Color3.new(0.23921568691730499, 0.26274511218070984, 0.52941179275512695)
-		colors.ScrollBar = Color3.new(0.0039215688593685627, 0.29803922772407532, 0.4117647111415863)
-		colors.Stroke = Color3.new(0.17647059261798859, 0.17647059261798859, 0.17647059261798859)
-		colors.Error = Color3.new(1, 0.40000000596046448, 0.40000000596046448)
-		colors.Icons = Color3.new(0.90980392694473267, 0.91372549533843994, 0.92156863212585449)
-		colors.JoinButton = Color3.new(0.14509804546833038, 0.50196081399917603, 0.27058824896812439)
-		colors.Link = Color3.new(0.15686275064945221, 0.58823531866073608, 1)
-		colors.Dialog = { Background = Color3.new(0.10980392247438431, 0.10980392247438431, 0.10980392247438431) }
-
-		colors.Buttons = {
-			Holding = Color3.new(0.13333334028720856, 0.13333334028720856, 0.13333334028720856),
-			Default = Color3.new(0.10980392247438431, 0.10980392247438431, 0.11764705926179886),
-		}
-
-		local border = {}
-		local n5 = n3 + n2
-		border.Holding = Color3.new(0.23529411852359772, 0.23529411852359772, 0.23529411852359772)
-		border.Default = Color3.new(0.14901961386203766, 0.14901961386203766, 0.14901961386203766)
-		colors.Border = border
-
-		colors.Text = {
-			Default = Color3.new(1, 1, 1),
-			Dark = Color3.new(0.78431373834609985, 0.78431373834609985, 0.78431373834609985),
-			Darker = Color3.new(0.68627452850341797, 0.68627452850341797, 0.68627452850341797),
-		}
-
-		colors.Slider = {
-			SliderBar = Color3.new(0.0039215688593685627, 0.29803922772407532, 0.4117647111415863),
-			SliderNumber = Color3.new(0.90980392694473267, 0.91372549533843994, 0.92156863212585449),
-		}
-
-		colors.Dropdown = { Holder = Color3.new(0.11764705926179886, 0.11764705926179886, 0.11764705926179886) }
-		darker.Colors = colors
-
-		darker.Icons = {
-			Error = "rbxassetid://10709752996",
-			Button = "rbxassetid://10709791437",
-			Close = "rbxassetid://10747384394",
-			TextBox = "rbxassetid://15637081879",
-			Search = "rbxassetid://10734943674",
-			Keybind = "rbxassetid://10734982144",
-			Dropdown = { Open = "rbxassetid://10709791523", Close = "rbxassetid://10709790948" },
-		}
-
-		darker.Font = {
-			Normal = Enum.Font.BuilderSans,
-			Medium = Enum.Font.BuilderSansMedium,
-			Bold = Enum.Font.BuilderSansBold,
-			ExtraBold = Enum.Font.BuilderSansExtraBold,
-			SliderValue = Enum.Font.FredokaOne,
-		}
-
-		darker.BackgroundTransparency = 0.03
-		themes.Darker = darker
-		for v11, v12 in themes, nil, nil do
-			v12.Name = v11
-			table.freeze(v12)
-		end
-
-		local tbl2 = { Information = { Version = "v2.0.1", GitHubOwner = "tlredz" } }
-		local default = {}
-		local v11 = bit32.bxor(n4, n5)
-		default.Theme = "Darker"
-		default.UISize = UDim2.new(0, 550, 0, 380)
-		default.TabSize = 160
-		tbl2.Default = default
-		tbl2.Themes = themes
-		tbl2.Connections = {}
-		tbl2.Options = {}
-		tbl2.Tabs = {}
-		tbl2.Info = tbl2.Information
-		tbl2.Save = tbl2.Default
-		local viewportSize = workspace.CurrentCamera.ViewportSize
-
-		local function fn2(arg, arg2, arg3)
-			table.insert(tbl2.Connections, arg[arg3 or "Connect"](arg, arg2))
-		end
-
-		local index = {}
-		index.__index = index
-
-		local function fn3(arg, arg2)
-			for v17 in arg2:gmatch("[^%.]+") do
-				arg = arg[v17]
-			end
-
-			return arg
-		end
-
-		local function fn4(arg, arg2, arg3, arg4)
-			local currentTheme = arg4 or tbl2.CurrentTheme
-
-			if type(arg3) == "function" then
-				arg3 = arg3()
-			end
-
-			arg[arg2] = fn3(currentTheme, arg3)
-		end
-
-		local function fn5(arg, arg2, arg3)
-			for k, v12 in arg3 do
-				fn4(arg2, k, v12, arg)
-			end
-		end
-
-		local function fn6(arg, arg2)
-			if v3 then
-				local parts = arg:split("/")
-				parts[#parts] = nil
-				local str = table.concat(parts, "/")
-
-				if str ~= "" then
-					if isfolder ~= nil then
-						if not isfolder(str) then
-							v3(str)
-						end
-					else
-						v3(str)
-					end
-				end
-			end
-
-			v4(arg, arg2)
-		end
-
-		local flag = false
-		local tbl3 = { MAX_SCALE = 1.6, MIN_SCALE = 0.6 }
-		tbl3.TEXTBOX = { PLACEHOLDER_TEXT = "Input" }
-
-		index.add = function(arg, arg2, arg3)
-			arg.Descendants[arg3] = arg2
-			if arg.IS_RENDERING then
-				fn5(tbl2.CurrentTheme, arg2, arg3)
-				return
-			end
-		end
-
-		index.update = function(arg)
-			if arg.IS_RENDERING and not arg.UPDATED_OBJECTS then
-				local currentTheme = tbl2.CurrentTheme
-				arg.UPDATED_OBJECTS = true
-
-				for k, v12 in arg.Descendants do
-					if typeof(v12) ~= "table" then
-						fn5(currentTheme, v12, k)
-					else
-						v12:update()
-					end
-				end
-
-				return
-			end
-		end
-
-		local function destroy(arg)
-			if arg.Parent then
-				local v12 = table.find(arg.Parent.Descendants)
-
-				if v12 then
-					table.remove(arg.Parent.Descendants, v12)
-				end
-			end
-
-			table.clear(arg.Descendants)
-			setmetatable(arg, nil)
-		end
-
-		local n6 = n5 + v11
-		index.destroy = destroy
-
-		index.changeRendering = function(arg, isRendering)
-			if arg.IS_RENDERING ~= isRendering then
-				arg.IS_RENDERING = isRendering
-				arg.UPDATED_OBJECTS = false
-				return
-			end
-		end
-
-		index.new = function(arg)
-			local v12 = setmetatable
-			local tbl4 = { IS_RENDERING = true, UPDATED_OBJECTS = false, Descendants = {} }
-			local v13
-
-			if arg.Descendants ~= nil then
-				v13 = arg
-			else
-				v13 = nil
-			end
-
-			tbl4.Parent = v13
-			local v14 = v12(tbl4, index)
-			if not arg.Descendants then
-				return v14
-			end
-
-			table.insert(arg.Descendants, v14)
-			return v14
-		end
-
-		local v12 = index:new()
-		local tbl4 = {}
-		local new2 = nil
-		local tbl5 = {}
-
-		local tbl6 = {
-			ElementsTable = {
-				Corner = function(arg)
-					return new2("UICorner", { CornerRadius = arg or UDim.new(0, 8) })
-				end,
-				Stroke = function(arg, arg2)
-					return new2("UIStroke", {
-						Color = arg or Color3.new(0.23529411852359772, 0.23529411852359772, 0.23529411852359772),
-						Thickness = arg2 or 1,
-					})
-				end,
-				Image = function(arg)
-					return new2(
-						"ImageLabel",
-						{ Image = arg or "", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }
-					)
-				end,
-				Button = function()
-					return new2("TextButton", { Text = "", Size = UDim2.new(1, 0, 1, 0), AutoButtonColor = false })
-				end,
-				Padding = function(arg, arg2, arg3, arg4)
-					return new2("UIPadding", {
-						PaddingLeft = arg or UDim.new(0, 10),
-						PaddingRight = arg2 or UDim.new(0, 10),
-						PaddingTop = arg3 or UDim.new(0, 10),
-						PaddingBottom = arg4 or UDim.new(0, 10),
-					})
-				end,
-				ListLayout = function(arg)
-					return new2("UIListLayout", { Padding = arg or UDim.new(0, 5) })
-				end,
-				Text = function(arg)
-					return new2("TextLabel", { BackgroundTransparency = 1, Text = arg or "" })
-				end,
-				Gradient = function(arg)
-					return new2("UIGradient", { Color = arg })
-				end,
-			},
-			Create = function(arg, parent, arg2, ...)
-				local v13 = arg.ElementsTable[arg2]
-
-				if v13 then
-					local v14 = v13(...)
-					v14.Parent = parent
-					return v14
-				end
-			end,
-		}
-
-		local handlers = {
-			Childs = function(parent, arg)
-				local n7 = 1
-				local n8 = #arg + 0
-				local n9 = 1 - n7 + n7
-
-				if n9 <= n8 then
-					local v13 = n9
-
-					while true do
-						arg[v13].Parent = parent
-						n9 += n7
-
-						if n9 <= n8 then
-							v13 = n9
-						else
-							break
-						end
-					end
-				end
-			end,
-			Elements = function(arg, arg2)
-				local v13, v14, v15 = pairs(arg2)
-				local v16 = __geniter(v13, v14, v15)
-				local v17 = table.pack(v16())
-
-				if v17[1] then
-					local v18 = v17[2]
-					local v19 = v17[3]
-
-					while true do
-						if type(v19) ~= "table" then
-							tbl6:Create(arg, v18, v19)
-							local v20 = table.pack(v16())
-
-							if v20[1] then
-								v18 = v20[2]
-								v19 = v20[3]
-								continue
-							end
-
-							break
-						else
-							tbl4.SetProperties(tbl6:Create(arg, v18), v19)
-							local v20 = table.pack(v16())
-
-							if v20[1] then
-								v18 = v20[2]
-								v19 = v20[3]
-								continue
-							end
-
-							break
-						end
-					end
-				end
-			end,
-			ThemeTag = function(arg, arg2)
-				local objects = arg2.OBJECTS
-				arg2.OBJECTS = nil
-				return (objects or v12):add(arg, arg2)
-			end,
-		}
-
-		tbl4.SetProperties = function(arg, arg2)
-			for k, v13 in pairs(arg2) do
-				if handlers[k] then
-					handlers[k](arg, v13)
-				else
-					arg[k] = v13
-				end
-			end
-		end
-
-		tbl4.SetValues = function(arg, ...)
-			for _, v13 in { ... } do
-				local kind = typeof(v13)
-
-				if kind ~= "table" then
-					local str
-
-					if kind ~= "string" then
-						str = "Parent"
-					else
-						str = "Name"
-					end
-
-					arg[str] = v13
-				else
-					tbl4.SetProperties(arg, v13)
-				end
-			end
-
-			return arg
-		end
-
-		local v13 = nil
-
-		local function draggable(arg, arg2, arg3, arg4)
-			local n7 = arg3 or 0.28
-			local n8 = 0
-			local fn7 = nil
-			local position, position2
-
-			local function fn8(arg5)
-				local n9 = arg5.Position - position2
-				n8 = tick()
-				local udim2, v14, v15
-
-				if arg4 then
-					udim2 = arg4(
-						position.X.Scale,
-						position.X.Offset + n9.X / arg2.Scale,
-						position.Y.Scale,
-						position.Y.Offset + n9.Y / arg2.Scale
-					)
-					v14 = arg
-					v15 = arg
-				else
-					udim2 = UDim2.new(
-						position.X.Scale,
-						position.X.Offset + n9.X / arg2.Scale,
-						position.Y.Scale,
-						position.Y.Offset + n9.Y / arg2.Scale
-					)
-					v14 = arg
-					v15 = arg
-				end
-
-				v14.Position = v15.Position:Lerp(udim2, n7)
-			end
-
-			local function fn9()
-				while true do
-					if v13 ~= arg then
-						return
-					else
-						if not (tick() - n8 >= 1) then
-							task.wait()
-							continue
-						end
-						break
-					end
-				end
-
-				fn7()
-			end
-
-			local tbl7 = { [Enum.UserInputType.MouseButton1] = true, [Enum.UserInputType.Touch] = true }
-			local tbl8 = { [Enum.UserInputType.MouseMovement] = true, [Enum.UserInputType.Touch] = true }
-
-			fn2(arg.InputBegan, function(arg5)
-				if flag == false and v13 == nil and tbl7[arg5.UserInputType] then
-					position2 = arg5.Position
-					position = arg.Position
-					v13 = arg
-					n8 = tick()
-					flag = true
-					local connection = nil
-
-					fn7 = function()
-						flag = false
-						v13 = nil
-						connection:Disconnect()
-					end
-
-					task.spawn(fn9)
-
-					connection = arg5.Changed:Connect(function()
-						if arg5.UserInputState ~= Enum.UserInputState.End then
-							return
-						end
-						fn7()
-					end)
-
-					return
-				end
-			end)
-
-			fn2(userInputService.InputChanged, function(arg5)
-				if v13 == arg and tbl8[arg5.UserInputType] then
-					fn8(arg5)
-					return
-				end
-			end)
-		end
-
-		local v14 = bit32.lshift(v11, 17)
-		tbl4.Draggable = draggable
-
-		local function createNewTemplate(arg, arg2)
-			return tbl4.CloneObject(tbl5[arg], arg2)
-		end
-
-		tbl4.CreateNewTemplate = createNewTemplate
-
-		tbl4.new = function(arg, ...)
-			return tbl4.SetValues(Instance.new(arg), ...)
-		end
-
-		new2 = tbl4.new
-
-		local function fn7(arg)
-			if arg == nil then
-				return {}
-			end
-
-			if type(arg) ~= "function" and type(arg) ~= "table" then
-				error(("Failed to get Callback: 'function', or 'table' expected, got %*"):format(typeof(arg)), 2)
-			end
-
-			if type(arg) ~= "function" then
-				local v17 = arg[1]
-				local v18 = arg[2]
-
-				arg = function(arg2)
-					v17[v18] = arg2
-				end
-			end
-
-			return table.pack(arg)
-		end
-
-		local function fn8(arg, ...)
-			local v17 = table.pack(...)
-			local n7 = 1
-			local n8 = #arg + 0
-			local n9 = 1 - n7 + n7
-
-			if n9 <= n8 then
-				task.spawn(arg[n9], ...)
-
-				while true do
-					n9 += n7
-
-					if n9 <= n8 then
-						task.spawn(arg[n9], table.unpack(v17, 1, v17.n))
-					else
-						break
-					end
-				end
-			end
-		end
-
-		local redzLibraryV5 = v6:FindFirstChild("redz-library-v5")
-			or new2("ScreenGui", "redz-library-v5", v6, { IgnoreGuiInset = true })
-
-		local function fn9(arg, arg2, arg3, arg4, ...)
-			return tweenService:Create(
-				arg,
-				TweenInfo.new(arg4, EasingStyle or Enum.EasingStyle.Quint, ...),
-				{ [arg2] = arg3 }
-			)
-		end
-
-		local function fn10(arg)
-			local tbl7 = {}
-			local n7 = 1
-			local n8 = #arg + 0
-			local n9 = 1 - n7 + n7
-
-			if n9 <= n8 then
-				local v17 = n9
-
-				while true do
-					rawset(tbl7, arg[v17], true)
-					n9 += n7
-
-					if n9 <= n8 then
-						v17 = n9
-					else
-						break
-					end
-				end
-			end
-
-			return tbl7
-		end
-
-		local v17 = fn10(string.split("\n\t,_:;()[]#&=!. \"'*^<>$"))
-
-		local function fn11(arg)
-			return string.gsub(arg:lower(), ".", function(arg2)
-				if v17[arg2] then
-					return ""
-				end
-				return arg2
-			end)
-		end
-
-		local function fn12(arg)
-			local str = tostring(arg)
-			local str2 = ""
-			local n7 = 0
-			local n8 = -1
-			local n9 = 1
-			local n10 = #str - n8
-
-			while true do
-				n10 += n8
-				local v18, exitTo
-
-				if not (n8 <= 0) then
-					if n10 <= n9 then
-						v18 = n10
-						exitTo = nil
-
-						while true do
-							str2 = str:sub(v18, v18) .. str2
-							n7 += 1
-
-							if v18 > 1 then
-								if n7 % 3 ~= 0 then
-									exitTo = 1
-									break
-								else
-									str2 = "," .. str2
-									n10 += n8
-
-									if n8 <= 0 then
-										if n10 >= n9 then
-											v18 = n10
-											continue
-										end
-									elseif n10 <= n9 then
-										v18 = n10
-										continue
-									end
-								end
-
-								break
-							end
-
-							exitTo = 1
-							break
-						end
-
-						if exitTo == 1 then
-							continue
-						end
-					end
-
-					break
-				end
-
-				if n10 >= n9 then
-					v18 = n10
-
-					while true do
-						exitTo = nil
-
-						while true do
-							str2 = str:sub(v18, v18) .. str2
-							n7 += 1
-
-							if v18 > 1 then
-								if n7 % 3 ~= 0 then
-									exitTo = 1
-									break
-								else
-									str2 = "," .. str2
-									n10 += n8
-
-									if n8 <= 0 then
-										if n10 >= n9 then
-											v18 = n10
-											continue
-										end
-									elseif n10 <= n9 then
-										v18 = n10
-										continue
-									end
-								end
-
-								break
-							end
-
-							exitTo = 1
-							break
-						end
-
-						if exitTo == 1 then
-							local exitTo2 = nil
-
-							while true do
-								n10 += n8
-
-								if not (n8 <= 0) then
-									if n10 <= n9 then
-										v18 = n10
-										exitTo = nil
-
-										while true do
-											str2 = str:sub(v18, v18) .. str2
-											n7 += 1
-
-											if v18 > 1 then
-												if n7 % 3 ~= 0 then
-													exitTo = 1
-													break
-												else
-													str2 = "," .. str2
-													n10 += n8
-
-													if n8 <= 0 then
-														if n10 >= n9 then
-															v18 = n10
-															continue
-														end
-													elseif n10 <= n9 then
-														v18 = n10
-														continue
-													end
-												end
-
-												break
-											end
-
-											exitTo = 1
-											break
-										end
-
-										if exitTo == 1 then
-											continue
-										end
-									end
-
-									break
-								end
-
-								exitTo2 = 1
-								break
-							end
-
-							if exitTo2 == 1 and n10 >= n9 then
-								v18 = n10
-								continue
-							end
-						end
-
-						break
-					end
-				end
-
-				return str2
-			end
-
-			return str2
-		end
-
-		local function fn13(arg)
-			return arg:sub(1, 13) == "rbxassetid://"
-		end
-
-		local function fn14(arg)
-			return viewportSize.Y / 450 * arg
-		end
-
-		local function fn15(arg)
-			local n7 = math.floor(arg / 60)
-			local n8 = math.floor(arg / 60 / 60)
-			local n9 = math.floor((arg - n7 * 60) * 10) / 10
-			local n10 = n7 - n8 * 60
-
-			if n8 > 0 then
-				return (("%*h %*m %*s"):format(n8, n10, math.floor(n9)))
-			end
-
-			if not (n10 > 0) then
-				return tostring(n9)
-			end
-			return (("%*m %*s"):format(n10, math.floor(n9)))
-		end
-
-		local n7 = n6 + v14
-		local tbl7 = {}
-		local tbl8 = {}
-		local tbl9 = {}
-		local tbl10 = {}
-		local tbl11 = {}
-		local Frame = nil
-		local v18 = nil
-		local dropdowns = nil
-		local v19 = nil
-		local tbl12 = nil
-		local TextButton = nil
-		local mainFrame = nil
-		local v20 = nil
-		local uiScale = nil
-		local flags = nil
-		local str = ""
-		local index2 = { SelectedTab = 1, Minimized = false }
-		index2.__index = index2
-		local index3 = {}
-		index3.__index = index3
-		local index4 = {}
-		index4.__index = index4
-		local index5 = {}
-		index5.__index = index5
-		local tbl13 = {}
-
-		local function fn16(arg)
-			local tbl14 = {}
-
-			local function index6(arg2, arg3)
-				local v21 = tbl14[arg3]
-				if v21 then
-					return v21
-				end
-				return (rawget(index4, arg3))
-			end
-
-			tbl14.__index = index6
-			return 455608326, tbl14
-		end
-
-		local v21 = bit32.bxor(v14, 178214658)
-		local v22, v23 = fn16(v21)
-		tbl13.TextBox = v23
-		local v24 = bit32.bxor(n7, 2338465790)
-		local v25, v26 = fn16(v24)
-		tbl13.Toggle = v26
-		local v27 = bit32.bxor(v22, 434331396)
-		local v28, v29 = fn16(v27)
-		tbl13.Slider = v29
-		local v30 = bit32.bxor(v25, 434331396)
-		local v31, v32 = fn16(v30)
-		tbl13.Dropdown = v32
-		local v33 = bit32.bxor(v28, 434331396)
-		local v34, v35 = fn16(v33)
-		tbl13.Keybind = v35
-		local v36 = bit32.bxor(v31, 434331396)
-		local v37, v38 = fn16(v36)
-		tbl13.Dialog = v38
-
-		local function fn17()
-			v19.Closed = true
-			v19.Closing = false
-			setmetatable(v19, nil)
-			v19 = nil
-			TextButton.Parent = nil
-		end
-
-		local function fn18()
-			if v19 ~= nil then
-				v19:Close()
-				return
-			end
-		end
-
-		v38.NewOption = function(arg, arg2)
-			local v39 = arg2
-			local name = v39[1]
-			local v40, v41, flag2, str2, format, v42, v43, v44, TextButton2, backgroundTransparency, backgroundTransparency2, mouseLeave, n9, fn19, n10, fn20
-			local n11, fn21
-
-			if name then
-				local v45 = v39[2]
-
-				if v45 then
-					v40 = fn7(v45)
-					table.insert(v40, fn18)
-					v41 = assert
-					flag2 = type(name) == "string"
-					str2 = "\"Dialog.NewOption.Name\". 'string' expected, got %*"
-					format = ("\"Dialog.NewOption.Name\". 'string' expected, got %*").format
-				else
-					v40 = fn7(v39.Callback)
-					table.insert(v40, fn18)
-					v41 = assert
-					flag2 = type(name) == "string"
-					str2 = "\"Dialog.NewOption.Name\". 'string' expected, got %*"
-					format = ("\"Dialog.NewOption.Name\". 'string' expected, got %*").format
-				end
-			else
-				name = v39.Name or v39.Title
-				v40 = fn7(v39[2] or v39.Callback)
-				table.insert(v40, fn18)
-				v41 = assert
-				flag2 = type(name) == "string"
-				str2 = "\"Dialog.NewOption.Name\". 'string' expected, got %*"
-				format = ("\"Dialog.NewOption.Name\". 'string' expected, got %*").format
-				v42 = format(str2, typeof(name))
-				v41(flag2, v42)
-				v43 = new2
-
-				local tbl14 = {
-					AutoButtonColor = false,
-					Size = UDim2.new(0.20000000298023224, 0, 1, 0),
-					BackgroundTransparency = 1,
-					TextSize = 10,
-					Text = name,
-					Elements = { Corner = UDim.new(1, 0) },
-					ThemeTag = {
-						BackgroundColor3 = "Colors.Buttons.Default",
-						TextColor3 = "Colors.Text.Dark",
-						Font = "Font.Normal",
-					},
-				}
-
-				TextButton2 = v43("TextButton", tbl14)
-				backgroundTransparency = fn9(TextButton2, "BackgroundTransparency", 0, 0.3)
-				backgroundTransparency2 = fn9(TextButton2, "BackgroundTransparency", 1, 0.3)
-				mouseLeave = TextButton2.MouseLeave
-
-				fn19 = function()
-					backgroundTransparency2:Play()
-				end
-
-				fn2(mouseLeave, fn19)
-
-				fn20 = function()
-					backgroundTransparency:Play()
-				end
-
-				fn2(TextButton2.MouseEnter, fn20)
-
-				fn21 = function()
-					fn8(v40)
-				end
-
-				fn2(TextButton2.Activated, fn21)
-				TextButton2.Parent = TextButton.Template.Options
-				return
-			end
-
-			v42 = format(str2, typeof(name))
-			v41(flag2, v42)
-			v43 = new2
-
-			TextButton2 = v43("TextButton", {
 				AutoButtonColor = false,
-				Size = UDim2.new(0.20000000298023224, 0, 1, 0),
-				BackgroundTransparency = 1,
-				TextSize = 10,
-				Text = name,
-				Elements = { Corner = UDim.new(1, 0) },
-				ThemeTag = {
-					BackgroundColor3 = "Colors.Buttons.Default",
-					TextColor3 = "Colors.Text.Dark",
-					Font = "Font.Normal",
-				},
-			})
-
-			backgroundTransparency = fn9(TextButton2, "BackgroundTransparency", 0, 0.3)
-			backgroundTransparency2 = fn9(TextButton2, "BackgroundTransparency", 1, 0.3)
-			mouseLeave = TextButton2.MouseLeave
-
-			fn19 = function()
-				backgroundTransparency2:Play()
+				Font = Enum.Font.GothamBold,
+				Text = value or "",
+				TextSize = size or 10,
+				TextColor3 = textColor or TEXT,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+			}, parent)
+			if radius then
+				round(b, radius)
 			end
-
-			fn2(mouseLeave, fn19)
-
-			fn20 = function()
-				backgroundTransparency:Play()
-			end
-
-			fn2(TextButton2.MouseEnter, fn20)
-
-			fn21 = function()
-				fn8(v40)
-			end
-
-			fn2(TextButton2.Activated, fn21)
-			TextButton2.Parent = TextButton.Template.Options
+			return b
 		end
 
-		v38.Close = function(arg, arg2)
-			if arg.Closed then
-				return nil
-			end
-
-			if arg.Closing then
-				return nil
-			end
-
-			if v19 ~= arg then
-				return nil
-			end
-			arg.Closing = true
-			local size = fn9(arg.TEMPLATE, "Size", arg.NEW_SIZE, 0.1)
-			size:Play()
-
-			if arg2 then
-				size.Completed:Wait()
-				fn17()
-				return
-			end
-
-			fn2(size.Completed, fn17)
-		end
-
-		v38.new = function(arg, arg2)
-			return setmetatable({
-				TITLE_LABEL = arg,
-				DESCRIPTION_LABEL = arg,
-				Content = arg.Text,
-				Title = arg2.Text,
-				Closed = false,
-				Closing = false,
-				Kind = "Dialog",
-			}, v38)
-		end
-
-		v32.SetEnabled = function(arg, arg2)
-			local v39 = assert
-			local flag2 = type(arg2) == "table"
-			local str2 = ("\"Dropdown.SetEnabled[param 1]\". 'table' expected, got %*"):format(typeof(arg2))
-			v39(flag2, str2)
-			arg.SET_ENABLED_OPTIONS(arg2)
-		end
-
-		local function clear(arg)
-			arg.CLEAR_DROPDOWN()
-		end
-
-		v32.Clear = clear
-
-		v32.NewOptions = function(arg, ...)
-			arg:Clear()
-			arg:Add(...)
-		end
-
-		local function getOptionsCount(arg)
-			return #arg.DROPDOWN_OPTIONS
-		end
-
-		v32.GetOptionsCount = getOptionsCount
-
-		local function remove(arg, ...)
-			local tbl14 = { ... }
-			assert(#tbl14 > 0, "'Dropdown.Remove' requires one or more options.")
-
-			for _, v41 in tbl14 do
-				arg.REMOVE_DROPDOWN_OPTION(v41)
-			end
-		end
-
-		v32.Remove = remove
-
-		v32.Add = function(arg, ...)
-			local tbl14 = { ... }
-			assert(#tbl14 > 0, "'Dropdown.Add' requires one or more options.")
-
-			for _, v42 in tbl14 do
-				arg.ADD_DROPDOWN_OPTION(v42)
-			end
-		end
-
-		v32.new = function(arg, arg2, arg3, arg4, arg5)
-			return setmetatable({
-				CALLBACKS = arg5,
-				DESTROY_ELEMENT = arg2,
-				VISIBLE_ELEMENT = arg2,
-				TITLE_LABEL = arg3,
-				DESCRIPTION_LABEL = arg4,
-				Description = arg4.Text,
-				Title = arg3.Text,
-				Parent = arg,
-				Kind = "Dropdown",
-			}, v32)
-		end
-
-		v29.SetValue = function(arg, arg2)
-			local v42 = assert
-			local flag2 = type(arg2) == "number"
-			local str2 = ("\"Slider.SetValue\". 'number' expected, got %*"):format(typeof(arg2))
-			v42(flag2, str2)
-			if arg.Value ~= arg2 then
-				arg.WHEN_VALUE_CHANGED(arg2)
-				return
-			end
-		end
-
-		v29.new = function(arg, arg2, arg3, arg4, arg5)
-			return setmetatable({
-				CALLBACKS = arg5,
-				DESTROY_ELEMENT = arg2,
-				VISIBLE_ELEMENT = arg2,
-				TITLE_LABEL = arg3,
-				DESCRIPTION_LABEL = arg4,
-				Description = arg4.Text,
-				Title = arg3.Text,
-				Parent = arg,
-				Kind = "Slider",
-			}, v29)
-		end
-
-		v26.SetValue = function(arg, value)
-			local v42 = assert
-			local flag2 = type(value) == "boolean"
-			local str2 = ("\"Toggle.SetValue\". 'boolean' expected, got %*"):format(typeof(value))
-			v42(flag2, str2)
-
-			if arg.Value ~= value then
-				arg.Value = value
-				arg.WHEN_VALUE_CHANGED(value)
-				return
-			end
-		end
-
-		v26.new = function(arg, arg2, arg3, arg4, arg5, arg6)
-			return setmetatable({
-				CALLBACKS = arg6,
-				WHEN_VALUE_CHANGED = arg5,
-				DESTROY_ELEMENT = arg2,
-				VISIBLE_ELEMENT = arg2,
-				TITLE_LABEL = arg3,
-				DESCRIPTION_LABEL = arg4,
-				Description = arg4.Text,
-				Title = arg3.Text,
-				Parent = arg,
-				Kind = "Toggle",
-			}, v26)
-		end
-
-		v23.SetText = function(arg, text)
-			local v42 = assert
-			local flag2 = type(text) == "string"
-			local str2 = ("\"TextBox.SetText\". 'string' expected, got %*"):format(typeof(text))
-			v42(flag2, str2)
-			arg.TEXTBOX.Text = text
-			return arg
-		end
-
-		v23.SetPlaceholder = function(arg, placeholderText)
-			local v42 = assert
-			local flag2 = type(placeholderText) == "string"
-			local str2 = ("\"TextBox.SetPlaceholder\". 'string' expected, got %*"):format(typeof(placeholderText))
-			v42(flag2, str2)
-			arg.TEXTBOX.PlaceholderText = placeholderText
-			return arg
-		end
-
-		v23.CaptureFocus = function(arg)
-			arg.TEXTBOX:CaptureFocus()
-			return arg
-		end
-
-		v23.Clear = function(arg)
-			arg.TEXTBOX.Text = ""
-			return arg
-		end
-
-		local function setTextFilter(arg, textboxTextFilter)
-			if textboxTextFilter ~= nil then
-				local v42 = assert
-				local flag2 = type(textboxTextFilter) == "function"
-				local str2 = ("\"TextBox.SetTextFilter[param 1]\". 'function', or 'nil' expected, got %*"):format(
-					typeof(textboxTextFilter)
-				)
-				v42(flag2, str2)
-			end
-
-			arg.TEXTBOX_TEXT_FILTER = textboxTextFilter
-			return arg
-		end
-
-		v23.SetTextFilter = setTextFilter
-
-		v23.new = function(arg, arg2, arg3, arg4, arg5, arg6)
-			return setmetatable({
-				Title = arg2.Text,
-				Description = arg3.Text,
-				DESCRIPTION_LABEL = arg3,
-				TITLE_LABEL = arg2,
-				CALLBACKS = arg6,
-				DESTROY_ELEMENT = arg4,
-				VISIBLE_ELEMENT = arg4,
-				TEXTBOX = arg5,
-				BUTTON = arg4,
-				Parent = arg,
-				Kind = "TextBox",
-			}, v23)
-		end
-
-		v23.Set = v23.SetText
-		v26.Set = v26.SetValue
-		v29.Set = v29.SetValue
-
-		local function fn19(arg, arg2, arg3)
-			local v42 = arg2
-			local v43 = arg3
-			local v44 = new2
-
-			local tbl14 = {
-				Size = UDim2.new(1, 0, 0, 24),
-				AutoButtonColor = false,
-				Text = "",
-				Elements = { Corner = UDim.new(0, 6) },
-				ThemeTag = { BackgroundColor3 = "Colors.Buttons.Default" },
-			}
-
-			local childs = {}
-			local v45 = new2
-
-			local tbl15 = {
-				BackgroundTransparency = 1,
+		local function input(parent, x, y, w, h, radius, placeholder)
+			local b = make("TextBox", {
+				Position = UDim2.fromOffset(x, y),
+				Size = UDim2.fromOffset(w, h),
+				BackgroundColor3 = CARD,
+				BorderSizePixel = 0,
 				Font = Enum.Font.GothamMedium,
-				Text = v42.Title,
+				Text = "",
+				PlaceholderText = placeholder,
+				PlaceholderColor3 = MUTED,
+				TextColor3 = TEXT,
 				TextSize = 10,
-				TextXAlignment = Enum.TextXAlignment.Left,
-			}
-
-			local textTransparency
-
-			if FirstTab then
-				textTransparency = 0.3
-			else
-				textTransparency = 0
-			end
-
-			tbl15.TextTransparency = textTransparency
-			tbl15.TextTruncate = Enum.TextTruncate.AtEnd
-			tbl15.ThemeTag = { TextColor3 = "Colors.Text.Default" }
-
-			do
-				local values = table.pack(v45("TextLabel", "Title", tbl15))
-				table.move(values, 1, values.n, 1, childs)
-			end
-
-			tbl14.Childs = childs
-			local TextButton2 = v44("TextButton", "Button", v43, tbl14)
-
-			local Frame2 = new2("Frame", TextButton2, {
-				Position = UDim2.new(0, 1, 0.5, 0),
-				AnchorPoint = Vector2.new(0, 0.5),
-				Size = UDim2.new(0, 4, 0, 4),
-				BackgroundTransparency = 1,
-				ThemeTag = { BackgroundColor3 = "Colors.Primary" },
-				Elements = { Corner = UDim.new(0.5, 0) },
-			})
-
-			local v46 = new2
-
-			local tbl16 = {
-				Size = UDim2.new(1, 0, 1, 0),
-				Position = UDim2.new(0, 0, 1),
-				AnchorPoint = Vector2.new(0, 1),
-				ScrollBarThickness = 1.5,
-				BackgroundTransparency = 1,
-				ScrollBarImageTransparency = 0.2,
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				ScrollingDirection = Enum.ScrollingDirection.Y,
-			}
-
-			tbl16.BorderSizePixel = 0
-			tbl16.CanvasSize = UDim2.new()
-			tbl16.ThemeTag = { ScrollBarImageColor3 = "Colors.ScrollBar" }
-
-			tbl16.Elements = {
-				Padding = {
-					PaddingLeft = UDim.new(0, 10),
-					PaddingRight = UDim.new(0, 10),
-					PaddingTop = UDim.new(0, 10),
-					PaddingBottom = UDim.new(0, 10),
-				},
-				ListLayout = { Padding = UDim.new(0, 5) },
-			}
-
-			local ScrollingFrame = v46("ScrollingFrame", "Container", tbl16)
-			local v53 = new2
-
-			local ImageLabel = v53("ImageLabel", TextButton2, {
-				Position = UDim2.new(0, 8, 0.5),
-				Size = UDim2.new(0, 13, 0, 13),
-				AnchorPoint = Vector2.new(0, 0.5),
-				BackgroundTransparency = 1,
-				ImageTransparency = 0.3,
-				Image = v42.Icon or "",
-			})
-
-			local function fn20()
-				local visible = string.sub(ImageLabel.Image, 1, 13) == "rbxassetid://"
-				local title = TextButton2.Title
-				ImageLabel.Visible = visible
-				local udim2 = UDim2.new
-
-				local n14
-
-				if visible then
-					n14 = -25
-				else
-					n14 = -15
-				end
-
-				title.Size = udim2(1, n14, 1)
-				local udim22 = UDim2.fromOffset
-				local n15
-
-				if visible then
-					n15 = 25
-				else
-					n15 = 15
-				end
-
-				title.Position = udim22(n15)
-			end
-
-			local getPropertyChangedSignal = ImageLabel.GetPropertyChangedSignal
-
-			fn2(getPropertyChangedSignal(ImageLabel, "Image"), fn20)
-			fn20()
-			return TextButton2, ScrollingFrame, Frame2, ImageLabel
-		end
-
-		local function fn20(arg, text, text2, arg2)
-			local TextLabel = new2("TextLabel", {
-				TextXAlignment = Enum.TextXAlignment.Left,
-				TextTruncate = Enum.TextTruncate.AtEnd,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, -20),
-				Position = UDim2.new(0, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0, 0.5),
-				BackgroundTransparency = 1,
-				TextSize = 11,
-				ThemeTag = { OBJECTS = v12, TextColor3 = "Colors.Text.Default", Font = "Font.Medium" },
-			})
-
-			local v42 = tbl11[arg]
-			local container = tbl9[arg].Container
-
-			local TextLabel2 = new2("TextLabel", {
-				TextXAlignment = Enum.TextXAlignment.Left,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, -20),
-				Position = UDim2.new(0, 12, 0, 15),
-				BackgroundTransparency = 1,
-				TextWrapped = true,
-				TextSize = 8,
-				RichText = true,
-				ThemeTag = { OBJECTS = v42, TextColor3 = "Colors.Text.Dark", Font = "Font.Normal" },
-			})
-
-			local tbl14 = { OBJECTS = v42, BackgroundColor3 = "Colors.Buttons.Default" }
-
-			local TextButton2 = new2("TextButton", "Option", {
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, 0, 0, 25),
-				AutoButtonColor = false,
-				Text = "",
-				ThemeTag = tbl14,
-				Elements = { Corner = UDim.new(0, 6) },
-				Childs = {
-					new2("Frame", "Holder", {
-						AutomaticSize = Enum.AutomaticSize.Y,
-						BackgroundTransparency = 1,
-						Size = arg2,
-						Elements = {
-							ListLayout = {
-								SortOrder = Enum.SortOrder.LayoutOrder,
-								VerticalAlignment = Enum.VerticalAlignment.Center,
-								Padding = UDim.new(0, 2),
-							},
-							Padding = { PaddingBottom = UDim.new(0, 5), PaddingTop = UDim.new(0, 5) },
-						},
-						Childs = { TextLabel, TextLabel2 },
-					}),
-				},
-			})
-
-			local holder = TextButton2.Holder
-
-			local function fn21(backgroundColor3, arg3)
-				if arg3 then
-					if tbl12 then
-						local v43 = fn3(tbl2.CurrentTheme, "Colors.Buttons.Default")
-						tbl12.Theme.BackgroundColor3 = "Colors.Buttons.Default"
-						fn9(tbl12.Button, "BackgroundColor3", v43, 0.2):Play()
-					end
-
-					tbl12 = { Button = TextButton2, Theme = tbl14 }
-				end
-
-				tbl14.BackgroundColor3 = backgroundColor3
-				fn9(TextButton2, "BackgroundColor3", fn3(tbl2.CurrentTheme, backgroundColor3), 0.2):Play()
-			end
-
-			local mouseLeave = TextButton2.MouseLeave
-
-			local function fn22()
-				fn21("Colors.Buttons.Default", false)
-			end
-
-			fn2(mouseLeave, fn22)
-			local mouseEnter = TextButton2.MouseEnter
-
-			local function fn23()
-				fn21("Colors.Buttons.Holding", true)
-			end
-
-			fn2(mouseEnter, fn23)
-			local signal = TextLabel2:GetPropertyChangedSignal("Text")
-
-			local function fn24()
-				local visible = #TextLabel2.Text > 0
-
-				if TextLabel2.Visible ~= visible then
-					local n14
-
-					if visible then
-						n14 = 0
-					else
-						n14 = 0.5
-					end
-
-					TextLabel2.Visible = visible
-					holder.Position = UDim2.fromScale(0, n14)
-					holder.AnchorPoint = Vector2.new(0, n14)
-					return
-				end
-			end
-
-			fn2(signal, fn24)
-			TextLabel.Text = text
-			TextLabel2.Text = text2 or ""
-			TextButton2.Parent = container
-			return TextButton2, TextLabel, TextLabel2
-		end
-
-		local function fn21(arg, arg2)
-			if type(arg2) ~= "table" then
-				error(("\"Tab.Add%*[Configs]\". 'table' expected, got %*"):format(arg, typeof(arg2)), 2)
-			end
-
-			local name = arg2[1] or arg2.Name or arg2.Title
-			local desc = arg2.Desc or arg2.Description
-			local v42 = assert
-			local flag2 = type(name) == "string"
-			local str2 = ("\"Tab.Add%*.Title\". 'string' expected, got %*"):format(arg, typeof(name))
-			v42(flag2, str2)
-
-			if desc ~= nil then
-				if type(desc) ~= "string" then
-					error(
-						("\"Tab.Add%*.Description\". 'string', or 'nil' expected, got %*"):format(arg, typeof(desc)),
-						2
-					)
-					if desc then
-						return name, desc
-					end
-				elseif desc then
-					return name, desc
-				end
-			elseif desc then
-				return name, desc
-			end
-
-			return name, ""
-		end
-
-		local function fn22(arg, arg2)
-			if arg2 == nil then
-				return arg2
-			end
-
-			if type(arg2) == "string" then
-				return arg2
-			end
-
-			local v42 = error
-			local str2 = ("\"Tab.Add%*.Flag\". 'nil', or 'string' expected, got %*"):format(arg, typeof(arg2))
-			v42(str2)
-			return arg2
-		end
-
-		local function fn23()
-			local tbl14 = {
-				Corner = UDim.new(0, 6),
-				Stroke = { ThemeTag = { Color = "Colors.Stroke" } },
-				Gradient = { Rotation = 45, ThemeTag = { Color = "Colors.Background" } },
-			}
-
-			local TextButton2 = new2(
-				"TextButton",
-				OutBox,
-				{ Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Active = true, Text = "" }
-			)
-
-			local Frame2 = new2("Frame", "Dropdown", TextButton2, {
-				Size = UDim2.new(0, 160, 0, 100),
-				Position = UDim2.new(0, 50, 0, 50),
-				Elements = tbl14,
-				Active = true,
-				ThemeTag = { BackgroundTransparency = "BackgroundTransparency" },
-			})
-
-			local v42 = new2
-
-			local tbl15 = {
-				Position = UDim2.new(1, 5, 0, 5),
-				Size = UDim2.new(0, 25, 0, 25),
-				AutomaticSize = Enum.AutomaticSize.X,
-				Active = true,
-				Elements = tbl14,
-				Text = "",
-				ThemeTag = { BackgroundTransparency = "BackgroundTransparency" },
-			}
-
-			local childs = {}
-
-			local UIPadding = new2("UIPadding", {
-				PaddingLeft = UDim.new(0, 5),
-				PaddingRight = UDim.new(0, 5),
-				PaddingBottom = UDim.new(0, 5),
-				PaddingTop = UDim.new(0, 5),
-			})
-
-			local UIListLayout =
-				new2("UIListLayout", { Padding = UDim.new(0, 5), FillDirection = Enum.FillDirection.Horizontal })
-
-			local TextBox = new2("TextBox", "SearchBox", {
-				Size = UDim2.new(0, 0, 1, 0),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Visible = false,
-				PlaceholderText = "Search...",
 				ClearTextOnFocus = false,
-				Text = "",
-				Elements = { Corner = UDim.new(0, 6) },
-				ThemeTag = {
-					BackgroundColor3 = "Colors.Stroke",
-					TextColor3 = "Colors.Text.Default",
-					Font = "Font.ExtraBold",
-				},
-			})
+			}, parent)
+			round(b, radius)
+			stroke(b)
+			return b
+		end
 
-			local tbl16 = {
-				Size = UDim2.new(1, 0, 1, 0),
-				SizeConstraint = Enum.SizeConstraint.RelativeYY,
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 1,
-				ThemeTag = { BackgroundColor3 = "Colors.Stroke", ImageColor3 = "Colors.Icons", Image = "Icons.Search" },
-			}
+		local function list(parent, gap, horizontal)
+			return make("UIListLayout", {
+				Padding = UDim.new(0, gap),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				FillDirection = horizontal and Enum.FillDirection.Horizontal or Enum.FillDirection.Vertical,
+			}, parent)
+		end
 
-			childs[1] = UIPadding
-			childs[2] = UIListLayout
-			childs[3] = TextBox
-
-			do
-				local values = table.pack(new2("ImageLabel", "SearchIcon", tbl16))
-				table.move(values, 1, values.n, 4, childs)
-			end
-
-			tbl15.Childs = childs
-			local TextButton3 = v42("TextButton", "Search", Frame2, tbl15)
-
-			local ScrollingFrame = new2("ScrollingFrame", Frame2, {
-				Size = UDim2.new(1, -6, 1, -6),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				ScrollBarThickness = 3,
+		local function scroller(parent, x, y, w, h, horizontal)
+			return make("ScrollingFrame", {
+				Position = UDim2.fromOffset(x, y),
+				Size = UDim2.fromOffset(w, h),
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
+				ScrollBarThickness = horizontal and 0 or 2,
 				CanvasSize = UDim2.new(),
-				ScrollingDirection = Enum.ScrollingDirection.Y,
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				Active = true,
-				ThemeTag = { OBJECTS = v12, ScrollBarImageColor3 = "Colors.ScrollBar" },
-				Elements = {
-					Padding = {
-						PaddingLeft = UDim.new(0, 8),
-						PaddingRight = UDim.new(0, 8),
-						PaddingTop = UDim.new(0, 5),
-						PaddingBottom = UDim.new(0, 5),
-					},
-					ListLayout = { Padding = UDim.new(0, 4) },
-				},
-			})
-
-			local searchBox = TextButton3.SearchBox
-			local n11 = 130
-			local size = fn9(Frame2, "Size", UDim2.new(0, 160, 0, 0), 0.2)
-			local size2 = fn9(searchBox, "Size", UDim2.new(0, 100, 1, 0), 0.3)
-			local size3 = fn9(searchBox, "Size", UDim2.new(0, 0, 1, 0), 0.2)
-			local tbl17 = {}
-			local flag2 = false
-			local flag3 = false
-			local v43 = nil
-			local v44 = nil
-			local v45 = nil
-			local v46 = nil
-			local v47 = nil
-			local n12 = 0
-			local n13 = 25
-			local n14 = 5
-
-			local function fn24(arg)
-				local n15 = redzLibraryV5.AbsoluteSize.Y / uiScale.Scale
-				return math.min(n13 * math.max(arg, 0.5) + 10, 310, n15 / 1.75)
-			end
-
-			local function fn25()
-				local absolutePosition = Frame2.AbsolutePosition
-				local absoluteSize = Frame2.AbsoluteSize
-				local vector2 = Vector2.new(mouse.X, mouse.Y)
-				local flag4 = vector2.X >= absolutePosition.X and vector2.X <= absolutePosition.X + absoluteSize.X
-				local flag5 = vector2.Y >= absolutePosition.Y
-
-				if flag5 then
-					flag5 = vector2.Y <= absolutePosition.Y + absoluteSize.Y
-					if not flag4 then
-						return flag4
-					end
-				elseif not flag4 then
-					return flag4
-				end
-
-				return flag5
-			end
-
-			local function fn26(arg)
-				local absolutePosition = v47.AbsolutePosition
-				local absoluteSize = v47.AbsoluteSize
-				local absoluteSize2 = redzLibraryV5.AbsoluteSize
-				local scale = uiScale.Scale
-				local v48 = fn24(arg)
-				local n15 = absoluteSize2.X / scale
-				local n16 = absoluteSize2.Y / scale
-				local n17 = absolutePosition.X / scale
-				local n18 = absolutePosition.Y / scale + absoluteSize.Y / scale / 2
-
-				local n20 = math.clamp(n18 - v48 / 2, 5, n16 - v48 - n14)
-				local vector2 = Vector2.new(0, 0)
-
-				if n16 * 0.7 < n20 then
-					n20 = math.min(n18 + v48 / 2, n16 - n14)
-					vector2 = Vector2.new(0, 1)
-				end
-
-				return Vector2.new(
-					math.clamp(n17, 5, n15 - Frame2.Size.X.Offset - n14 * 2 - TextButton3.AbsoluteSize.X / scale),
-					n20
-				),
-					vector2
-			end
-
-			local function fn27(...)
-				local v48, v49 = fn26(...)
-				Frame2.AnchorPoint = v49
-				Frame2.Position = UDim2.fromOffset(v48.X, v48.Y)
-			end
-
-			local function fn28()
-				if flag3 then
-					flag3 = false
-					searchBox.Text = ""
-					size3:Play()
-					size3.Completed:Wait()
-					searchBox.Visible = false
-					return
-				end
-			end
-
-			local function fn29()
-				if flag3 then
-					return
-				end
-				flag3 = true
-				searchBox.Visible = true
-				size2:Play()
-				searchBox:CaptureFocus()
-				local absoluteSize = Frame2.AbsoluteSize
-				local absoluteSize2 = redzLibraryV5.AbsoluteSize
-				local scale = uiScale.Scale
-				local n15 = n11 * scale
-				if not (absoluteSize2.X - n14 * scale < Frame2.AbsolutePosition.X + absoluteSize.X + 5 + n15) then
-					return
-				end
-				fn9(
-					Frame2,
-					"Position",
-					UDim2.fromOffset(
-						math.max((absoluteSize2.X - absoluteSize.X - n15 - 5 - n14 * scale) / scale, 5),
-						Frame2.Position.Y.Offset
-					),
-					0.3
-				):Play()
-			end
-
-			local function fn30(arg)
-				if flag2 then
-					return
-				end
-				v43 = arg
-				TextButton2.Parent = dropdowns
-				return true
-			end
-
-			local function fn31()
-				if flag2 then
-					return
-				end
-
-				if v43 then
-					v43()
-					v43 = nil
-				end
-
-				local spawn = task.spawn
-
-				spawn(fn28)
-				flag2 = true
-				size:Play()
-				size.Completed:Wait()
-				TextButton2.Parent = nil
-				flag2 = false
-			end
-
-			local function fn32()
-				if searchBox:IsFocused() then
-					n12 = tick()
-					return nil
-				end
-
-				if tick() - n12 >= 0.3 and not fn25() then
-					fn31()
-					return
-				end
-			end
-
-			local function fn33()
-				for k in tbl17 do
-					k.Parent = nil
-					tbl17[k] = nil
-				end
-			end
-
-			local function fn34(arg, selected)
-				arg.Selected = selected
-
-				if arg.Instance then
-					local instance = arg.Instance
-					local textLabel = instance.TextLabel
-					local frame = instance.Frame
-					local backgroundTransparency
-
-					if selected then
-						backgroundTransparency = 0
-					elseif v46 then
-						backgroundTransparency = 0.8
-					else
-						backgroundTransparency = 1
-					end
-
-					local textTransparency
-
-					if selected then
-						textTransparency = 0
-					else
-						textTransparency = 0.4
-					end
-
-					local udim2 = UDim2.fromOffset
-					local n18
-
-					if selected then
-						n18 = 14
-					else
-						n18 = 4
-					end
-
-					local v48 = udim2(4, n18)
-
-					if instance.Parent then
-						fn9(frame, "BackgroundTransparency", backgroundTransparency, 0.35):Play()
-						fn9(textLabel, "TextTransparency", textTransparency, 0.35):Play()
-						fn9(frame, "Size", v48, 0.35):Play()
-						return
-					end
-
-					textLabel.TextTransparency = textTransparency
-					frame.BackgroundTransparency = backgroundTransparency
-					frame.Size = v48
-					return
-				end
-			end
-
-			local function fn35(arg)
-				if searchBox.Visible ~= false and arg then
-					local instance = arg.Instance
-					local v48 = fn11(searchBox.Text)
-					instance.Visible = #v48 == 0 or arg.SearchText:find(v48) ~= nil
-
-					if instance.Visible == false then
-						return
-					end
-
-					SEARCH_RESULT_COUNT = SEARCH_RESULT_COUNT + 1
-					Frame2.Size = UDim2.fromOffset(160, fn24(SEARCH_RESULT_COUNT))
-					return
-				end
-
-				local n19
-
-				if v45 then
-					n19 = #v45
-				else
-					n19 = 0
-				end
-
-				local v48 = Frame2
-				local udim2 = UDim2.fromOffset
-
-				local v50 = table.pack(fn24(n19))
-				v48.Size = udim2(160, table.unpack(v50, 1, v50.n))
-				return nil
-			end
-
-			local function fn36(arg, arg2, arg3, arg4)
-				local flag4
-
-				if arg2 ~= "+" then
-					if arg2 == "-" then
-						flag4 = arg.Selected == arg2 == "+"
-						arg3 = arg3:sub(2, -1)
-						if not flag4 then
-							return flag4
-						end
-					end
-				else
-					flag4 = arg.Selected == arg2 == "+"
-					arg3 = arg3:sub(2, -1)
-					if not flag4 then
-						return flag4
-					end
-				end
-
-				return arg4:find(arg3, 1, true) ~= nil
-			end
-
-			local function fn37(arg, arg2)
-				local v48 = arg
-				local v49 = arg2
-				local v50 = new2
-
-				local tbl18 = {
-					Size = UDim2.new(1, 0, 0, 21),
-					AutoButtonColor = false,
-					Text = "",
-					Elements = { Corner = UDim.new(0, 4) },
-					ThemeTag = { BackgroundColor3 = "Colors.Buttons.Default" },
-				}
-
-				local childs2 = {}
-				local v51 = new2
-				local tbl19 = {}
-				local udim2 = UDim2.new
-
-				tbl19.Position = udim2(0, 1, 0.5)
-				tbl19.Size = UDim2.new(0, 4, 0, 4)
-				tbl19.BackgroundTransparency = 1
-				tbl19.AnchorPoint = Vector2.new(0, 0.5)
-				tbl19.Elements = { Corner = UDim.new(0.5, 0) }
-				tbl19.ThemeTag = { BackgroundColor3 = "Colors.Primary" }
-				local Frame3 = v51("Frame", tbl19)
-
-				local tbl20 = {
-					Size = UDim2.new(1, 0, 1, 0),
-					Position = UDim2.new(0, 10, 0, 0),
-					TextXAlignment = Enum.TextXAlignment.Left,
-					BackgroundTransparency = 1,
-					TextTransparency = 0.4,
-					Text = v48.DisplayName,
-					TextSize = 9,
-					ThemeTag = { Font = "Font.Bold", TextColor3 = "Colors.Text.Default" },
-				}
-
-				childs2[1] = Frame3
-
-				do
-					local values = table.pack(new2("TextLabel", tbl20))
-					table.move(values, 1, values.n, 2, childs2)
-				end
-
-				tbl18.Childs = childs2
-				local TextButton4 = v50("TextButton", tbl18)
-				local n20 = 0
-				local activated = TextButton4.Activated
-
-				local function fn38()
-					local n21 = tick() - n20
-
-					if TextButton2.Parent and not flag2 then
-						n20 = tick() + 0.2
-						v44(v48)
-						return
-					end
-				end
-
-				fn2(activated, fn38)
-				v48.SearchText = fn11(v48.DisplayName)
-				v48.Instance = TextButton4
-
-				if v49 then
-					local text = searchBox.Text
-
-					if not (#text > 0) then
-						TextButton4.Parent = ScrollingFrame
-					else
-						TextButton4.Visible = fn36(v48, string.sub(text, 1, 1), fn11(searchBox.Text), v48.SearchText)
-						TextButton4.Parent = ScrollingFrame
-					end
-
-					fn35(v48)
-				end
-
-				fn34(v48, v48.Selected)
-			end
-
-			local function fn38(arg)
-				fn33()
-				v45 = arg
-				local n19 = 1
-				local n20 = #arg + 0
-				local n21 = 1 - n19 + n19
-
-				if n21 <= n20 then
-					local v48 = n21
-
-					while true do
-						local v49 = arg[v48]
-						local instance = v49.Instance
-
-						if instance == nil then
-							fn37(v49)
-							instance = v49.Instance
-						end
-
-						instance.Parent = ScrollingFrame
-						tbl17[instance] = true
-						n21 += n19
-						if n21 <= n20 then
-							v48 = n21
-							continue
-						end
-						break
-					end
-				end
-
-				fn27(#arg)
-				fn9(Frame2, "Size", UDim2.fromOffset(160, fn24(#arg)), 0.3):Play()
-			end
-
-			local function fn39()
-				local text = searchBox.Text
-				local str2 = string.sub(text, 1, 1)
-				local v48 = fn11(text)
-				local flag4 = #v48 == 0
-				local n19 = 0
-				local n20 = 1
-				local n21 = #v45 + 0
-				local n22 = 1 - n20
-
-				while true do
-					n22 += n20
-
-					if not (n22 <= n21) then
-						break
-					end
-
-					local v49 = n22
-					local exitTo = nil
-
-					while true do
-						local v50 = v45[v49]
-						local v51 = flag4 or fn36(v50, str2, v48, v50.SearchText)
-						v50.Instance.Visible = v51
-
-						if v51 then
-							n19 += 1
-							n22 += n20
-							if n22 <= n21 then
-								v49 = n22
-								continue
-							end
-						else
-							exitTo = 1
-							break
-						end
-
-						break
-					end
-
-					if exitTo == 1 then
-						continue
-					end
-					break
-				end
-
-				SEARCH_RESULT_COUNT = n19
-				Frame2.Size = UDim2.fromOffset(160, fn24(n19))
-			end
-
-			fn2(mainFrame:GetPropertyChangedSignal("Visible"), fn32)
-			fn2(mainFrame:GetPropertyChangedSignal("Size"), fn32)
-			fn2(TextButton2.MouseButton1Down, fn32)
-			fn2(TextButton2.Activated, fn32)
-			fn2(TextButton3.Activated, fn29)
-			fn2(searchBox:GetPropertyChangedSignal("Text"), fn39)
-
-			return table.freeze({
-				CreateOptionTemplate = fn37,
-				SetOptionValue = fn34,
-				CloseDropdown = fn31,
-				OpenDropdown = fn30,
-				SetOptions = fn38,
-				Clear = fn33,
-				SetOnClicked = function(arg)
-					v44 = arg
-				end,
-				SetMultiSelect = function(arg)
-					v46 = arg
-				end,
-				SetHolder = function(arg)
-					v47 = arg
-				end,
-			})
+				AutomaticCanvasSize = horizontal and Enum.AutomaticSize.X or Enum.AutomaticSize.Y,
+				ScrollingDirection = horizontal and Enum.ScrollingDirection.X or Enum.ScrollingDirection.Y,
+			}, parent)
 		end
 
-		local v42 = nil
-		local tbl14 = {}
-
-		tbl14[1] = "W"
-		tbl14[2] = "A"
-		tbl14[3] = "S"
-		tbl14[4] = "D"
-		tbl14[5] = "Tab"
-		tbl14[6] = "Slash"
-		tbl14[7] = "Backspace"
-		tbl14[8] = "Escape"
-		tbl14[9] = "Unknown"
-		local v44 = fn10({ "number", "string", "nil", "boolean", "table" })
-
-		local function fn24(arg)
-			if v42 == nil then
-				v42 = fn10(Enum.KeyCode:GetEnumItems())
-			end
-
-			local flag2 = typeof(arg) == "EnumItem"
-			if flag2 then
-				return v42[arg]
-			end
-			return flag2
+		local function tween(object, time, goal, style, direction)
+			TweenService:Create(object, TweenInfo.new(time, style or Enum.EasingStyle.Quad, direction or Enum.EasingDirection.Out), goal):Play()
 		end
 
-		index3.GetNoSelfCall = function(arg, arg2)
-			local v45 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Tab.GetNoSelfCall\". 'string' expected, got %*"):format(typeof(arg2))
-			v45(flag2, str2)
-			local v46 = arg[arg2]
-			local v47 = assert
-			local flag3 = type(v46) == "function"
-			local str3 = ("\"Tab.GetNoSelfCall\". '%*' is not a 'function'-%*"):format(v46, arg2)
-			v47(flag3, str3)
-
-			return function(...)
-				return v46(arg, ...)
+		local function safe(callback, ...)
+			if callback then
+				local ok, message = pcall(callback, ...)
+				if not ok then
+					warn("[UI] " .. tostring(message))
+				end
 			end
 		end
 
-		index3.AddSection = function(arg, arg2)
-			local v45 = assert
-			local flag2 = arg2 == nil or type(arg2) == "string"
-			local str2 = ("\"Tab.AddSection[param 1]\". 'string', or 'nil' expected, got %*"):format(typeof(arg2))
-			v45(flag2, str2)
-			arg2 = arg2 or ""
-			local v46 = tbl11[arg]
-			local Frame2 = new2(
-				"Frame",
-				"Option",
-				tbl9[arg].Container,
-				{ Size = UDim2.new(1, 0, 0, 20), BackgroundTransparency = 1 }
-			)
-
-			local v47 = table.pack(setmetatable({
-				Title = arg2,
-				DESTROY_ELEMENT = Frame2,
-				VISIBLE_ELEMENT = Frame2,
-				TITLE_LABEL = new2("TextLabel", Frame2, {
-					TextXAlignment = Enum.TextXAlignment.Left,
-					TextTruncate = Enum.TextTruncate.AtEnd,
-					Size = UDim2.new(1, -25, 1, 0),
-					Position = UDim2.new(0, 5),
-					BackgroundTransparency = 1,
-					TextSize = 17,
-					Text = arg2,
-					ThemeTag = { OBJECTS = v46, TextColor3 = "Colors.Text.Default", Font = "Font.Bold" },
-				}),
-				Kind = "Section",
-				Parent = arg,
-			}, index4))
-
-			return table.unpack(v47, 1, v47.n)
+		local function pressed(i)
+			return i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch
 		end
 
-		index3.AddToggle = function(arg, arg2)
-			local v45 = arg
-			local v46 = arg2
-			local Toggle, v47 = fn21("Toggle", v46)
-			local Toggle2 = fn22("Toggle", v46[4] or v46.Flag)
-			local default2 = v46[2] or v46.Default or false
-			local v48 = v46[3]
-			local v49
-
-			if v48 then
-				v49 = fn7(v48)
-				local kind = type(default2)
-
-				if kind ~= "boolean" then
-					local v50 = error
-					local str2 = ("\"Tab.AddToggle.Default\". 'boolean' expected, got %*"):format(typeof(default2))
-					v50(str2, 2)
-
-					if Toggle2 ~= nil and type(flags[Toggle2]) == "number" then
-						default2 = flags[Toggle2] == 0
-					end
-				elseif Toggle2 ~= nil then
-					if type(flags[Toggle2]) == "number" then
-						default2 = flags[Toggle2] == 0
-					end
+		-- lets one function be called as obj.f(x) or obj:f(x)
+		local function method(object, name)
+			local fn = object[name]
+			object[name] = function(a, b)
+				if a == object then
+					return fn(b)
 				end
+				return fn(a)
+			end
+		end
+
+		local toggles, refreshers, refreshPending = {}, {}, false
+		local function updateCounts()
+			refreshPending = false
+			local count = 0
+			for _, toggle in ipairs(toggles) do
+				if toggle.GetValue() then
+					count += 1
+				end
+			end
+			if activeText then
+				activeText.Text = "Active: " .. count
+				islandText.Text = "Active: " .. count
+			end
+			for _, refresh in ipairs(refreshers) do
+				refresh()
+			end
+		end
+
+		local function refreshActive()
+			if not refreshPending then
+				refreshPending = true
+				task.defer(updateCounts)
+			end
+		end
+
+		local ISLAND_W = 190
+
+		local function setVisible(visible)
+			if visible == not minimized then
+				return
+			end
+			minimized = not visible
+			generation += 1
+			local mine = generation
+			sliding, dragInput = nil, nil
+			if visible then
+				tween(island, 0.16, { Size = UDim2.fromOffset(40, 34) })
+				task.delay(0.12, function()
+					if mine == generation then
+						island.Visible = false
+						window.Visible = true
+						tween(window, 0.2, { Position = savedPosition })
+						tween(scale, 0.2, { Scale = base })
+					end
+				end)
 			else
-				v49 = fn7(v46.Callback)
-
-				if type(default2) ~= "boolean" then
-					error(("\"Tab.AddToggle.Default\". 'boolean' expected, got %*"):format(typeof(default2)), 2)
-
-					if Toggle2 ~= nil and type(flags[Toggle2]) == "number" then
-						default2 = flags[Toggle2] == 0
-					end
-				elseif Toggle2 ~= nil then
-					if type(flags[Toggle2]) == "number" then
-						default2 = flags[Toggle2] == 0
-					end
+				if window.Visible and scale.Scale > base * 0.95 then
+					savedPosition = window.Position
 				end
+				island.Visible = false
+				tween(window, 0.16, { Position = UDim2.new(0.5, 0, 0, 25) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+				tween(scale, 0.16, { Scale = base * 0.08 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+				task.delay(0.16, function()
+					if mine == generation then
+						window.Visible = false
+						island.Size = UDim2.fromOffset(40, 34)
+						island.Visible = true
+						tween(island, 0.2, { Size = UDim2.fromOffset(ISLAND_W, 34) })
+					end
+				end)
 			end
-
-			local v50 = tbl11[v45]
-			local v51, v52, v53 = fn20(v45, Toggle, v47, UDim2.new(1, -38, 0, 0))
-			local v54 = new2
-
-			local tbl15 = {
-				Size = UDim2.new(0, 35, 0, 18),
-				Position = UDim2.new(1, -10, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				Elements = { Corner = UDim.new(0.5, 0) },
-			}
-
-			local themeTag = {}
-
-			themeTag.OBJECTS = v50
-			themeTag.BackgroundColor3 = "Colors.Stroke"
-			tbl15.ThemeTag = themeTag
-			local tbl16 = { OBJECTS = v50, BackgroundColor3 = "Colors.OnPrimary" }
-
-			local Frame2 = new2(
-				"Frame",
-				new2("Frame", v54("Frame", v51, tbl15), {
-					BackgroundTransparency = 1,
-					Size = UDim2.new(0.80000001192092896, 0, 0.80000001192092896, 0),
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					AnchorPoint = Vector2.new(0.5, 0.5),
-				}),
-				{
-					Size = UDim2.new(0, 12, 0, 12),
-					Position = UDim2.new(0, 0, 0.5),
-					AnchorPoint = Vector2.new(0, 0.5),
-					Elements = { Corner = UDim.new(0.5, 0) },
-					ThemeTag = tbl16,
-				}
-			)
-
-			local now = tick()
-			local n11 = 0.2
-			local tbl17 = {}
-
-			local function fn25(arg3)
-				tbl17 = {}
-				local n13 = 1
-				local n14 = #arg3 + 0
-				local n15 = 1 - n13 + n13
-
-				if n15 <= n14 then
-					local v56 = n15
-
-					while true do
-						arg3[v56]:Play()
-						tbl17[v56] = arg3[v56]
-						n15 += n13
-
-						if n15 <= n14 then
-							v56 = n15
-						else
-							break
-						end
-					end
-				end
-			end
-
-			local function fn26()
-				local n14 = #tbl17
-
-				for i = n14, 1, -1 do
-					local v56 = tbl17[i]
-
-					if v56.PlaybackState == Enum.PlaybackState.Playing then
-						v56:Cancel()
-					end
-
-					tbl17[i] = nil
-				end
-			end
-
-			local function fn27(arg3)
-				local v56 = arg3
-				local udim2, n16
-
-				if Toggle2 ~= nil then
-					local v57 = flags
-					local v58 = Toggle2
-
-					if v56 then
-						v57[v58] = 0
-						fn8(v49, v56)
-						udim2 = UDim2.new
-						n16 = 1
-					else
-						v57[v58] = 1
-						fn8(v49, v56)
-						udim2 = UDim2.new
-
-						if v56 then
-							n16 = 1
-						else
-							n16 = 0
-						end
-					end
-				else
-					fn8(v49, v56)
-					udim2 = UDim2.new
-
-					if v56 then
-						n16 = 1
-					else
-						n16 = 0
-					end
-				end
-
-				local v57 = udim2(n16, 0, 0.5, 0)
-				local vector2 = Vector2.new
-				local n18
-
-				if v56 then
-					n18 = 1
-				else
-					n18 = 0
-				end
-
-				local v58 = vector2(n18, 0.5)
-				local backgroundColor3
-
-				if v56 then
-					backgroundColor3 = "Colors.Primary"
-				else
-					backgroundColor3 = "Colors.OnPrimary"
-				end
-
-				local v59 = fn3(tbl2.CurrentTheme, backgroundColor3)
-				tbl16.BackgroundColor3 = backgroundColor3
-
-				if v45.Selected then
-					if not (n11 <= tick() - now) then
-						fn26()
-						Frame2.Position = v57
-						Frame2.AnchorPoint = v58
-						Frame2.BackgroundColor3 = v59
-					else
-						local tbl18 = {}
-						local position = fn9(Frame2, "Position", v57, 0.25)
-						local anchorPoint = fn9(Frame2, "AnchorPoint", v58, 0.25)
-						tbl18[1] = position
-						tbl18[2] = anchorPoint
-
-						do
-							local values = table.pack(fn9(Frame2, "BackgroundColor3", v59, 0.25))
-							table.move(values, 1, values.n, 3, tbl18)
-						end
-
-						fn25(tbl18)
-					end
-				else
-					fn26()
-					Frame2.Position = v57
-					Frame2.AnchorPoint = v58
-					Frame2.BackgroundColor3 = v59
-					now = tick()
-					return
-				end
-
-				now = tick()
-			end
-
-			local toggle = tbl13.Toggle
-
-			local v57 = toggle.new(v45, v51, v52, v53, fn27, v49)
-			v57:SetValue(default2)
-			local n15 = 0
-			local activated = v51.Activated
-
-			local function fn28()
-				if not (n11 <= tick() - n15) then
-					return
-				end
-				n15 = tick()
-				v57:SetValue(not v57.Value)
-			end
-
-			fn2(activated, fn28)
-			return v57
 		end
 
-		index3.AddButton = function(arg, arg2)
-			local v45 = arg
-			local v46 = arg2
-			local Button, v47 = fn21("Button", v46)
-			local v48 = fn7(v46[2] or v46.Callback)
-			local debounce = v46.Debounce or v46.Cooldown
-			local v49 = tbl11[v45]
-			local v50, v51, v52 = fn20(v45, Button, v47, UDim2.new(1, -20, 0, 0))
-
-			new2("ImageLabel", v50, {
-				Size = UDim2.new(0, 14, 0, 14),
-				Position = UDim2.new(1, -10, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				BackgroundTransparency = 1,
-				ThemeTag = { OBJECTS = v49, Image = "Icons.Button" },
-			})
-
-			local n11 = 0
-			local activated = v50.Activated
-
-			local function fn25()
-				if debounce ~= nil then
-					local n13 = tick() - n11
-				end
-
-				if debounce ~= nil then
-					n11 = tick() + debounce
-				end
-
-				fn8(v48)
+		function Library.ToggleUI()
+			if gui then
+				setVisible(minimized)
 			end
-
-			fn2(activated, fn25)
-
-			return setmetatable({
-				CALLBACKS = v48,
-				DESTROY_ELEMENT = v50,
-				VISIBLE_ELEMENT = v50,
-				TITLE_LABEL = v51,
-				DESCRIPTION_LABEL = v52,
-				Title = Button,
-				Description = v47,
-				Parent = v45,
-				Kind = "Button",
-			}, index4)
 		end
 
-		index3.AddTextBox = function(arg, arg2)
-			local v45 = arg
-			local v46 = arg2
-			local TextBox, v47 = fn21("TextBox", v46)
-			local TextBox2 = fn22("TextBox", v46[4] or v46.Flag)
-			local default2 = v46[2] or v46.Default
-			local v48 = fn7(v46[3] or v46.Callback)
-			local placeholder = v46.Placeholder
-
-			if not placeholder then
-				placeholder = v46.PlaceholderText
-			end
-
-			local clearOnFocus = v46.ClearOnFocus
-
-			if clearOnFocus then
-				if default2 ~= nil then
-					if type(default2) ~= "string" then
-						error(
-							("\"Tab.AddTextBox.Default\". 'string', or 'nil' expected, got %*"):format(typeof(default2)),
-							2
-						)
-
-						if TextBox2 and type(flags[TextBox2]) == "string" then
-							default2 = flags[TextBox2]
-						end
-					elseif TextBox2 then
-						if type(flags[TextBox2]) == "string" then
-							default2 = flags[TextBox2]
-						end
-					end
-				elseif TextBox2 then
-					if type(flags[TextBox2]) == "string" then
-						default2 = flags[TextBox2]
-					end
-				end
-			else
-				clearOnFocus = v46.ClearTextOnFocus
-
-				if default2 ~= nil then
-					if type(default2) ~= "string" then
-						error(
-							("\"Tab.AddTextBox.Default\". 'string', or 'nil' expected, got %*"):format(typeof(default2)),
-							2
-						)
-
-						if TextBox2 and type(flags[TextBox2]) == "string" then
-							default2 = flags[TextBox2]
-						end
-					elseif TextBox2 then
-						if type(flags[TextBox2]) == "string" then
-							default2 = flags[TextBox2]
-						end
-					end
-				elseif TextBox2 then
-					if type(flags[TextBox2]) == "string" then
-						default2 = flags[TextBox2]
-					end
-				end
-			end
-
-			local v49 = tbl11[v45]
-			local v50, v51, v52 = fn20(v45, TextBox, v47, UDim2.new(1, -150, 0, 0))
-
-			local Frame2 = new2("Frame", v50, {
-				Size = UDim2.new(0, 150, 0, 18),
-				Position = UDim2.new(1, -10, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				ThemeTag = { OBJECTS = v49, BackgroundColor3 = "Colors.Stroke" },
-				Elements = { Corner = UDim.new(0, 4) },
-			})
-
-			local TextBox3 = new2("TextBox", Frame2, {
-				Size = UDim2.new(0.85000002384185791, 0, 0.85000002384185791, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				BackgroundTransparency = 1,
-				TextScaled = true,
-				Active = true,
-				Text = "",
-				PlaceholderText = tbl3.TEXTBOX.PLACEHOLDER_TEXT,
-				ThemeTag = { OBJECTS = v49, TextColor3 = "Colors.Text.Default", Font = "Font.Bold" },
-			})
-
-			local tbl15 = { OBJECTS = v49, Image = "Icons.TextBox" }
-
-			tbl15.ImageColor3 = "Colors.Icons"
-
-			local ImageLabel = new2("ImageLabel", Frame2, {
-				Size = UDim2.new(0, 12, 0, 12),
-				Position = UDim2.new(0, -5, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				BackgroundTransparency = 1,
-				ThemeTag = tbl15,
-			})
-
-			if default2 ~= nil then
-				TextBox3.Text = default2
-
-				if clearOnFocus ~= nil then
-					TextBox3.ClearTextOnFocus = clearOnFocus
-
-					if placeholder ~= nil then
-						TextBox3.PlaceholderText = placeholder
-					end
-				elseif placeholder ~= nil then
-					TextBox3.PlaceholderText = placeholder
-				end
-			elseif clearOnFocus ~= nil then
-				TextBox3.ClearTextOnFocus = clearOnFocus
-
-				if placeholder ~= nil then
-					TextBox3.PlaceholderText = placeholder
-				end
-			elseif placeholder ~= nil then
-				TextBox3.PlaceholderText = placeholder
-			end
-
-			local v54 = tbl13.TextBox.new(v45, v51, v52, v50, TextBox3, v48)
-
-			local function fn25(imageColor3)
-				tbl15.ImageColor3 = imageColor3
-				fn9(ImageLabel, "ImageColor3", fn3(tbl2.CurrentTheme, imageColor3), 0.5):Play()
-			end
-
-			if TextBox2 ~= nil then
-				local function fn26()
-					flags[TextBox2] = TextBox3.Text
-				end
-
-				fn2(TextBox3:GetPropertyChangedSignal("Text"), fn26)
-			end
-
-			fn2(TextBox3.Focused, function()
-				fn25("Colors.Primary")
-			end)
-
-			local focusLost = TextBox3.FocusLost
-
-			local function fn26()
-				fn25("Colors.Icons")
-				local textboxTextFilter = v54.TEXTBOX_TEXT_FILTER
-
-				if textboxTextFilter then
-					local v55 = textboxTextFilter(TextBox3.Text)
-
-					if type(v55) == "string" then
-						TextBox3.Text = v55
-					end
-				end
-
-				fn8(v48, TextBox3.Text)
-			end
-
-			fn2(focusLost, fn26)
-			local activated = v50.Activated
-
-			local function fn27()
-				TextBox3:CaptureFocus()
-			end
-
-			fn2(activated, fn27)
-			return v54
+		-- notification banner -----------------------------------------------------
+		local function escape(text)
+			return (tostring(text):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
 		end
 
-		local function addSlider(arg, arg2)
-			local v45 = arg
-			local v46 = arg2
-
-			local Slider, v47 = fn21("Slider", v46)
-			local Slider2 = fn22("Slider", v46[7] or v46.Flag)
-			local min = v46[2] or v46.Min
-			local max = v46[3] or v46.Max
-
-			local increment = v46[4] or v46.Increment
-			local default2 = v46[5] or v46.Default
-			local v48 = fn7(v46[6] or v46.Callback)
-
-			if increment ~= nil then
-				if type(increment) ~= "number" then
-					error(
-						("\"Tab.AddSlider.Increment\". 'number', or 'nil' expected, got %*"):format(typeof(increment)),
-						2
-					)
-
-					if default2 ~= nil and type(default2) ~= "number" then
-						error(
-							("\"Tab.AddSlider.Default\". 'number', or 'nil' expected, got %*"):format(typeof(default2)),
-							2
-						)
-					end
-				elseif default2 ~= nil then
-					if type(default2) ~= "number" then
-						error(
-							("\"Tab.AddSlider.Default\". 'number', or 'nil' expected, got %*"):format(typeof(default2)),
-							2
-						)
-					end
-				end
-			elseif default2 ~= nil then
-				if type(default2) ~= "number" then
-					error(
-						("\"Tab.AddSlider.Default\". 'number', or 'nil' expected, got %*"):format(typeof(default2)),
-						2
-					)
-				end
+		local function notifications()
+			if noteHolder and noteHolder.Parent then
+				return noteHolder
 			end
+			noteGui = make("ScreenGui", {
+				Name = "HubNotifications",
+				IgnoreGuiInset = true,
+				ResetOnSpawn = false,
+				ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+				DisplayOrder = 2147483647,
+			}, host)
+			noteHolder = make("Frame", {
+				Name = "NotiContainer",
+				AnchorPoint = Vector2.new(1, 1),
+				Position = UDim2.new(1, -5, 1, -5),
+				Size = UDim2.new(1, -10, 1, -10),
+				BackgroundTransparency = 1,
+			}, noteGui)
+			make("UISizeConstraint", { MaxSize = Vector2.new(350, 100000) }, noteHolder)
+			make("UIListLayout", {
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				VerticalAlignment = Enum.VerticalAlignment.Bottom,
+				Padding = UDim.new(0, 5),
+			}, noteHolder)
+			return noteHolder
+		end
 
-			local v50 = assert
-			local flag2 = type(min) == "number"
-			local str2 = ("\"Tab.AddSlider.Min\", 'number' expected, got %*"):format(typeof(min))
-			v50(flag2, str2)
-			local v51 = assert
-			local flag3 = type(max) == "number"
-			local str3 = ("\"Tab.AddSlider.Max\", 'number' expected, got %*"):format(typeof(max))
-			v51(flag3, str3)
-			local v52 = tbl11[v45]
-			local container = tbl9[v45].Container
+		function Library.CreateNoti(info)
+			info = info or {}
+			local title = tostring(info.Title or info.Name or "")
+			local text = tostring(info.Description or info.Desc or info.Content or info.Text or "")
+			local duration = tonumber(info.Duration or info.Timeshow or info.ShowTime or info.Delay or info.Time) or 10
 
-			local v54, v55, v56 = fn20(v45, Slider, v47, UDim2.new(0.550000011920929, 0, 0, 0))
-			local increment2
-
-			if default2 ~= nil then
-				if increment ~= nil then
-					increment2 = increment
-
-					if Slider2 ~= nil and type(flags[Slider2]) == "number" then
-						default2 = flags[Slider2]
-					end
-				else
-					increment2 = 1
-
-					if Slider2 ~= nil and type(flags[Slider2]) == "number" then
-						default2 = flags[Slider2]
-					end
-				end
-			else
-				default2 = min
-
-				if increment ~= nil then
-					increment2 = increment
-
-					if Slider2 ~= nil and type(flags[Slider2]) == "number" then
-						default2 = flags[Slider2]
-					end
-				else
-					increment2 = 1
-
-					if Slider2 ~= nil and type(flags[Slider2]) == "number" then
-						default2 = flags[Slider2]
-					end
-				end
-			end
-
-			local TextButton2 = new2("TextButton", v54, {
-				Size = UDim2.new(0.44999998807907104, 0, 1, 0),
+			local slot = make("Frame", {
+				Name = "NotiFrame",
+				BackgroundTransparency = 1,
+				ClipsDescendants = true,
+				Size = UDim2.new(1, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				ZIndex = 999999,
+			}, notifications())
+			local card = make("Frame", {
+				Name = "Noticontainer",
 				Position = UDim2.new(1, 0, 0, 0),
-				AnchorPoint = Vector2.new(1, 0),
-				AutoButtonColor = false,
-				BackgroundTransparency = 1,
-				Text = "",
-			})
-
-			local Frame2 = new2("Frame", TextButton2, {
-				Size = UDim2.new(1, -20, 0, 6),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				ThemeTag = { OBJECTS = v52, BackgroundColor3 = "Colors.Stroke" },
-				Elements = { Corner = UDim.new(0.5, 0) },
-			})
-
-			local v57 = new2
-
-			local tbl15 = {
-				Size = UDim2.new(0, 0, 1, 0),
+				Size = UDim2.new(1, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				BackgroundColor3 = rgb(12, 12, 12),
 				BorderSizePixel = 0,
-				ThemeTag = { OBJECTS = v52, BackgroundColor3 = "Colors.Primary" },
-			}
+				ZIndex = 999999,
+			}, slot)
+			round(card, 4)
+			stroke(card, rgb(88, 88, 88))
+			make("UIPadding", { PaddingBottom = UDim.new(0, 9) }, card)
 
-			local elements = {}
+			local logo = make("ImageLabel", {
+				Position = UDim2.fromOffset(5, 5),
+				Size = UDim2.fromOffset(25, 25),
+				BackgroundColor3 = rgb(230, 230, 230),
+				Image = Library.LogoImage,
+				ZIndex = 999999,
+			}, card)
+			make("UICorner", { CornerRadius = UDim.new(1, 0) }, logo)
 
-			elements.Corner = UDim.new(0.5, 0)
-			tbl15.Elements = elements
-			local Frame3 = v57("Frame", Frame2, tbl15)
-
-			local Frame4 = new2("Frame", Frame2, {
-				Size = UDim2.new(0, 6, 0, 12),
-				BackgroundColor3 = Color3.new(0.8627451062202454, 0.8627451062202454, 0.8627451062202454),
-				Position = UDim2.new(0, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 0.2,
-				Elements = { Corner = UDim.new(0, 6) },
-			})
-
-			local v64 = new2
-
-			local tbl16 = {
-				Size = UDim2.new(0, 50, 0, 14),
-				AnchorPoint = Vector2.new(1, 0.5),
-				Position = UDim2.new(0, -1, 0.5, 0),
+			local heading = "<font color=\"rgb(255,255,255)\">" .. escape(brand) .. "</font>"
+			if title ~= "" and title ~= brand then
+				heading ..= " " .. escape(title)
+			end
+			make("TextLabel", {
+				Position = UDim2.fromOffset(35, 5),
+				Size = UDim2.new(1, -65, 0, 25),
 				BackgroundTransparency = 1,
-				TextSize = 12,
-				TextXAlignment = Enum.TextXAlignment.Right,
-			}
-
-			local themeTag = { OBJECTS = v52 }
-
-			themeTag.TextColor3 = "Colors.Text.Default"
-			themeTag.Font = "Font.SliderValue"
-			tbl16.ThemeTag = themeTag
-			local TextLabel = v64("TextLabel", TextButton2, tbl16)
-			local UIScale = new2("UIScale", TextLabel)
-			local v66 = tbl13.Slider.new(v45, v54, v55, v56, v48)
-			v66.Min = min
-			v66.Max = max
-			v66.Increment = increment2
-
-			local function fn25(arg3)
-				return (arg3 - min) / (max - min)
-			end
-
-			local function fn26(arg3)
-				return arg3 * (max - min) + min
-			end
-
-			local function fn27(arg3)
-				return math.round(arg3 / increment2) * increment2
-			end
-
-			local function fn28(value, arg3)
-				if value ~= v66.Value then
-					local defer, v67, v68
-
-					if Slider2 ~= nil then
-						flags[Slider2] = value
-						defer = task.defer
-						v67 = fn8
-						v68 = v48
-					else
-						defer = task.defer
-						v67 = fn8
-						v68 = v48
-					end
-
-					defer(v67, v68, value)
-					v66.Value = value
-					local udim2 = UDim2.fromScale(arg3, 0.5)
-					local udim22 = UDim2.fromScale(arg3, 1)
-					TextLabel.Text = tostring(math.floor(value * 1000) / 1000)
-
-					if v45.Selected then
-						fn9(Frame4, "Position", udim2, 0.3):Play()
-						fn9(Frame3, "Size", udim22, 0.3):Play()
-						return
-					end
-
-					Frame4.Position = udim2
-					Frame3.Size = udim22
-					return
-				end
-			end
-
-			local function whenValueChanged(arg3)
-				local n19 = math.clamp(fn27(arg3), min, max)
-				fn28(n19, fn25(n19))
-			end
-
-			v66.WHEN_VALUE_CHANGED = whenValueChanged
-
-			local function fn29(arg3, arg4)
-				local n19 = math.clamp((mouse.X - arg3.X) / arg4.X, 0, 1)
-				local v69 = fn26(n19)
-				local n20 = math.clamp(fn27(v69), min, max)
-				fn28(n20, fn25(n20))
-			end
-
-			local v69 = Random.new()
-			whenValueChanged(default2)
-
-			fn2(TextButton2.MouseButton1Down, function()
-				if flag ~= false then
-					return
-				end
-				fn9(Frame4, "BackgroundTransparency", 0, 0.3):Play()
-				container.ScrollingEnabled = false
-				flag = true
-				local absolutePosition = Frame2.AbsolutePosition
-				local absoluteSize = Frame2.AbsoluteSize
-
-				while userInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) do
-					fn29(absolutePosition, absoluteSize)
-					task.wait()
-				end
-
-				flag = false
-				fn9(Frame4, "BackgroundTransparency", 0.2, 0.3):Play()
-				container.ScrollingEnabled = true
-			end)
-
-			local signal = TextLabel:GetPropertyChangedSignal("Text")
-
-			local function fn30()
-				if v45.Selected then
-					UIScale.Scale = 0.3
-					fn9(UIScale, "Scale", 1.2, 0.1):Play()
-					local rotation = fn9(TextLabel, "Rotation", v69:NextNumber(-7.5, 7.5), 0.15)
-					rotation:Play()
-					rotation.Completed:Wait()
-					fn9(UIScale, "Scale", 1, 0.2):Play()
-
-					fn9(TextLabel, "Rotation", 0, 0.1):Play()
-					return
-				end
-			end
-
-			fn2(signal, fn30)
-			return v66
-		end
-
-		index3.AddSlider = addSlider
-
-		index3.AddDiscordInvite = function(arg, arg2)
-			local n10 = 4106468927
-			local n11 = 3410026917
-			local v46 = arg
-			local v47 = arg2
-			local n12 = 134611998
-			local DiscordInvite, v48 = fn21("DiscordInvite", v47)
-			local icon = v47.Icon or v47.Image or v47.Logo
-			local banner = v47.Banner or v47.BannerColor
-			local n13 = n11 - n10
-			local online = v47.Online
-
-			if not online then
-				online = v47.MembersOnline
-				n12 = n12 + n13 + 696442010
-			end
-
-			local members = v47.Members or v47.TotalMembers
-			local invite = v47.Invite or v47.Link
-			local v49 = assert
-			local kind = type(invite)
-			local str2 = "\"Tab.AddDiscordInvite.Invite\". 'string' expected, got %*"
-			local format = ("\"Tab.AddDiscordInvite.Invite\". 'string' expected, got %*").format
-			local v50 = table.pack(typeof(invite))
-			local v51 = table.pack(table.unpack(v50, 1, v50.n))
-			local v52 = format(str2, table.unpack(v50, 1, v50.n))
-			v49(kind == "string", v52)
-			local v53, format2, v54, format3
-
-			if banner ~= nil then
-				if typeof(banner) ~= "Color3" then
-					if type(banner) ~= "string" then
-						local v55 = error
-						str2 = "\"Tab.AddDiscordInvite.Banner\". 'nil', 'Color3', or 'string' expected, got %*"
-						local format4 = ("\"Tab.AddDiscordInvite.Banner\". 'nil', 'Color3', or 'string' expected, got %*").format
-						local v56 = table.pack(typeof(banner))
-						v51 = table.pack(table.unpack(v56, 1, v56.n))
-						v52 = format4(str2, table.unpack(v56, 1, v56.n))
-						v55(v52, 2)
-
-						if online ~= nil then
-							if type(online) ~= "number" then
-								v53 = error
-								str2 = "\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*"
-								format2 = ("\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*").format
-								local v57 = table.pack(typeof(online))
-								v51 = table.pack(table.unpack(v57, 1, v57.n))
-								v52 = format2(str2, table.unpack(v57, 1, v57.n))
-								v53(v52, 2)
-
-								if members ~= nil and type(members) ~= "number" then
-									v54 = error
-									str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-									format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-									local v58 = table.pack(typeof(members))
-									v51 = table.pack(table.unpack(v58, 1, v58.n))
-									v52 = format3(str2, table.unpack(v58, 1, v58.n))
-									v54(v52, 2)
-								end
-							elseif members ~= nil then
-								if type(members) ~= "number" then
-									v54 = error
-									str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-									format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-									local v57 = table.pack(typeof(members))
-									v51 = table.pack(table.unpack(v57, 1, v57.n))
-									v52 = format3(str2, table.unpack(v57, 1, v57.n))
-									v54(v52, 2)
-								end
-							end
-						elseif members ~= nil then
-							if type(members) ~= "number" then
-								v54 = error
-								str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-								format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-								local v57 = table.pack(typeof(members))
-								v51 = table.pack(table.unpack(v57, 1, v57.n))
-								v52 = format3(str2, table.unpack(v57, 1, v57.n))
-								v54(v52, 2)
-							end
-						end
-					elseif online ~= nil then
-						if type(online) ~= "number" then
-							v53 = error
-							str2 = "\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*"
-							format2 = ("\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*").format
-							local v55 = table.pack(typeof(online))
-							v51 = table.pack(table.unpack(v55, 1, v55.n))
-							v52 = format2(str2, table.unpack(v55, 1, v55.n))
-							v53(v52, 2)
-
-							if members ~= nil and type(members) ~= "number" then
-								v54 = error
-								str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-								format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-								local v56 = table.pack(typeof(members))
-								v51 = table.pack(table.unpack(v56, 1, v56.n))
-								v52 = format3(str2, table.unpack(v56, 1, v56.n))
-								v54(v52, 2)
-							end
-						elseif members ~= nil then
-							if type(members) ~= "number" then
-								v54 = error
-								str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-								format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-								local v55 = table.pack(typeof(members))
-								v51 = table.pack(table.unpack(v55, 1, v55.n))
-								v52 = format3(str2, table.unpack(v55, 1, v55.n))
-								v54(v52, 2)
-							end
-						end
-					elseif members ~= nil then
-						if type(members) ~= "number" then
-							v54 = error
-							str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-							format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-							local v55 = table.pack(typeof(members))
-							v51 = table.pack(table.unpack(v55, 1, v55.n))
-							v52 = format3(str2, table.unpack(v55, 1, v55.n))
-							v54(v52, 2)
-						end
-					end
-				elseif online ~= nil then
-					if type(online) ~= "number" then
-						v53 = error
-						str2 = "\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*"
-						format2 = ("\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*").format
-						local v55 = table.pack(typeof(online))
-						v51 = table.pack(table.unpack(v55, 1, v55.n))
-						v52 = format2(str2, table.unpack(v55, 1, v55.n))
-						v53(v52, 2)
-
-						if members ~= nil and type(members) ~= "number" then
-							v54 = error
-							str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-							format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-							local v56 = table.pack(typeof(members))
-							v51 = table.pack(table.unpack(v56, 1, v56.n))
-							v52 = format3(str2, table.unpack(v56, 1, v56.n))
-							v54(v52, 2)
-						end
-					elseif members ~= nil then
-						if type(members) ~= "number" then
-							v54 = error
-							str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-							format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-							local v55 = table.pack(typeof(members))
-							v51 = table.pack(table.unpack(v55, 1, v55.n))
-							v52 = format3(str2, table.unpack(v55, 1, v55.n))
-							v54(v52, 2)
-						end
-					end
-				elseif members ~= nil then
-					if type(members) ~= "number" then
-						v54 = error
-						str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-						format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-						local v55 = table.pack(typeof(members))
-						v51 = table.pack(table.unpack(v55, 1, v55.n))
-						v52 = format3(str2, table.unpack(v55, 1, v55.n))
-						v54(v52, 2)
-					end
-				end
-			elseif online ~= nil then
-				if type(online) ~= "number" then
-					v53 = error
-					str2 = "\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*"
-					format2 = ("\"Tab.AddDiscordInvite.Online\". 'number' expected, got %*").format
-					local v55 = table.pack(typeof(online))
-					v51 = table.pack(table.unpack(v55, 1, v55.n))
-					v52 = format2(str2, table.unpack(v55, 1, v55.n))
-					v53(v52, 2)
-
-					if members ~= nil and type(members) ~= "number" then
-						v54 = error
-						str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-						format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-						local v56 = table.pack(typeof(members))
-						v51 = table.pack(table.unpack(v56, 1, v56.n))
-						v52 = format3(str2, table.unpack(v56, 1, v56.n))
-						v54(v52, 2)
-					end
-				elseif members ~= nil then
-					if type(members) ~= "number" then
-						v54 = error
-						str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-						format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-						local v55 = table.pack(typeof(members))
-						v51 = table.pack(table.unpack(v55, 1, v55.n))
-						v52 = format3(str2, table.unpack(v55, 1, v55.n))
-						v54(v52, 2)
-					end
-				end
-			elseif members ~= nil then
-				if type(members) ~= "number" then
-					v54 = error
-					str2 = "\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*"
-					format3 = ("\"Tab.AddDiscordInvite.Members\". 'nil', or 'number' expected, got %*").format
-					local v55 = table.pack(typeof(members))
-					v51 = table.pack(table.unpack(v55, 1, v55.n))
-					v52 = format3(str2, table.unpack(v55, 1, v55.n))
-					v54(v52, 2)
-				end
-			end
-
-			if redzLibraryV5.ZIndexBehavior ~= Enum.ZIndexBehavior.Sibling then
-				redzLibraryV5.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			end
-
-			local v55 = tbl11[v46]
-			local container = tbl9[v46].Container
-			local v56 = new2
-			local tbl15 = {}
-			local v57 = bit32.bor(n10, n13)
-			tbl15.BackgroundTransparency = 1
-			tbl15.Size = UDim2.new(1, 0, 0, 148)
-			local Frame2 = v56("Frame", "Option", container, tbl15)
-			local v58 = new2
-			local tbl16 = { Size = UDim2.new(0, 178, 1, -15) }
-
-			if kind == "string" then
-				tbl16.Position = UDim2.new(0, 5, 1, 0)
-				tbl16.AnchorPoint = Vector2.new(0, 1)
-				tbl16.ClipsDescendants = true
-				tbl16.Elements =
-					{ Corner = UDim.new(0, 9), Stroke = { ThemeTag = { Color = "Colors.Border.Default" } } }
-				local n14 = v57 // n12
-				tbl16.ThemeTag = { OBJECTS = v55, BackgroundColor3 = "Colors.Buttons.Default" }
-				local CanvasGroup = v58("CanvasGroup", Frame2, tbl16)
-
-				local ImageLabel = new2("ImageLabel", CanvasGroup, {
-					BackgroundColor3 = Color3.new(1, 1, 1),
-					Size = UDim2.new(1, 0, 0.2800000011920929, 0),
-					BackgroundTransparency = 1,
-				})
-
-				new2("TextLabel", Frame2, {
-					Position = UDim2.new(0, 5, 0, 0),
-					Size = UDim2.new(1, 0, 0, 15),
-					TextColor3 = Color3.new(0.15686275064945221, 0.58823531866073608, 1),
-					TextXAlignment = Enum.TextXAlignment.Left,
-					BackgroundTransparency = 1,
-					TextSize = 9,
-					Text = invite,
-					ThemeTag = { OBJECTS = v55, TextColor3 = "Colors.Link", Font = "Font.Medium" },
-				})
-
-				local v59 = new2
-				local n15 = n12 + n14
-
-				local tbl17 = {
-					Size = UDim2.new(0, 33, 0, 33),
-					Position = UDim2.new(0, 10, 0.2800000011920929, 0),
-					AnchorPoint = Vector2.new(0, 0.5),
-					Image = icon,
-					ThemeTag = { OBJECTS = v55, BackgroundColor3 = "Colors.Buttons.Default" },
-				}
-
-				local elements = { Corner = UDim.new(0, 8) }
-				local v60 = bit32.bor(n13, 3319324439)
-
-				elements.Stroke = {
-					Thickness = 2.2,
-					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-					ThemeTag = { OBJECTS = v55, Color = "Colors.Buttons.Default" },
-				}
-
-				tbl17.Elements = elements
-				v59("ImageLabel", CanvasGroup, tbl17)
-				local v61 = new2
-				local v62 = bit32.band(n14, v60)
-
-				local TextLabel = v61("TextLabel", CanvasGroup, {
-					Size = UDim2.new(1, -10, 0, 10),
-					Position = UDim2.new(0, 10, 0.4399999976158142, 0),
-					TextXAlignment = Enum.TextXAlignment.Left,
-					BackgroundTransparency = 1,
-					TextSize = 11,
-					Text = DiscordInvite,
-					ThemeTag = { OBJECTS = v55, TextColor3 = "Colors.Text.Default", Font = "Font.Bold" },
-				})
-
-				local v63, tbl18, v64, Frame3, n16, fn25, v65, str3, n17
-
-				if online then
-					v63 = new2
-
-					tbl18 = {
-						Size = UDim2.new(1, -10, 0, 9),
-						Position = UDim2.new(0, 0, 0.5199999809265137, 0),
-						BackgroundTransparency = 1,
-					}
-
-					v64 = bit32.rshift(v60, 27)
-
-					tbl18.Elements = {
-						Padding = { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 10) },
-						ListLayout = {
-							HorizontalAlignment = Enum.HorizontalAlignment.Left,
-							VerticalAlignment = Enum.VerticalAlignment.Center,
-							FillDirection = Enum.FillDirection.Horizontal,
-							Padding = UDim.new(0, 4),
-						},
-					}
-
-					Frame3 = v63("Frame", CanvasGroup, tbl18)
-					n16 = v64 + 321805884
-
-					fn25 = function(arg3, arg4, arg5)
-						local v66 = n16
-
-						local tbl19 = {
-							Size = UDim2.new(0, 0, 1, 0),
-							Position = UDim2.new(0, 12, 0.5, 0),
-							AnchorPoint = Vector2.new(0, 0.5),
-							AutomaticSize = Enum.AutomaticSize.X,
-							BackgroundTransparency = 1,
-							TextSize = 7,
-							Text = arg5,
-							ThemeTag = { OBJECTS = v55, TextColor3 = "Colors.Text.Darker", Font = "Font.Normal" },
-						}
-
-						local v67 = table.pack(new2("Frame", Frame3, {
-							Size = UDim2.new(0, 0, 1, 0),
-							AutomaticSize = Enum.AutomaticSize.X,
-							BackgroundTransparency = 1,
-							Childs = {
-								new2("Frame", {
-									Size = UDim2.new(0, 3, 0, 3),
-									Position = UDim2.new(0, 5, 0.5, 0),
-									AnchorPoint = Vector2.new(0, 0.5),
-									BackgroundColor3 = arg3,
-									Elements = { Corner = UDim.new(1, 0) },
-								}),
-								new2("TextLabel", tbl19),
-							},
-						}))
-
-						return bit32.bxor(v66, 242626381), table.unpack(v67, 1, v67.n)
-					end
-
-					v65 = bit32.bxor(n15, 459230397)
-					n16 = bit32.bxor(n16, v65)
-
-					if online ~= nil then
-						str3 = fn12(online) .. " Online"
-						n17 = fn25(
-							Color3.new(0.26274511218070984, 0.7098039388656616, 0.5058823823928833),
-							bit32.bxor(v62, 247690108),
-							str3
-						) + 390033074
-
-						if members ~= nil then
-							bit32.bxor(
-								fn25(
-									Color3.new(0.33725491166114807, 0.3960784375667572, 0.4117647111415863),
-									v64 + 247690064,
-									fn12(members) .. " Members"
-								),
-								140503054
-							)
-							v60 = bit32.bxor(v64, 3623747437)
-						else
-							v60 = bit32.bxor(v64, 3623747437)
-						end
-					elseif members ~= nil then
-						bit32.bxor(
-							fn25(
-								Color3.new(0.33725491166114807, 0.3960784375667572, 0.4117647111415863),
-								v64 + 247690064,
-								fn12(members) .. " Members"
-							),
-							140503054
-						)
-						v60 = bit32.bxor(v64, 3623747437)
-					else
-						v60 = bit32.bxor(v64, 3623747437)
-					end
-				else
-					local v66 = nil
-
-					if members then
-						v63 = new2
-
-						tbl18 = {
-							Size = UDim2.new(1, -10, 0, 9),
-							Position = UDim2.new(0, 0, 0.5199999809265137, 0),
-							BackgroundTransparency = 1,
-						}
-
-						v64 = bit32.rshift(v60, 27)
-
-						tbl18.Elements = {
-							Padding = { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 10) },
-							ListLayout = {
-								HorizontalAlignment = Enum.HorizontalAlignment.Left,
-								VerticalAlignment = Enum.VerticalAlignment.Center,
-								FillDirection = Enum.FillDirection.Horizontal,
-								Padding = UDim.new(0, 4),
-							},
-						}
-
-						Frame3 = v63("Frame", CanvasGroup, tbl18)
-						n16 = v64 + 321805884
-
-						fn25 = function(arg3, arg4, arg5)
-							local v67 = n16
-
-							local tbl19 = {
-								Size = UDim2.new(0, 0, 1, 0),
-								Position = UDim2.new(0, 12, 0.5, 0),
-								AnchorPoint = Vector2.new(0, 0.5),
-								AutomaticSize = Enum.AutomaticSize.X,
-								BackgroundTransparency = 1,
-								TextSize = 7,
-								Text = arg5,
-								ThemeTag = { OBJECTS = v55, TextColor3 = "Colors.Text.Darker", Font = "Font.Normal" },
-							}
-
-							local v68 = table.pack(new2("Frame", Frame3, {
-								Size = UDim2.new(0, 0, 1, 0),
-								AutomaticSize = Enum.AutomaticSize.X,
-								BackgroundTransparency = 1,
-								Childs = {
-									new2("Frame", {
-										Size = UDim2.new(0, 3, 0, 3),
-										Position = UDim2.new(0, 5, 0.5, 0),
-										AnchorPoint = Vector2.new(0, 0.5),
-										BackgroundColor3 = arg3,
-										Elements = { Corner = UDim.new(1, 0) },
-									}),
-									new2("TextLabel", tbl19),
-								},
-							}))
-
-							return bit32.bxor(v67, 242626381), table.unpack(v68, 1, v68.n)
-						end
-
-						v65 = bit32.bxor(n15, 459230397)
-						n16 = bit32.bxor(n16, v65)
-
-						if online ~= nil then
-							str3 = fn12(online) .. " Online"
-							n17 = fn25(
-								Color3.new(0.26274511218070984, 0.7098039388656616, 0.5058823823928833),
-								bit32.bxor(v62, 247690108),
-								str3
-							) + 390033074
-
-							if members ~= nil then
-								bit32.bxor(
-									fn25(
-										Color3.new(0.33725491166114807, 0.3960784375667572, 0.4117647111415863),
-										v64 + 247690064,
-										fn12(members) .. " Members"
-									),
-									140503054
-								)
-								v60 = bit32.bxor(v64, 3623747437)
-							else
-								v60 = bit32.bxor(v64, 3623747437)
-							end
-						elseif members ~= nil then
-							bit32.bxor(
-								fn25(
-									Color3.new(0.33725491166114807, 0.3960784375667572, 0.4117647111415863),
-									v64 + 247690064,
-									fn12(members) .. " Members"
-								),
-								140503054
-							)
-							v60 = bit32.bxor(v64, 3623747437)
-						else
-							v60 = bit32.bxor(v64, 3623747437)
-						end
-					else
-						Frame3 = v66
-					end
-				end
-
-				local v66 = new2
-				local tbl19 = { Size = UDim2.new(1, -50, 0, 8) }
-				local udim2 = UDim2.new
-				local n18
-
-				if Frame3 then
-					n18 = 0.6
-				else
-					n18 = 0.56
-				end
-
-				tbl19.Position = udim2(0, 10, n18, 0)
-				tbl19.TextXAlignment = Enum.TextXAlignment.Left
-				tbl19.AutomaticSize = Enum.AutomaticSize.Y
-				tbl19.BackgroundTransparency = 1
-
-				tbl19.TextSize = 8
-				tbl19.Text = v48 or ""
-				tbl19.TextWrapped = true
-				tbl19.ThemeTag = { OBJECTS = v55, TextColor3 = "Colors.Text.Darker", Font = "Font.Medium" }
-				local TextLabel2 = v66("TextLabel", CanvasGroup, tbl19)
-
-				local Frame4 = new2("Frame", CanvasGroup, {
-					Size = UDim2.new(1, 0, 0.2800000011920929, 0),
-					Position = UDim2.new(0, 0, 1, 0),
-					AnchorPoint = Vector2.new(0, 1),
-					BorderSizePixel = 0,
-					ThemeTag = { OBJECTS = v55, BackgroundColor3 = "Colors.Buttons.Default" },
-				})
-
-				if #TextLabel2.Text > 0 then
-					Frame4.Size = UDim2.new(1, 0, 0.41999998688697815, 0)
-					local v73 = new2
-					local tbl20 = { Rotation = -90 }
-					local numberSequence = NumberSequence.new
-					local tbl21 = {}
-					local v74 = NumberSequenceKeypoint.new(0, 0)
-					local v75 = NumberSequenceKeypoint.new(0.6, 0)
-					local new3 = NumberSequenceKeypoint.new
-
-					tbl21[1] = v74
-					tbl21[2] = v75
-
-					do
-						local values = table.pack(new3(1, 1))
-						table.move(values, 1, values.n, 3, tbl21)
-					end
-
-					tbl20.Transparency = numberSequence(tbl21)
-					v73("UIGradient", Frame4, tbl20)
-				end
-
-				local TextButton2 = new2("TextButton", Frame4, {
-					Position = UDim2.new(0.5, 0, 1, -9),
-					Size = UDim2.new(1, -18, 0, 18),
-					AnchorPoint = Vector2.new(0.5, 1),
-					Text = "Go to Server",
-					Elements = { Corner = UDim.new(0.5, 0) },
-					ThemeTag = {
-						OBJECTS = v55,
-						BackgroundColor3 = "Colors.JoinButton",
-						TextColor3 = "Colors.Text.Default",
-						Font = "Font.Bold",
-					},
-				})
-
-				local n21 = 0
-				local activated = TextButton2.Activated
-
-				local function fn26()
-					local n22 = tick() - n21
-					n21 = tick() + 5
-					local text = TextButton2.Text
-					TextButton2.Text = "Copied to Clipboard!"
-					setclipboard(invite)
-					task.wait(4)
-					TextButton2.Text = text
-				end
-
-				fn2(activated, fn26)
-
-				if type(banner) ~= "string" then
-					if typeof(banner) == "Color3" then
-						ImageLabel.BackgroundTransparency = 0
-						local new3 = ColorSequenceKeypoint.new
-						local lerp = banner.Lerp
-
-						new2("UIGradient", ImageLabel, {
-							Rotation = -15,
-							Color = ColorSequence.new({
-								ColorSequenceKeypoint.new(0, banner),
-								new3(1, lerp(banner, Color3.new(1, 1, 1), 0.2)),
-							}),
-						})
-					end
-				else
-					ImageLabel.ScaleType = Enum.ScaleType.Crop
-					ImageLabel.Image = banner
-				end
-
-				return setmetatable({
-					DESTROY_ELEMENT = Frame2,
-					VISIBLE_ELEMENT = Frame2,
-					Title = DiscordInvite,
-					Description = v48,
-					DESCRIPTION_LABEL = TextLabel2,
-					TITLE_LABEL = TextLabel,
-					Kind = "DiscordInvite",
-					Parent = v46,
-				}, index4)
-			end
-
-			return tbl16(
-				v58,
-				DiscordInvite,
-				v48,
-				Frame2,
-				241,
-				kind,
-				nil,
-				nil,
-				icon,
-				nil,
-				online,
-				members,
-				nil,
-				invite,
-				v55,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				v46,
-				v52,
-				str2,
-				v51,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				banner,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil,
-				nil
-			)
-		end
-
-		index3.AddParagraph = function(parent, title, description)
-			local v46 = assert
-			local flag2 = type(title) == "string"
-			local str2 = ("\"Tab.AddParagraph[param 1]\". 'string' expected, got %*"):format(typeof(title))
-			v46(flag2, str2)
-
-			if description ~= nil and type(description) ~= "string" then
-				error(
-					("\"Tab.AddParagraph[param 2]\". 'string', or 'nil' expected, got %*"):format(typeof(description)),
-					2
-				)
-			end
-
-			local v47, flag3, v48 = fn20(parent, title, description, UDim2.new(1, 0, 0, 0))
-			local v49, tbl15
-
-			repeat
-				v49 = setmetatable
-				tbl15 = { DESTROY_ELEMENT = v47, VISIBLE_ELEMENT = v47, TITLE_LABEL = flag3, DESCRIPTION_LABEL = v48 }
-				flag3 = not title
-			until not flag3
-
-			tbl15.Title = title
-			tbl15.Description = description
-			tbl15.Parent = parent
-			tbl15.Kind = "Paragraph"
-			return v49(tbl15, index4)
-		end
-
-		index3.AddDropdown = function(arg, arg2)
-			local v46 = arg
-			local v47 = arg2
-
-			local Dropdown, v48 = fn21("Dropdown", v47)
-			local flag2 = v47[5]
-
-			if not flag2 then
-				flag2 = v47.Flag
-			end
-
-			local Dropdown2 = fn22("Dropdown", flag2)
-			local options = v47[2] or v47.Options
-			local default2 = v47[3] or v47.Default
-			local v49 = fn7(v47[4] or v47.Callback)
-			local multiSelect = v47.MultiSelect
-
-			if default2 ~= nil then
-				if type(default2) ~= "table" then
-					if type(default2) ~= "string" then
-						error(
-							("\"Tab.AddDropdown.Default\". 'string', 'table', or 'nil' expected, got %*"):format(
-								typeof(default2)
-							),
-							2
-						)
-
-						if options ~= nil and type(options) ~= "table" then
-							error(
-								("\"Tab.AddDropdown.Options\". 'table', or 'nil' expected, got %*"):format(
-									typeof(options)
-								),
-								2
-							)
-						end
-					elseif options ~= nil then
-						if type(options) ~= "table" then
-							error(
-								("\"Tab.AddDropdown.Options\". 'table', or 'nil' expected, got %*"):format(
-									typeof(options)
-								),
-								2
-							)
-						end
-					end
-				elseif options ~= nil then
-					if type(options) ~= "table" then
-						error(
-							("\"Tab.AddDropdown.Options\". 'table', or 'nil' expected, got %*"):format(typeof(options)),
-							2
-						)
-					end
-				end
-			elseif options ~= nil then
-				if type(options) ~= "table" then
-					error(
-						("\"Tab.AddDropdown.Options\". 'table', or 'nil' expected, got %*"):format(typeof(options)),
-						2
-					)
-				end
-			end
-
-			local kind, v50
-
-			if multiSelect ~= nil then
-				if type(multiSelect) ~= "boolean" then
-					error(
-						("\"Tab.AddDropdown.MultiSelect\". 'boolean', or 'nil' expected, got %*"):format(
-							typeof(multiSelect)
-						),
-						2
-					)
-
-					if Dropdown2 then
-						kind = type(flags[Dropdown2])
-
-						if multiSelect then
-							if kind ~= "table" then
-								v50 = default2
-							else
-								v50 = flags[Dropdown2]
-							end
-						elseif kind ~= "string" then
-							v50 = default2
-						else
-							v50 = flags[Dropdown2]
-						end
-					else
-						v50 = default2
-					end
-				elseif Dropdown2 then
-					kind = type(flags[Dropdown2])
-
-					if multiSelect then
-						if kind ~= "table" then
-							v50 = default2
-						else
-							v50 = flags[Dropdown2]
-						end
-					elseif kind ~= "string" then
-						v50 = default2
-					else
-						v50 = flags[Dropdown2]
-					end
-				else
-					v50 = default2
-				end
-			elseif Dropdown2 then
-				kind = type(flags[Dropdown2])
-
-				if multiSelect then
-					if kind ~= "table" then
-						v50 = default2
-					else
-						v50 = flags[Dropdown2]
-					end
-				elseif kind ~= "string" then
-					v50 = default2
-				else
-					v50 = flags[Dropdown2]
-				end
-			else
-				v50 = default2
-			end
-
-			local v51 = tbl11[v46]
-			local v52, v53, v54 = fn20(v46, Dropdown, v48, UDim2.new(1, -150, 0, 0))
-
-			local Frame2 = new2("Frame", v52, {
-				Size = UDim2.new(0, 150, 0, 18),
-				Position = UDim2.new(1, -10, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				Elements = { Corner = UDim.new(0, 4) },
-				ThemeTag = { OBJECTS = v51, BackgroundColor3 = "Colors.Stroke" },
-			})
-
-			local v55 = new2
-
-			local tbl15 = {
-				Size = UDim2.new(0.85000002384185791, 0, 0.85000002384185791, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-			}
-
-			tbl15.BackgroundTransparency = 1
-			tbl15.TextScaled = true
-			tbl15.Text = "..."
-			tbl15.ThemeTag = { OBJECTS = v51, TextColor3 = "Colors.Text.Default", Font = "Font.Bold" }
-			local TextLabel = v55("TextLabel", Frame2, tbl15)
-			local tbl16 = { OBJECTS = v51, Image = "Icons.Dropdown.Open", ImageColor3 = "Colors.Icons" }
-
-			local ImageLabel = new2("ImageLabel", Frame2, {
-				Size = UDim2.new(0, 15, 0, 15),
-				Position = UDim2.new(0, -5, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				BackgroundTransparency = 1,
-				ThemeTag = tbl16,
-			})
-
-			local v57 = tbl13.Dropdown.new(v46, v52, v53, v54, v49)
-			local v58 = nil
-			local flag3 = false
-			local opened = false
-			local tbl17 = {}
-			local tbl18 = {}
-			local dropdownOptions = {}
-			local tbl19 = {}
-			v57.DROPDOWN_OPTIONS = dropdownOptions
-			v57.Opened = opened
-
-			local function fn25(imageColor3, image)
-				tbl16.ImageColor3 = imageColor3
-				tbl16.Image = image
-				fn9(ImageLabel, "ImageColor3", fn3(tbl2.CurrentTheme, imageColor3), 0.35):Play()
-				ImageLabel.Image = fn3(tbl2.CurrentTheme, image)
-			end
-
-			local function fn26(opened2)
-				opened = opened2
-				v57.Opened = opened2
-				local str2, str3
-
-				if opened2 then
-					str2 = "Colors.Primary"
-					str3 = "Icons.Dropdown.Close"
-				else
-					str2 = "Colors.Icons"
-					str3 = "Icons.Dropdown.Open"
-				end
-
-				fn25(str2, str3)
-			end
-
-			local function fn27()
-				fn26(false)
-			end
-
-			local function fn28()
-				local tbl20 = {}
-
-				for k, v60 in tbl18 do
-					if v60 then
-						tbl20[#tbl20 + 1] = k
-					end
-				end
-
-				return tbl20
-			end
-
-			local function fn29(text)
-				if type(text) ~= "table" then
-					text = text or ""
-				else
-					text = table.concat(text, ", ") or text or ""
-				end
-
-				if #text >= 100 then
-					text = text:sub(1, 97) .. "..."
-				end
-
-				local v60 = TextLabel
-
-				if #text == 0 then
-					text = "..."
-				end
-
-				v60.Text = text
-			end
-
-			local function fn30()
-				flag3 = false
-				local name
-
-				if multiSelect then
-					name = fn28() or v58 and v58.Name
-				else
-					name = v58 and v58.Name
-				end
-
-				local v60
-
-				if multiSelect then
-					v60 = tbl18
-				else
-					v60 = name
-				end
-
-				fn8(v49, v60)
-				fn29(name)
-				if Dropdown2 ~= nil then
-					flags[Dropdown2] = name
-					return
-				end
-			end
-
-			local function fn31()
-				if flag3 then
-					return
-				end
-				flag3 = true
-				task.delay(0.1, fn30)
-			end
-
-			local function fn32(arg3)
-				if multiSelect then
-					local flag4 = not arg3.Selected
-					v18.SetOptionValue(arg3, flag4)
-					tbl18[arg3.Name] = flag4
-				else
-					if v58 == arg3 then
-						return nil
-					end
-
-					if v58 ~= nil then
-						v18.SetOptionValue(v58, false)
-					end
-
-					v58 = arg3
-					v18.SetOptionValue(arg3, true)
-				end
-
-				fn31()
-			end
-
-			local function fn33(arg3)
-				local str2 = tostring(arg3)
-				if tbl19[str2] then
-					return
-				end
-				local tbl20 = { Name = str2, DisplayName = str2, Selected = false }
-
-				if multiSelect and tbl18[str2] == nil then
-					tbl18[str2] = false
-				end
-
-				tbl19[str2] = tbl20
-				dropdownOptions[#dropdownOptions + 1] = tbl20
-				return tbl20
-			end
-
-			local function fn34(arg3)
-				if opened ~= arg3 then
-					if v18 then
-						if arg3 then
-							if not v18.OpenDropdown(fn27) then
-								return
-							end
-							v18.SetHolder(Frame2)
-							v18.SetMultiSelect(multiSelect)
-							v18.SetOnClicked(fn32)
-							v18.SetOptions(dropdownOptions)
-						else
-							v18.CloseDropdown()
-						end
-
-						fn26(arg3)
-						return
-					else
-						v18 = fn23()
-
-						if arg3 then
-							if not v18.OpenDropdown(fn27) then
-								return
-							end
-
-							v18.SetHolder(Frame2)
-							v18.SetMultiSelect(multiSelect)
-							v18.SetOnClicked(fn32)
-							v18.SetOptions(dropdownOptions)
-							fn26(arg3)
-							return
-						end
-					end
-
-					v18.CloseDropdown()
-					fn26(arg3)
-					return
-				end
-			end
-
-			local function fn35(arg3, arg4, arg5)
-				if arg5 and type(arg4) == "boolean" then
-					local flag4 = arg4 == true
-					if flag4 then
-						return dropdownOptions[arg5], 347782147
-					end
-					return flag4, 347782147
-				end
-
-				local kind2 = type(arg4)
-
-				local v61
-
-				if kind2 ~= "number" then
-					v61 = tbl19[tostring(arg4)]
-				else
-					v61 = dropdownOptions[arg4]
-				end
-
-				return v61, (bit32.bxor(arg3, 90298325))
-			end
-
-			local function fn36(arg3)
-				arg3.Selected = true
-				if multiSelect then
-					tbl18[arg3.Name] = true
-					return
-				end
-				v58 = arg3
-			end
-
-			local function fn37(arg3, ...)
-				local v62 = table.pack(...)
-				local v63, v64 = fn35(bit32.bxor(arg3, 59858696), ...)
-
-				if bit32.bxor(v64, 471742879) ~= 144999836 then
-					if v63 then
-						fn36(v63)
-						return
-					end
-				elseif v63 then
-					fn36(v63)
-					return
-				end
-
-				if multiSelect and type(table.unpack(v62, 1, v62.n)) == "string" then
-					tbl17[select(1, table.unpack(v62, 1, v62.n))] = true
-					return
-				end
-			end
-
-			local function fn38(arg3)
-				if v50 then
-					local n16
-
-					if multiSelect then
-						n16 = #v50
-					else
-						n16 = 1
-					end
-
-					local n17 = 1
-					local n18 = n16 + 0
-					local n19 = 1 - n17 + n17
-
-					if n19 <= n18 then
-						local v62 = n19
-
-						while true do
-							local v63 = v50[v62]
-							fn37(bit32.bxor(arg3, 184325456), v63, v62)
-							n19 += n17
-
-							if n19 <= n18 then
-								v62 = n19
-							else
-								break
-							end
-						end
-					end
-
-					return
-				end
-			end
-
-			local function fn39(arg3)
-				local v62 = table.find(dropdownOptions, arg3)
-
-				if v62 then
-					table.remove(dropdownOptions, v62)
-				end
-
-				if arg3.Instance then
-					arg3.Instance:Destroy()
-				end
-
-				tbl19[arg3.Name] = nil
-			end
-
-			local function fn40(arg3)
-				if multiSelect then
-					local name = arg3.Name
-					return (tbl18[name] or tbl17[name]) == true
-				end
-				local v62 = v58
-				if v58 then
-					return v58.Name == arg3.Name
-				end
-				return v62
-			end
-
-			v57.ADD_DROPDOWN_OPTION = function(arg3)
-				if type(arg3) ~= "table" then
-					local v63 = fn33(arg3)
-
-					if not v63 then
-						return
-					end
-
-					if v57.Opened then
-						v18.CreateOptionTemplate(v63, true)
-					end
-
-					if fn40(v63) then
-						fn36(v63)
-
-						if v63.Instance then
-							v18.SetOptionValue(v63, v63.Selected)
-						end
-					end
-
-					fn31()
-					return
-				end
-
-				local n16 = 1
-				local n17 = #arg3 + 0
-				local n18 = 1 - n16 + n16
-
-				if n18 <= n17 then
-					local v63 = n18
-
-					while true do
-						v57:Add(arg3[v63])
-						n18 += n16
-
-						if n18 <= n17 then
-							v63 = n18
-						else
-							break
-						end
-					end
-				end
-
-				return nil
-			end
-
-			v57.REMOVE_DROPDOWN_OPTION = function(arg3)
-				local v63 = tbl19[tostring(arg3)]
-				if v63 then
-					fn39(v63)
-					return
-				end
-			end
-
-			v57.CLEAR_DROPDOWN = function()
-				local n16 = -1
-				local n17 = 1
-				local n18 = #dropdownOptions - n16 + n16
-				local v63, v64
-
-				if n16 <= 0 then
-					if n18 >= n17 then
-						v63 = n18
-
-						while true do
-							v64 = dropdownOptions[v63]
-
-							if v64.Instance then
-								v64.Instance:Destroy()
-							end
-
-							tbl19[v64.Name] = nil
-							dropdownOptions[v63] = nil
-							n18 += n16
-
-							if n16 <= 0 then
-								if n18 >= n17 then
-									v63 = n18
-									continue
-								end
-							elseif n18 <= n17 then
-								v63 = n18
-								continue
-							end
-
-							break
-						end
-					end
-				elseif n18 <= n17 then
-					v63 = n18
-
-					while true do
-						v64 = dropdownOptions[v63]
-
-						if v64.Instance then
-							v64.Instance:Destroy()
-							tbl19[v64.Name] = nil
-							dropdownOptions[v63] = nil
-							n18 += n16
-
-							if n16 <= 0 then
-								if n18 >= n17 then
-									v63 = n18
-									continue
-								end
-							elseif n18 <= n17 then
-								v63 = n18
-								continue
-							end
-
-							break
-						else
-							tbl19[v64.Name] = nil
-							dropdownOptions[v63] = nil
-							n18 += n16
-
-							if n16 <= 0 then
-								if n18 >= n17 then
-									v63 = n18
-									continue
-								end
-							elseif n18 <= n17 then
-								v63 = n18
-								continue
-							end
-
-							break
-						end
-					end
-				end
-
-				if v57.Opened then
-					v18.Clear()
-					return
-				end
-			end
-
-			if options then
-				local n16 = 1
-				local n17 = #options + 0
-				local n18 = 1 - n16 + n16
-
-				if n18 <= n17 then
-					local v63 = n18
-
-					while true do
-						fn33(options[v63])
-						n18 += n16
-
-						if n18 <= n17 then
-							v63 = n18
-						else
-							break
-						end
-					end
-				end
-			end
-
-			local v63, v64, name, defer
-
-			if type(v50) ~= "table" then
-				local v65
-
-				if type(v50) ~= "string" then
-					if type(v50) ~= "number" then
-						if multiSelect then
-							v63 = fn28()
-							task.defer(fn8, v49, tbl18)
-							fn29(v63)
-						else
-							v64 = v58
-
-							if v64 then
-								name = v64.Name or ""
-							else
-								name = ""
-								defer = task.defer
-								defer(fn8, v49, name)
-								fn29(name)
-
-								fn2(v52.Activated, function()
-									fn34(not opened)
-								end)
-
-								return v57
-							end
-
-							defer = task.defer
-							defer(fn8, v49, name)
-							fn29(name)
-						end
-					else
-						v65 = fn35(299592662, v50)
-
-						if v65 then
-							fn36(v65)
-
-							if multiSelect then
-								v63 = fn28()
-								task.defer(fn8, v49, tbl18)
-								fn29(v63)
-
-								fn2(v52.Activated, function()
-									fn34(not opened)
-								end)
-
-								return v57
-							else
-								v64 = v58
-
-								if v64 then
-									name = v64.Name or ""
-								else
-									name = ""
-									defer = task.defer
-									defer(fn8, v49, name)
-									fn29(name)
-
-									fn2(v52.Activated, function()
-										fn34(not opened)
-									end)
-
-									return v57
-								end
-
-								defer = task.defer
-								defer(fn8, v49, name)
-								fn29(name)
-							end
-						elseif multiSelect then
-							v63 = fn28()
-							task.defer(fn8, v49, tbl18)
-							fn29(v63)
-
-							fn2(v52.Activated, function()
-								fn34(not opened)
-							end)
-
-							return v57
-						else
-							v64 = v58
-
-							if v64 then
-								name = v64.Name or ""
-							else
-								name = ""
-								defer = task.defer
-								defer(fn8, v49, name)
-								fn29(name)
-
-								fn2(v52.Activated, function()
-									fn34(not opened)
-								end)
-
-								return v57
-							end
-
-							defer = task.defer
-							defer(fn8, v49, name)
-							fn29(name)
-						end
-					end
-				else
-					v65 = fn35(299592662, v50)
-
-					if v65 then
-						fn36(v65)
-
-						if multiSelect then
-							v63 = fn28()
-							task.defer(fn8, v49, tbl18)
-							fn29(v63)
-
-							fn2(v52.Activated, function()
-								fn34(not opened)
-							end)
-
-							return v57
-						else
-							v64 = v58
-
-							if v64 then
-								name = v64.Name or ""
-							else
-								name = ""
-								defer = task.defer
-								defer(fn8, v49, name)
-								fn29(name)
-
-								fn2(v52.Activated, function()
-									fn34(not opened)
-								end)
-
-								return v57
-							end
-
-							defer = task.defer
-							defer(fn8, v49, name)
-							fn29(name)
-						end
-					elseif multiSelect then
-						v63 = fn28()
-						task.defer(fn8, v49, tbl18)
-						fn29(v63)
-
-						fn2(v52.Activated, function()
-							fn34(not opened)
-						end)
-
-						return v57
-					else
-						v64 = v58
-
-						if v64 then
-							name = v64.Name or ""
-						else
-							name = ""
-							defer = task.defer
-							defer(fn8, v49, name)
-							fn29(name)
-
-							fn2(v52.Activated, function()
-								fn34(not opened)
-							end)
-
-							return v57
-						end
-
-						defer = task.defer
-						defer(fn8, v49, name)
-						fn29(name)
-					end
-				end
-			else
-				fn38(414622094)
-
-				if multiSelect then
-					v63 = fn28()
-					task.defer(fn8, v49, tbl18)
-					fn29(v63)
-
-					fn2(v52.Activated, function()
-						fn34(not opened)
-					end)
-
-					return v57
-				else
-					v64 = v58
-
-					if v64 then
-						name = v64.Name or ""
-					else
-						name = ""
-						defer = task.defer
-						defer(fn8, v49, name)
-						fn29(name)
-
-						fn2(v52.Activated, function()
-							fn34(not opened)
-						end)
-
-						return v57
-					end
-
-					task.defer(fn8, v49, name)
-					fn29(name)
-				end
-			end
-
-			fn2(v52.Activated, function()
-				fn34(not opened)
-			end)
-
-			return v57
-		end
-
-		index3.Destroy = function(arg)
-			local v46 = assert
-			local isATab = type(arg) == "table" and arg.IS_A_TAB
-			local str2 = ('"Tab.Destroy". %* is not a tab'):format(tostring(arg))
-			v46(isATab, str2)
-			if arg.IS_DESTROYED then
-				return
-			end
-			local v47 = table.find(tbl8, arg)
-			local v48 = assert
-			local str3 = ("\"Tab.Destroy\". failed to destroy '%*'"):format(arg.Title)
-			v48(v47, str3)
-			table.remove(tbl8, v47)
-			for _, v51 in tbl9[arg], nil, nil do
-				v51:Destroy()
-			end
-
-			tbl11[arg]:destroy()
-			tbl9[arg] = nil
-			tbl11[arg] = nil
-			setmetatable(arg, nil)
-		end
-
-		index3.SetVisible = function(arg, visible)
-			local v46 = assert
-			local flag2 = type(visible) == "boolean"
-			local str2 = ("\"Tab.SetVisible[param 1]\". 'boolean' extected, got %*"):format(typeof(visible))
-			v46(flag2, str2)
-			for _, v49 in tbl9[arg], nil, nil do
-				v49.Visible = visible
-			end
-		end
-
-		index3.Select = function(arg)
-			if v20 == arg then
-				return nil
-			end
-
-			if v20 then
-				tbl10[v20].Unselect()
-			end
-
-			v20 = arg
-			tbl10[v20].Select()
-			return
-		end
-
-		index4.SetTitle = function(arg, text)
-			local v46 = assert
-			local flag2 = type(text) == "string"
-			local str2 = ("\"Option.SetTitle\". 'string' expected, got %*"):format(typeof(text))
-			v46(flag2, str2)
-			local v47 = assert
-			local titleLabel = arg.TITLE_LABEL
-			local str3 = ('"Option.SetTitle". cannot change this option name %*:%*'):format(arg.KIND, arg.Title)
-			v47(titleLabel, str3)
-			arg.TITLE_LABEL.Text = text
-			arg.Title = text
-			return arg
-		end
-
-		index4.SetDescription = function(arg, text)
-			local v46 = assert
-			local flag2 = text == nil or type(text) == "string"
-			local str2 = ("\"Option.SetDescription\". 'string', or 'nil' expected, got %*"):format(typeof(text))
-			v46(flag2, str2)
-			local v47 = assert
-			local descriptionLabel = arg.DESCRIPTION_LABEL
-			local str3 = ('"Option.SetDescription". cannot change this option description %*:%*'):format(
-				arg.KIND,
-				arg.Title
-			)
-			v47(descriptionLabel, str3)
-			arg.DESCRIPTION_LABEL.Text = text
-			arg.Description = text
-			return arg
-		end
-
-		index4.SetVisible = function(arg, visible)
-			local v46 = assert
-			local flag2 = typeof(arg.VISIBLE_ELEMENT) == "Instance"
-			local str2 = ('"Option.SetVisible". cannot change this option visibility %*:%*'):format(arg.KIND, arg.Title)
-			v46(flag2, str2)
-			local v47 = assert
-			local flag3 = type(visible) == "boolean"
-			local str3 = ("\"Option.SetVisible\". 'boolean' expected, got %*"):format(typeof(visible))
-			v47(flag3, str3)
-			arg.VISIBLE_ELEMENT.Visible = visible
-		end
-
-		local function destroy2(arg)
-			local v46 = assert
-			local flag2 = typeof(arg.DESTROY_ELEMENT) == "Instance"
-			local str2 = ('"Option.Destroy". cannot destroy this option %*:%*'):format(arg.KIND, arg.Title)
-			v46(flag2, str2)
-			arg.DESTROY_ELEMENT:Destroy()
-			setmetatable(arg, nil)
-			arg.Destroyed = true
-		end
-
-		index4.Destroy = destroy2
-
-		index4.AddCallback = function(arg, arg2)
-			assert(arg.CALLBACKS, '"Option.AddCallback". cannot add callback to this option.')
-			local v46 = assert
-			local flag2 = type(arg2) == "function"
-			local str2 = ("\"Option.AddCallback[param 1]\". 'function' expected, got %*"):format(typeof(arg2))
-			v46(flag2, str2)
-			table.insert(arg.CALLBACKS, arg2)
-			return arg
-		end
-
-		index4.NewCallback = index4.AddCallback
-		index4.SetContent = index4.SetDescription
-		index4.SetDesc = index4.SetDescription
-
-		index5.CreateMobileMinimizer = function(arg, arg2)
-			local ImageButton = new2("ImageButton", redzLibraryV5, {
-				Size = UDim2.new(0, 35, 0, 35),
-				Position = UDim2.new(0.17000000178813934, 0, 0.2800000011920929, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				AutoButtonColor = false,
-				ThemeTag = { BackgroundColor3 = "Colors.Buttons.Default" },
-			})
-
-			fn2(ImageButton.Activated, function()
-				index2:Minimize()
-			end)
-
-			arg2.Elements = {}
-
-			if arg2.Corner then
-				arg2.Elements.Corner = arg2.Corner
-				arg2.Corner = nil
-			end
-
-			if arg2.Stroke then
-				arg2.Elements.Stroke = arg2.Stroke
-				arg2.Stroke = nil
-			end
-
-			tbl4.Draggable(ImageButton, uiScale, 0.5)
-			tbl4.SetProperties(ImageButton, arg2)
-			return ImageButton
-		end
-
-		local function setKeyCode(arg, keyCode)
-			local v46 = assert
-			local v47 = fn24(keyCode)
-			local str2 = ("\"Minimizer.SetKeyCode[param 1]\". 'KeyCode' expected, got %*"):format(typeof(keyCode))
-			v46(v47, str2)
-			arg.KeyCode = keyCode
-		end
-
-		index5.SetKeyCode = setKeyCode
-
-		index2.SelectTab = function(arg, selectedTab)
-			local flag2 = type(selectedTab) == "number" and tbl8[selectedTab]
-			local v47, flag3, str2, str3, v48, flag4, str4, v49, flag5, str5
-
-			if type(selectedTab) ~= "table" then
-				if not flag2 then
-					v47 = assert
-					flag3 = type(selectedTab) == "number"
-					str2 = typeof
-					str3 = ('"Window.SelectTab" number or tab expected, got %*'):format(str2(selectedTab))
-					v47(flag3, str3)
-					v48 = assert
-					flag4 = not not selectedTab
-
-					if flag4 then
-						flag4 = selectedTab > 0
-						str2 = '"Window.SelectTab" the number must be greater than 0, value: %*'
-					end
-
-					str4 = str2:format(selectedTab)
-					v48(flag4, str4)
-					v49 = assert
-					flag5 = selectedTab == math.floor(selectedTab)
-					str5 = ('"Winow.SelectTab" floor number expected, got %*'):format(selectedTab)
-					v49(flag5, str5)
-					arg.SelectedTab = selectedTab
-					return
-				end
-			elseif selectedTab.IS_A_TAB then
-				flag2 = selectedTab
-			elseif not flag2 then
-				v47 = assert
-				flag3 = type(selectedTab) == "number"
-				str2 = typeof
-				str3 = ('"Window.SelectTab" number or tab expected, got %*'):format(str2(selectedTab))
-				v47(flag3, str3)
-				v48 = assert
-				flag4 = not not selectedTab
-
-				if flag4 then
-					flag4 = selectedTab > 0
-					str2 = '"Window.SelectTab" the number must be greater than 0, value: %*'
-				end
-
-				str4 = str2:format(selectedTab)
-				v48(flag4, str4)
-				v49 = assert
-				flag5 = selectedTab == math.floor(selectedTab)
-				str5 = ('"Winow.SelectTab" floor number expected, got %*'):format(selectedTab)
-				v49(flag5, str5)
-				arg.SelectedTab = selectedTab
-				return
-			end
-
-			flag2:Select()
-		end
-
-		index2.Minimize = function()
-			mainFrame.Visible = not mainFrame.Visible
-		end
-
-		local function makeTab(arg, arg2)
-			local v47 = arg
-			local v48 = arg2
-
-			local name = v48[1] or v48.Name or v48.Title
-			local icon = v48[2] or v48.Icon or v48.Image
-			local v52 = assert
-			local flag2 = type(name) == "string"
-			local str2 = ("\"Tab.Title\" 'string' expected, got %*"):format(typeof(name))
-			v52(flag2, str2)
-			local v53 = assert
-			local flag3 = icon == nil
-			flag3 = flag3 or type(icon) == "string"
-			local str3 = ("\"Tab.Icon\" 'string' expected, got %*"):format(typeof(icon))
-			v53(flag3, str3)
-
-			local obj = setmetatable({
-				Selected = v47.SelectedTab == #tbl8 + 1,
-				Icon = tbl2:GetIconByName(icon),
-				Title = name,
-				Parent = v47,
-				IS_A_TAB = true,
-			}, index3)
-
-			local elements = v47:GetElements()
-			local tabsContainer = elements.TabsContainer
-			local containerHolder = elements.ContainerHolder
-			local v54, v55, v56 = fn19(v47, obj, tabsContainer)
-			local size = fn9(v55, "Size", UDim2.new(1, 0, 1, 0), 0.3)
-			local udim2 = UDim2.new(1, 0, 1, 150)
-			local tbl15 =
-				{ fn9(v56, "BackgroundTransparency", 0, 0.45), fn9(v56, "Size", UDim2.new(0, 4, 0, 13), 0.45) }
-			local tbl16 = {}
-			local backgroundTransparency = fn9(v56, "BackgroundTransparency", 1, 0.45)
-
-			tbl16[1] = backgroundTransparency
-
-			do
-				local values = table.pack(fn9(v56, "Size", UDim2.new(0, 4, 0, 4), 0.45))
-				table.move(values, 1, values.n, 2, tbl16)
-			end
-
-			local v60 = v12:new()
-			tbl11[obj] = v60
-
-			local function fn25(arg3)
-				local n13 = 1
-				local n14 = #arg3 + 0
-				local n15 = 1 - n13 + n13
-
-				if n15 <= n14 then
-					local v61 = n15
-
-					while true do
-						arg3[v61]:Play()
-						n15 += n13
-
-						if n15 <= n14 then
-							v61 = n15
-						else
-							break
-						end
-					end
-				end
-			end
-
-			local function fn26()
-				fn25(tbl15)
-				obj.Selected = true
-				v60:changeRendering(true)
-				v60:update()
-				local v61 = v55
-
-				v61.Parent = containerHolder
-				v55.Size = udim2
-				size:Play()
-			end
-
-			local function fn27()
-				fn25(tbl16)
-				obj.Selected = false
-				local v61 = v55
-
-				v61.Parent = nil
-				v60:changeRendering(false)
-			end
-
-			local v61 = tbl10
-			local v62 = table
-
-			v61[obj] = v62.freeze({ Unselect = fn27, Select = fn26 })
-			tbl9[obj] = table.freeze({ SelectTabButton = v54, Container = v55 })
-			table.insert(tbl8, obj)
-			local activated = v54.Activated
-
-			local function fn28()
-				obj:Select()
-			end
-
-			fn2(activated, fn28)
-			if not obj.Selected then
-				return obj
-			end
-
-			obj:Select()
-			return obj
-		end
-
-		index2.MakeTab = makeTab
-
-		index2.StartWindow = function(arg, arg2)
-			local minimizeButton = arg2.MinimizeButton
-			local mainFrame2 = arg2.MainFrame
-			local resizers = arg2.Resizers
-			local topBar = arg2.TopBar
-			local subTitle = arg2.SubTitle
-			local title = arg2.Title
-			dropdowns = arg2.Dropdowns
-			mainFrame = arg2.MainFrame
-			uiScale = arg2.UIScale
-			flags = arg2.Flags
-			local size = mainFrame2.Size
-			local n11 = 0
-
-			index2.MinimizeButton = function(arg3)
-				local n12 = tick() - n11
-				local v47, v48, minimized
-
-				if arg3.Minimized then
-					minimizeButton.Image = "rbxassetid://10734896206"
-					fn9(mainFrame2, "Size", size, 0.25):Play()
-					v47 = __geniter(resizers, nil, nil)
-					local v49 = table.pack(v47())
-
-					if v49[1] then
-						v48 = v49[3]
-						minimized = arg3.Minimized
-
-						while true do
-							v48.Visible = minimized
-							local v50 = table.pack(v47())
-
-							if not v50[1] then
-								break
-							end
-
-							v48 = v50[3]
-							minimized = arg3.Minimized
-						end
-
-						arg3.Minimized = not arg3.Minimized
-						n11 = tick() + 0.5
-					else
-						arg3.Minimized = not arg3.Minimized
-						n11 = tick() + 0.5
-					end
-				else
-					size = mainFrame2.Size
-					minimizeButton.Image = "rbxassetid://10734924532"
-					fn9(mainFrame2, "Size", UDim2.fromOffset(mainFrame2.Size.X.Offset, topBar.Size.Y.Offset), 0.25):Play()
-					v47 = __geniter(resizers, nil, nil)
-					local v49 = table.pack(v47())
-
-					if v49[1] then
-						v48 = v49[3]
-						minimized = arg3.Minimized
-
-						while true do
-							v48.Visible = minimized
-							local v50 = table.pack(v47())
-
-							if not v50[1] then
-								break
-							end
-
-							v48 = v50[3]
-							minimized = arg3.Minimized
-						end
-
-						arg3.Minimized = not arg3.Minimized
-						n11 = tick() + 0.5
-						return true
-					end
-
-					arg3.Minimized = not arg3.Minimized
-					n11 = tick() + 0.5
-					return true
-				end
-
-				return true
-			end
-
-			local function getTitle()
-				return title.Text
-			end
-
-			local v47 = index2
-
-			v47.GetTitle = getTitle
-
-			local function getSubTitle()
-				return subTitle.Text
-			end
-
-			index2.GetSubTitle = getSubTitle
-
-			local function setTitle(arg3, text)
-				local v48 = assert
-				local flag2 = type(text) == "string"
-				local str2 = ("\"Window.SetTitle\". 'string' expected, got %*"):format(typeof(text))
-				v48(flag2, str2)
-				assert(#text > 0, "\"Window.SetTitle\". the new 'Title' is too short.")
-				title.Text = text
-			end
-
-			local v48 = index2
-
-			v48.SetTitle = setTitle
-
-			local function setSubTitle(arg3, text)
-				local v49 = assert
-				local flag2 = type(text) == "string"
-				local str2 = ("\"Window.SetSubTitle\". 'string' expected, got %*"):format(typeof(text))
-				v49(flag2, str2)
-				assert(#text > 0, "\"Window.SetSubTitle\". the new 'SubTitle' is too short.")
-				subTitle.Text = text
-			end
-
-			local v49 = index2
-
-			v49.SetSubTitle = setSubTitle
-
-			Frame = new2("Frame", redzLibraryV5, {
-				Size = UDim2.new(0, 280, 1, 0),
-				Position = UDim2.new(1, 0, 0, 0),
-				AnchorPoint = Vector2.new(1, 0),
-				BackgroundTransparency = 1,
-				Elements = {
-					Padding = { PaddingBottom = UDim.new(0, 20) },
-					ListLayout = {
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Bottom,
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						Padding = UDim.new(0, 20),
-					},
-				},
-			})
-
-			local v50 = new2
-
-			local tbl15 = {
-				Size = UDim2.new(1, 0, 1, 0),
-				BackgroundTransparency = 0.3,
-				AutoButtonColor = false,
-				Text = "",
-				ThemeTag = { BackgroundColor3 = "Colors.Buttons.Default" },
-			}
-
-			local childs = {}
-			local clone = mainFrame2:FindFirstChildOfClass("UICorner"):Clone()
-			local v51 = new2
-
-			local tbl16 = {
-				Size = UDim2.new(0.34999999403953552, 60, 0.20000000298023224, 80),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Active = true,
-				Elements = {
-					Corner = UDim.new(0, 6),
-					Gradient = { Rotation = 45, ThemeTag = { Color = "Colors.Background" } },
-				},
-			}
-
-			local childs2 = {}
-
-			local TextLabel = new2("TextLabel", "Title", {
-				Size = UDim2.new(1, -20, 0, 20),
-				TextTruncate = Enum.TextTruncate.AtEnd,
-				TextSize = 15,
-				Position = UDim2.new(0.5, 0, 0, 28),
-				AnchorPoint = Vector2.new(0.5, 0),
-				BackgroundTransparency = 1,
-				ThemeTag = { Font = "Font.ExtraBold", TextColor3 = "Colors.Text.Default" },
-			})
-
-			local TextLabel2 = new2("TextLabel", "Description", {
-				Position = UDim2.new(0.5, 0, 0, 46),
-				Size = UDim2.new(1, -20, 0, 0),
-				AnchorPoint = Vector2.new(0.5, 0),
-				TextWrapped = true,
-				TextSize = 11,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				BackgroundTransparency = 1,
-				ThemeTag = { TextColor3 = "Colors.Text.Darker", Font = "Font.Medium" },
-			})
-
-			local tbl17 = {
-				Size = UDim2.new(1, -20, 0.15000000596046448, 18),
-				Position = UDim2.new(0.5, 0, 1, -10),
-				AnchorPoint = Vector2.new(0.5, 1),
-				BackgroundTransparency = 1,
-				Elements = {
-					Padding = {
-						PaddingLeft = UDim.new(0, 10),
-						PaddingRight = UDim.new(0, 10),
-						PaddingBottom = UDim.new(0, 30),
-						PaddingTop = UDim.new(0, 30),
-					},
-					ListLayout = {
-						HorizontalAlignment = Enum.HorizontalAlignment.Right,
-						VerticalAlignment = Enum.VerticalAlignment.Center,
-						FillDirection = Enum.FillDirection.Horizontal,
-					},
-				},
-			}
-
-			childs2[1] = TextLabel
-			childs2[2] = TextLabel2
-
-			do
-				local values = table.pack(new2("Frame", "Options", tbl17))
-				table.move(values, 1, values.n, 3, childs2)
-			end
-
-			tbl16.Childs = childs2
-			childs[1] = clone
-
-			do
-				local values = table.pack(v51("Frame", "Template", tbl16))
-				table.move(values, 1, values.n, 2, childs)
-			end
-
-			tbl15.Childs = childs
-			TextButton = v50("TextButton", "OutBox", tbl15)
-			TextButton.Template:SetAttribute("OriginalSize", TextButton.Template.Size)
-			local activated = TextButton.Activated
-
-			local function fn25()
-				if v19 ~= nil then
-					if not (not v19.Closing and not v19.Closed) then
-						return
-					end
-
-					v19:Close()
-					return
-				end
-			end
-
-			fn2(activated, fn25)
-			index2.StartWindow = nil
-		end
-
-		index2.DeleteFlags = function()
-			return flags()
-		end
-
-		index2.SetFlag = function(arg, arg2, arg3)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Window.SetFlag[param 1]\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-
-			if v44[typeof(arg3)] ~= true then
-				local tbl15 = {}
-				for v50 in v44, nil, nil do
-					table.insert(tbl15, v50)
-				end
-
-				local v50 = typeof
-				return error(
-					("\"Window.SetFlag[param 2]\". '%*' expected, got %*"):format(
-						table.concat(tbl15, "', '"),
-						v50(arg3)
-					),
-					2
-				)
-			end
-
-			flags[arg2] = arg3
-		end
-
-		index2.GetFlag = function(arg, arg2)
-			return flags[arg2]
-		end
-
-		index2.ReadFile = function(arg, arg2)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Window.ReadFile[param 1]\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-			local str3 = ("%*/%*"):format(arg.ScriptFolder, arg2)
-
-			if v5 ~= nil then
-				if isfile == nil then
-					return v5(str3)
-				end
-
-				if isfile(str3) then
-					return
-				end
-				return v5(str3)
-			end
-		end
-
-		index2.WriteFile = function(arg, arg2, arg3)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Window.WriteFile[param 1]\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-			local str3 = ("%*/%*"):format(arg.ScriptFolder, arg2)
-			local str4
-
-			if arg3 ~= nil then
-				if type(arg3) ~= "string" then
-					error(
-						("\"Window.WriteFile[param 2]\". 'string', or 'nil' expected, got %*"):format(typeof(arg3)),
-						2
-					)
-
-					if arg3 ~= nil then
-						if v4 == nil then
-							return false
-						end
-
-						str4 = ("%*/%*"):format(arg.ScriptFolder, str3)
-						fn6(str4)
-						return true
-					end
-				elseif arg3 ~= nil then
-					if v4 == nil then
-						return false
-					end
-
-					str4 = ("%*/%*"):format(arg.ScriptFolder, str3)
-					fn6(str4)
-					return true
-				end
-			elseif arg3 ~= nil then
-				if v4 == nil then
-					return false
-				end
-
-				str4 = ("%*/%*"):format(arg.ScriptFolder, str3)
-				fn6(str4)
-				return true
-			end
-
-			if v2 == nil then
-				return false
-			end
-
-			local str5 = ("%*/%*"):format(arg.ScriptFolder, str3)
-			v2(str5)
-			return true
-		end
-
-		index2.NewMinimizer = function(arg, arg2)
-			if type(arg2) == "table" then
-				local v47 = arg2[1]
-
-				if v47 then
-					arg2 = v47
-				else
-					arg2 = arg2.KeyCode or arg2
-				end
-			end
-
-			if not fn24(arg2) then
-				error(("\"Window.NewMinimizer.KeyCode\". 'KeyCode' expected, got %*"):format(typeof(arg2)), 2)
-			end
-
-			local obj = setmetatable({ KeyCode = arg2 }, index5)
-
-			fn2(userInputService.InputBegan, function(arg3)
-				if arg3.KeyCode ~= obj.KeyCode then
-					return
-				end
-				index2:Minimize()
-			end)
-
-			return obj
-		end
-
-		index2.Dialog = function(arg, arg2)
-			local v47 = arg
-			local v48 = arg2
-			local title, content, options, v49, flag2, str2, format
-
-			if v47.Minimized then
-				local v50 = v47:MinimizeButton()
-
-				while not v50 do
-					task.wait()
-					v50 = v47:MinimizeButton()
-				end
-
-				if v19 then
-					v19:Close(true)
-				end
-
-				title = v48.Title or v48.Name
-				content = v48.Content or v48.Description
-				options = v48.Options
-				v49 = assert
-				flag2 = type(title) == "string"
-				str2 = "\"Window.Dialog.Title\". 'string' expected, got %*"
-				format = ("\"Window.Dialog.Title\". 'string' expected, got %*").format
-			else
-				if v19 then
-					v19:Close(true)
-				end
-
-				title = v48.Title or v48.Name
-				content = v48.Content or v48.Description
-				options = v48.Options
-				v49 = assert
-				flag2 = type(title) == "string"
-				str2 = "\"Window.Dialog.Title\". 'string' expected, got %*"
-				format = ("\"Window.Dialog.Title\". 'string' expected, got %*").format
-			end
-
-			local v50 = format(str2, typeof(title))
-			v49(flag2, v50)
-			local v51 = assert
-			local flag3 = type(content) == "string"
-			local str3 = ("\"Window.Dialog.Content\". 'string' expected, got %*"):format(typeof(content))
-			v51(flag3, str3)
-			local v52 = assert
-			local flag4 = type(options) == "table"
-			local str4 = ("\"Window.Dialog.Options\". 'table' expected, got %*"):format(typeof(options))
-			v52(flag4, str4)
-			assert(#options > 0, '"Window.Dialog.Options". requires one or more options.')
-
-			local function fn25()
-				local template = TextButton.Template
-				local description = template.Description
-				local title2 = template.Title
-				local attribute = template:GetAttribute("OriginalSize")
-				local udim2 =
-					UDim2.new(attribute.X.Scale * 1.2, attribute.X.Offset, attribute.Y.Scale * 1.2, attribute.Y.Offset)
-				template.Size = udim2
-				TextButton.Parent = mainFrame
-				description.Text = content
-				title2.Text = title
-				fn9(template, "Size", attribute, 0.3):Play()
-				local v53 = tbl13.Dialog.new(description, title2)
-				v53.NEW_SIZE = udim2
-				v53.TEMPLATE = template
-				local children, v54, v55 = template.Options:GetChildren()
-				local v56 = __geniter(children, v54, v55)
-				local t104_81_d1_1 = table.pack(v56())
-				local n16, n17, n18, v57, n19
-
-				if t104_81_d1_1[1] then
-					local v58 = t104_81_d1_1[3]
-					local exitTo = nil
-
-					while true do
-						if v58:IsA("GuiObject") then
-							v58:Destroy()
-							local v59 = table.pack(v56())
-
-							if v59[1] then
-								v58 = v59[3]
-							else
-								exitTo = 1
-								break
-							end
-						else
-							local v59 = table.pack(v56())
-							if v59[1] then
-								v58 = v59[3]
-								continue
-							end
-							break
-						end
-					end
-
-					if exitTo == 1 then
-						n16 = -1
-						n17 = 1
-						n18 = #options - n16 + n16
-
-						if not (n16 <= 0) then
-							if n18 <= n17 then
-								v57 = n18
-
-								while true do
-									v53:NewOption(options[v57])
-									n18 += n16
-
-									if not (n16 <= 0) then
-										if n18 <= n17 then
-											v57 = n18
-											continue
-										end
-										break
-									end
-
-									if n18 >= n17 then
-										v57 = n18
-										continue
-									end
-									break
-								end
-							end
-
-							return v53
-						end
-
-						if n18 >= n17 then
-							v57 = n18
-
-							while true do
-								v53:NewOption(options[v57])
-								n18 += n16
-
-								if not (n16 <= 0) then
-									if n18 <= n17 then
-										v57 = n18
-										continue
-									end
-									break
-								end
-
-								if n18 >= n17 then
-									v57 = n18
-									continue
-								end
-								break
-							end
-						end
-					else
-						local n20 = -1
-						local n21 = 1
-						local n22 = #options - n20 + n20
-						local v59
-
-						if n20 <= 0 then
-							if n22 >= n21 then
-								v59 = n22
-
-								while true do
-									v53:NewOption(options[v59])
-									n22 += n20
-
-									if not (n20 <= 0) then
-										if n22 <= n21 then
-											v59 = n22
-											continue
-										end
-										break
-									end
-
-									if n22 >= n21 then
-										v59 = n22
-										continue
-									end
-									break
-								end
-							end
-						elseif n22 <= n21 then
-							v59 = n22
-
-							while true do
-								v53:NewOption(options[v59])
-								n22 += n20
-
-								if not (n20 <= 0) then
-									if n22 <= n21 then
-										v59 = n22
-										continue
-									end
-									break
-								end
-
-								if n22 >= n21 then
-									v59 = n22
-									continue
-								end
-								break
-							end
-						end
-					end
-				else
-					n16 = -1
-					n17 = 1
-					n18 = #options - n16 + n16
-
-					if n16 <= 0 then
-						if n18 >= n17 then
-							v57 = n18
-
-							while true do
-								v53:NewOption(options[v57])
-								n18 += n16
-
-								if not (n16 <= 0) then
-									if n18 <= n17 then
-										v57 = n18
-										continue
-									end
-									break
-								end
-
-								if n18 >= n17 then
-									v57 = n18
-									continue
-								end
-								break
-							end
-						end
-					elseif n18 <= n17 then
-						v57 = n18
-
-						while true do
-							v53:NewOption(options[v57])
-							n18 += n16
-
-							if not (n16 <= 0) then
-								if n18 <= n17 then
-									v57 = n18
-									continue
-								end
-								break
-							end
-
-							if n18 >= n17 then
-								v57 = n18
-								continue
-							end
-							break
-						end
-					end
-
-					return v53
-				end
-
-				return v53
-			end
-
-			v19 = fn25()
-			return v19
-		end
-
-		index2.SetNotifyDefaultIcon = function(arg, arg2)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Window.SetNotifyDefaultIcon[param 1]\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-			str = arg2
-		end
-
-		index2.Notify = function(arg, arg2)
-			local v47 = arg
-			local tbl15 = arg2
-
-			if type(tbl15) ~= "table" then
-				tbl15 = {}
-			end
-
-			local name = tbl15[1] or tbl15.Name or tbl15.Title
-			local content = tbl15[2] or tbl15.Content
-			local icon = tbl15[3] or tbl15.Icon or tbl15.Image
-			local duration = tbl15[4] or tbl15.Duration or tbl15.Countdown or tbl15.Time
-			local v48, v49, v50
-
-			if v47.NOTIFICATION_GROUP then
-				if duration ~= nil then
-					if content == nil then
-						content = v47.Content
-					end
-				else
-					duration = v47.Duration
-
-					if content == nil then
-						content = v47.Content
-					end
-				end
-
-				if name ~= nil then
-					if icon == nil then
-						icon = v47.Icon
-					end
-				else
-					name = v47.Title
-
-					if icon == nil then
-						icon = v47.Icon
-					end
-				end
-
-				v48 = name
-				v49 = content
-				v50 = icon
-			else
-				v48 = name
-				v49 = content
-				v50 = icon
-			end
-
-			local v51 = assert
-			local flag2 = type(v48) == "string"
-			local str2 = ("\"Window.Notify.Title\". 'string' expected, got %*"):format(typeof(v48))
-			v51(flag2, str2)
-			local v52 = assert
-			local flag3 = type(v49) == "string"
-			local str3 = ("\"Window.Notify.Content\". 'string' expected, got %*"):format(typeof(v48))
-			v52(flag3, str3)
-			local v53 = assert
-			local flag4 = v50 == nil or type(v50) == "string"
-			local str4 = ("\"Window.Notify.Icon\". 'nil' or 'string' expected, got %*"):format(typeof(v50))
-			v53(flag4, str4)
-
-			local n15
-
-			if duration ~= nil then
-				if type(duration) ~= "number" then
-					error(("\"Window.Notify.Time\". 'number', or 'nil' expected, got %*"):format(typeof(duration)), 2)
-					n15 = duration
-				elseif duration ~= nil then
-					n15 = duration
-				else
-					n15 = 5
-				end
-			elseif duration ~= nil then
-				n15 = duration
-			else
-				n15 = 5
-			end
-
-			local Frame2 = new2("Frame", "Notification", Frame, {
-				Size = UDim2.new(0.8500000238418579, 0, 0, 60),
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.Y,
-			})
-
-			local TextButton2 = new2("TextButton", Frame2, {
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, 0, 1, 0),
-				AutoButtonColor = false,
-				Text = "",
-				ThemeTag = { BackgroundTransparency = "BackgroundTransparency" },
-				Elements = {
-					Corner = UDim.new(0, 9),
-					Gradient = { Rotation = 45, ThemeTag = { Color = "Colors.Background" } },
-				},
-			})
-
-			local UIScale = new2("UIScale", Frame2)
-			local v54 = new2
-
-			local Frame3 = v54("Frame", "Holder", TextButton2, {
-				AutomaticSize = Enum.AutomaticSize.Y,
-				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 1, 0),
-				Elements = {
-					ListLayout = {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						VerticalAlignment = Enum.VerticalAlignment.Center,
-						Padding = UDim.new(0, 4),
-					},
-					Padding = {
-						PaddingBottom = UDim.new(0, 8),
-						PaddingTop = UDim.new(0, 8),
-						PaddingLeft = UDim.new(0, 40),
-					},
-				},
-			})
-
-			local TextLabel = new2("TextLabel", Frame3, {
-				Size = UDim2.new(1, 0, 0, 20),
-				TextTruncate = Enum.TextTruncate.AtEnd,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				TextYAlignment = Enum.TextYAlignment.Bottom,
-				BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold,
 				TextSize = 14,
-				ThemeTag = { TextColor3 = "Colors.Text.Default", Font = "Font.Bold" },
-			})
+				TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				RichText = true,
+				Text = heading,
+				TextColor3 = rgb(234, 234, 234),
+				ZIndex = 999999,
+			}, card)
 
-			local TextLabel2 = new2("TextLabel", Frame3, {
-				Size = UDim2.new(1, 0, 0, 20),
+			local closeIcon = make("ImageLabel", {
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.new(1, -8, 0, 8),
+				Size = UDim2.fromOffset(22, 22),
+				BackgroundTransparency = 1,
+				Image = "rbxassetid://3926305904",
+				ImageRectOffset = Vector2.new(284, 4),
+				ImageRectSize = Vector2.new(24, 24),
+				ImageColor3 = rgb(239, 239, 239),
+				ZIndex = 999999,
+			}, card)
+			local closeButton = make("TextButton", {
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				Text = "",
+				ZIndex = 999999,
+			}, closeIcon)
+
+			local body = make("TextLabel", {
+				Position = UDim2.fromOffset(10, 35),
+				Size = UDim2.new(1, -15, 0, 0),
+				BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold,
+				TextSize = 14,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextYAlignment = Enum.TextYAlignment.Top,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				BackgroundTransparency = 1,
+				RichText = true,
 				TextWrapped = true,
-				TextSize = 12,
-				ThemeTag = { TextColor3 = "Colors.Text.Dark", Font = "Font.Normal" },
-			})
+				AutomaticSize = Enum.AutomaticSize.Y,
+				Text = text,
+				TextColor3 = rgb(234, 234, 234),
+				ZIndex = 999999,
+			}, card)
 
-			local ImageLabel = new2("ImageLabel", TextButton2, {
-				Size = UDim2.new(0, 24, 0, 24),
-				Position = UDim2.new(0, 8, 0.5, 0),
-				AnchorPoint = Vector2.new(0, 0.5),
-				BackgroundTransparency = 1,
-				ThemeTag = { ImageColor3 = "Colors.Icons" },
-			})
-
-			local TextLabel3 = new2("TextLabel", TextButton2, {
-				Size = UDim2.new(0, 40, 0, 16),
-				Position = UDim2.new(1, -10, 0, 8),
-				AnchorPoint = Vector2.new(1, 0),
-				BackgroundTransparency = 1,
-				TextSize = 10,
-				ThemeTag = { TextColor3 = "Colors.Text.Darker", Font = "Font.Normal" },
-			})
-
-			local flag5 = false
-			local scale = fn9(UIScale, "Scale", 1.22, 0.35)
-			local scale2 = fn9(UIScale, "Scale", 1, 0.35)
-
-			local obj = setmetatable({
-				TITLE_LABEL = TextLabel,
-				DESCRIPTION_LABEL = TextLabel2,
-				VISIBLE_ELEMENT = Frame2,
-				DESTROY_ELEMENT = Frame2,
-				NOTIFICATION = TextButton2,
-				Kind = "Notification",
-				Closed = false,
-				Parent = v47,
-			}, index4)
-
-			local function close(arg3)
-				local flag6 = arg3.Closed == true
-
-				if flag6 then
+			local closed = false
+			local function close()
+				if closed or not slot.Parent then
 					return
 				end
-				arg3:Destroy()
-				arg3.Closed = true
-				local position = fn9(TextButton2, "Position", UDim2.new(3, 0, 0, 0), 0.8)
-				position:Play()
-				position.Completed:Wait()
-				Frame2:Destroy()
+				closed = true
+				tween(card, 0.25, { Position = UDim2.new(1, 0, 0, 0) })
+				task.delay(0.25, function()
+					slot:Destroy()
+				end)
 			end
 
-			obj.Close = close
-
-			local function fn25()
-				local v59 = tbl2
-				local getIconByName = tbl2.GetIconByName
-				local v60 = v50
-				local v61, v62
-
-				if v50 then
-					v50 = getIconByName(v59, v60)
-					ImageLabel.Image = v50
-
-					if fn13(v50) then
-						TextButton2.Position = UDim2.new(3, 0, 0, 0)
-
-						v62 = fn9
-					else
-						ImageLabel.Visible = false
-						Frame3.UIPadding.PaddingLeft = UDim.new(0, 15)
-						TextButton2.Position = UDim2.new(3, 0, 0, 0)
-
-						v62 = fn9
-					end
-				else
-					v50 = getIconByName(v59, str)
-					ImageLabel.Image = v50
-
-					if fn13(v50) then
-						TextButton2.Position = UDim2.new(3, 0, 0, 0)
-
-						v62 = fn9
-					else
-						ImageLabel.Visible = false
-						Frame3.UIPadding.PaddingLeft = UDim.new(0, 15)
-						TextButton2.Position = UDim2.new(3, 0, 0, 0)
-
-						v62 = fn9
-					end
-				end
-
-				v62(TextButton2, "Position", UDim2.new(0, 0, 0, 0), 0.35):Play()
-				TextLabel.Text = v48
-				TextLabel2.Text = v49
-				local mouseLeave = TextButton2.MouseLeave
-				local v63
-
-				if not (n15 > 0) then
-					v63 = obj
-				else
-					TextLabel3.Text = fn15(n15)
-					local v64
-
-					if flag5 ~= true then
-						v64 = n15
-					else
-						mouseLeave:Wait()
-						v64 = n15
-					end
-
-					while true do
-						n15 = v64 - task.wait()
-
-						if not (n15 > 0) then
-							break
-						else
-							TextLabel3.Text = fn15(n15)
-
-							if flag5 == true then
-								mouseLeave:Wait()
-							end
-
-							v64 = n15
-						end
-					end
-
-					v63 = obj
-				end
-
-				v63:Close()
-			end
-
-			local mouseButton1Down = TextButton2.MouseButton1Down
-
-			local function fn26()
-				scale:Play()
-				flag5 = true
-			end
-
-			fn2(mouseButton1Down, fn26)
-			local mouseLeave = TextButton2.MouseLeave
-
-			local function fn27()
-				scale2:Play()
-				flag5 = false
-			end
-
-			fn2(mouseLeave, fn27)
-			local defer = task.defer
-
-			defer(fn25)
-			return obj
+			tween(card, 0.25, { Position = UDim2.new(0, 0, 0, 0) })
+			closeButton.MouseEnter:Connect(function()
+				tween(closeIcon, 0.25, { ImageColor3 = rgb(255, 255, 255) })
+			end)
+			closeButton.MouseLeave:Connect(function()
+				tween(closeIcon, 0.25, { ImageColor3 = rgb(239, 239, 239) })
+			end)
+			closeButton.Activated:Connect(close)
+			task.delay(duration, close)
+			return body
 		end
 
-		index2.NewNotifyGroup = function(arg, arg2)
-			local v47 = arg2
-			local name = v47[1]
-
-			if not name then
-				name = v47.Name
-
-				name = name or v47.Title
-			end
-
-			local content = v47[2] or v47.Content
-			local icon = v47[3] or v47.Icon or v47.Image
-			local duration = v47[4]
-
-			if duration then
-				if name ~= nil then
-					if type(name) ~= "string" then
-						error(
-							("\"Window.NewNotifyGroup.Title\". 'string', or 'nil' expected, got %*"):format(
-								typeof(name)
-							),
-							2
-						)
-
-						if content ~= nil and type(content) ~= "string" then
-							error(
-								("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-									typeof(content)
-								),
-								2
-							)
-						end
-					elseif content ~= nil then
-						if type(content) ~= "string" then
-							error(
-								("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-									typeof(content)
-								),
-								2
-							)
-						end
-					end
-				elseif content ~= nil then
-					if type(content) ~= "string" then
-						error(
-							("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-								typeof(content)
-							),
-							2
-						)
-					end
+		-- widgets -----------------------------------------------------------------
+		local function createSlider(parent, info, callback)
+			local minimum = tonumber(info.Min) or 0
+			local maximum = math.max(minimum, tonumber(info.Max) or 100)
+			local suffix = info.Suffix and tostring(info.Suffix) or ""
+			local r = box(parent, 0, 0, 253, 47)
+			label(r, tostring(info.Title), 11, 4, 166, 16, 11, TEXT, true)
+			local pill = box(r, 184, 3, 61, 18, ROW_ON, 6)
+			stroke(pill, rgb(78, 72, 50))
+			local number = label(pill, "", 0, 0, 61, 18, 10, ACCENT, false, Enum.TextXAlignment.Center)
+			local bar = button(r, 11, 26, 234, 18)
+			local back = box(bar, 0, 8, 234, 3, FIELD, 2)
+			local fill = box(back, 0, 0, 0, 3, ACCENT, 2)
+			local knob = box(bar, 0, 3, 13, 13, ACCENT, 7)
+			local value
+			local function set(new, force)
+				new = math.clamp(tonumber(new) or minimum, minimum, maximum)
+				new = info.Precise and math.round(new * 10) / 10 or math.floor(new)
+				if new == value and not force then
+					return
 				end
+				value = new
+				local alpha = maximum > minimum and (new - minimum) / (maximum - minimum) or 0
+				number.Text = tostring(new) .. suffix
+				fill.Size = UDim2.fromOffset(234 * alpha, 3)
+				knob.Position = UDim2.fromOffset(221 * alpha, 3)
+				safe(callback, new)
+			end
+			connect(bar.InputBegan, function(i)
+				if pressed(i) then
+					sliding = function(px)
+						local width = bar.AbsoluteSize.X
+						if width > 0 then
+							set(minimum + (maximum - minimum) * math.clamp((px - bar.AbsolutePosition.X) / width, 0, 1))
+						end
+					end
+					sliding(i.Position.X)
+				end
+			end)
+			set(info.Default or minimum, true)
+			local slider = {
+				SetValue = set,
+				GetValue = function()
+					return value
+				end,
+			}
+			method(slider, "SetValue")
+			return r, slider
+		end
+
+		-- drawn from frames: Roblox fonts show symbol glyphs as empty squares
+		local function drawIcon(holder, kind)
+			if kind == 1 then
+				box(holder, 7, 7, 8, 8, MUTED, 2, { Rotation = 45 })
+			elseif kind == 2 then
+				for i = 0, 2 do
+					box(holder, 6, 7 + i * 3, 10, 1, MUTED)
+				end
+			elseif kind == 3 then
+				stroke(box(holder, 6, 6, 10, 10, nil, 5), MUTED)
+				box(holder, 9, 9, 4, 4, MUTED, 2)
 			else
-				duration = v47.Duration
+				for i = 0, 1 do
+					box(holder, 7 + i * 5, 7, 3, 8, MUTED, 1)
+				end
+			end
+		end
 
-				if duration then
-					if name ~= nil then
-						if type(name) ~= "string" then
-							error(
-								("\"Window.NewNotifyGroup.Title\". 'string', or 'nil' expected, got %*"):format(
-									typeof(name)
-								),
-								2
-							)
+		local function createSection(body, track, owned)
+			local Section = {}
 
-							if content ~= nil and type(content) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-										typeof(content)
-									),
-									2
-								)
-							end
-						elseif content ~= nil then
-							if type(content) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-										typeof(content)
-									),
-									2
-								)
-							end
-						end
-					elseif content ~= nil then
-						if type(content) ~= "string" then
-							error(
-								("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-									typeof(content)
-								),
-								2
-							)
-						end
+			function Section.CreateToggle(info, callback)
+				local title = tostring(info.Title or info.Name)
+				local desc = info.Desc or info.Description
+				local r = box(body, 0, 0, 253, 42, ROW_ON, 8, { AutomaticSize = Enum.AutomaticSize.Y })
+				make("UIPadding", { PaddingBottom = UDim.new(0, 7) }, r)
+				track(r, title)
+				local edge = stroke(r, rgb(86, 79, 52))
+				local icon = box(r, 9, 10, 22, 22, FIELD, 6)
+				drawIcon(icon, #toggles % 4 + 1)
+				label(r, title, 40, 7, 168, 14, 11, TEXT, true)
+				local sub = label(r, desc and tostring(desc) or "", 40, 23, 168, 12, 9, MUTED)
+				wrapped(sub)
+				sub.Name = desc and "Description" or "State"
+				local rail = box(r, 212, 11, 34, 20, FIELD, 10)
+				local knob = box(rail, 3, 3, 14, 14, TEXT, 7)
+				local state = info.Default == true
+				local function paint(animate)
+					if not desc then
+						sub.Text = state and "Running" or "Off"
 					end
-				else
-					duration = v47.Countdown
-
-					if duration then
-						if name ~= nil then
-							if type(name) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Title\". 'string', or 'nil' expected, got %*"):format(
-										typeof(name)
-									),
-									2
-								)
-
-								if content ~= nil and type(content) ~= "string" then
-									error(
-										("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-											typeof(content)
-										),
-										2
-									)
-								end
-							elseif content ~= nil then
-								if type(content) ~= "string" then
-									error(
-										("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-											typeof(content)
-										),
-										2
-									)
-								end
-							end
-						elseif content ~= nil then
-							if type(content) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-										typeof(content)
-									),
-									2
-								)
-							end
-						end
+					r.BackgroundTransparency = state and 0 or 1
+					edge.Enabled = state
+					local railColor = state and ACCENT or FIELD
+					local knobColor = state and BG or TEXT
+					local knobPosition = UDim2.fromOffset(state and 17 or 3, 3)
+					if animate and not minimized and r:FindFirstAncestorOfClass("ScreenGui") then
+						tween(rail, 0.12, { BackgroundColor3 = railColor })
+						tween(knob, 0.12, { BackgroundColor3 = knobColor, Position = knobPosition })
 					else
-						duration = v47.Time
+						rail.BackgroundColor3 = railColor
+						knob.BackgroundColor3 = knobColor
+						knob.Position = knobPosition
+					end
+				end
+				local toggle = {}
+				function toggle.GetValue()
+					return state
+				end
+				function toggle.SetStage(value)
+					if type(value) ~= "boolean" or value == state then
+						return
+					end
+					state = value
+					paint(true)
+					refreshActive()
+					safe(callback, state)
+				end
+				method(toggle, "SetStage")
+				toggle.SetValue = toggle.SetStage
+				paint(false)
+				table.insert(toggles, toggle)
+				table.insert(owned, toggle)
+				refreshActive()
+				local hit = button(r, 0, 0, 253, 42)
+				hit.Size = UDim2.fromScale(1, 1)
+				connect(hit.Activated, function()
+					toggle.SetStage(not state)
+				end)
+				safe(callback, state)
+				return toggle
+			end
 
-						if name ~= nil then
-							if type(name) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Title\". 'string', or 'nil' expected, got %*"):format(
-										typeof(name)
-									),
-									2
-								)
+			function Section.CreateButton(info, callback)
+				local title = tostring(info.Title or info.Name)
+				local r = box(body, 0, 0, 253, 36)
+				track(r, title)
+				local text = label(r, title, 11, 2, 158, 32, 11, TEXT, true)
+				text.TextWrapped = true
+				local b = button(r, 174, 5, 71, 26, ACCENT, 13, "Run", 10, BG)
+				connect(b.Activated, function()
+					b.BackgroundColor3 = TEXT
+					tween(b, 0.3, { BackgroundColor3 = ACCENT })
+					safe(callback)
+				end)
+				return {
+					Instance = r,
+					SetText = function(a, c)
+						text.Text = tostring(c == nil and a or c)
+					end,
+				}
+			end
 
-								if content ~= nil and type(content) ~= "string" then
-									error(
-										("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-											typeof(content)
-										),
-										2
-									)
-								end
-							elseif content ~= nil then
-								if type(content) ~= "string" then
-									error(
-										("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-											typeof(content)
-										),
-										2
-									)
-								end
-							end
-						elseif content ~= nil then
-							if type(content) ~= "string" then
-								error(
-									("\"Window.NewNotifyGroup.Content\". 'string', or 'nil' expected, got %*"):format(
-										typeof(content)
-									),
-									2
-								)
+			function Section.CreateLabel(info)
+				local title = tostring(info.Title or info.Name or "")
+				local r = box(body, 0, 0, 253, 0, nil, nil, { AutomaticSize = Enum.AutomaticSize.Y })
+				track(r, tostring(info.Track or title))
+				local text = label(r, title, 11, 0, 232, 20, 10, rgb(200, 200, 206))
+				wrapped(text)
+				local object = { Instance = r, Label = text }
+				function object.SetText(new)
+					new = tostring(new)
+					if text.Text ~= new then
+						text.Text = new
+					end
+				end
+				function object.SetColor(color)
+					text.TextColor3 = color
+				end
+				method(object, "SetText")
+				method(object, "SetColor")
+				function object.GetText()
+					return text.Text
+				end
+				return object
+			end
+
+			function Section.CreateParagraph(info)
+				local title = info.Title and tostring(info.Title) or nil
+				local content = tostring(info.Text or "")
+				local r = box(body, 0, 0, 253, 0, nil, nil, { AutomaticSize = Enum.AutomaticSize.Y })
+				make("UIPadding", { PaddingBottom = UDim.new(0, 4) }, r)
+				track(r, (title or "") .. " " .. content)
+				local y = 0
+				if title then
+					label(r, title, 11, 0, 232, 16, 11, TEXT, true)
+					y = 18
+				end
+				local text = label(r, content, 11, y, 232, 14, 10, rgb(200, 200, 206))
+				wrapped(text)
+				text.Name = "ParagraphBody"
+				return {
+					Instance = r,
+					Set = function(a, b)
+						local new = tostring(b == nil and a or b)
+						if text.Text ~= new then
+							text.Text = new
+						end
+					end,
+				}
+			end
+
+			function Section.CreateBox(info, callback)
+				local title = tostring(info.Title or info.Name)
+				local r = box(body, 0, 0, 253, 50)
+				track(r, title)
+				label(r, title, 11, 0, 232, 16, 11, TEXT, true)
+				local entry = input(r, 11, 20, 234, 28, 8, tostring(info.Placeholder or ""))
+				if info.Default then
+					entry.Text = tostring(info.Default)
+					safe(callback, info.Default)
+				end
+				if info.Commit then
+					connect(entry.FocusLost, function(enter)
+						safe(callback, entry.Text, enter)
+					end)
+				else
+					local function submit()
+						safe(callback, info.Number and tonumber(entry.Text) or entry.Text)
+					end
+					connect(entry:GetPropertyChangedSignal("Text"), submit)
+					connect(entry.FocusLost, submit)
+				end
+				local object = {
+					SetValue = function(value)
+						entry.Text = tostring(value)
+					end,
+					GetValue = function()
+						return entry.Text
+					end,
+				}
+				method(object, "SetValue")
+				return object
+			end
+
+			function Section.CreateSlider(info, callback)
+				local r, object = createSlider(body, info, callback)
+				track(r, tostring(info.Title))
+				return object
+			end
+
+			function Section.CreateDropdown(info, callback)
+				local title = tostring(info.Title)
+				local items = info.List or {}
+				local multi = info.Selected == true
+				local current = info.Default
+				local r = box(body, 0, 0, 253, 0, nil, nil, { AutomaticSize = Enum.AutomaticSize.Y })
+				track(r, title)
+				list(r, 4)
+				local row = box(r, 0, 0, 253, 36)
+				local name = label(row, title, 11, 2, 108, 32, 11, TEXT, true)
+				name.TextWrapped = true
+				local head = button(row, 124, 4, 121, 28, FIELD, 8, "", 10)
+				stroke(head)
+				local value = label(head, "", 9, 0, 90, 28, 10, TEXT)
+				label(head, "v", 102, 0, 12, 28, 9, MUTED, false, Enum.TextXAlignment.Center)
+				local panel = box(r, 0, 0, 253, 0, nil, nil, { Visible = false })
+				local find = input(panel, 7, 0, 239, 24, 7, "Search...")
+				local scroll = scroller(panel, 0, 28, 253, 0)
+				list(scroll, 3)
+
+				local open = false
+				local painters = {}
+				local function caption()
+					if multi then
+						local count = 0
+						for _, on in pairs(items) do
+							if on then
+								count += 1
 							end
 						end
+						value.Text = count .. " selected"
+					else
+						value.Text = current == nil and "Select" or tostring(current)
+					end
+				end
+
+				local function fill()
+					for _, child in ipairs(scroll:GetChildren()) do
+						if child:IsA("GuiObject") then
+							child:Destroy()
+						end
+					end
+					table.clear(painters)
+					local names, height = {}, 0
+					if multi then
+						for key in pairs(items) do
+							table.insert(names, key)
+						end
+						table.sort(names, function(a, b)
+							return tostring(a) < tostring(b)
+						end)
+					else
+						for _, v in ipairs(items) do
+							table.insert(names, v)
+						end
+					end
+					local query = string.lower(find.Text)
+					for _, option in ipairs(names) do
+						if query == "" or string.find(string.lower(tostring(option)), query, 1, true) then
+							local holder = box(scroll, 0, 0, 253, 24)
+							local item = button(holder, 7, 0, 239, 24, FIELD, 7, tostring(option), 10)
+							local function paint()
+								local on
+								if multi then
+									on = items[option] == true
+								else
+									on = current == option
+								end
+								item.BackgroundColor3 = on and ROW_ON or FIELD
+								item.TextColor3 = on and ACCENT or TEXT
+							end
+							paint()
+							table.insert(painters, paint)
+							item.Activated:Connect(function()
+								if multi then
+									items[option] = not items[option]
+									paint()
+									caption()
+									safe(callback, option, items[option])
+								else
+									current = option
+									caption()
+									for _, repaint in ipairs(painters) do
+										repaint()
+									end
+									safe(callback, option)
+								end
+							end)
+							height += 27
+						end
+					end
+					local shown = math.min(height, 150)
+					scroll.Size = UDim2.fromOffset(253, shown)
+					panel.Size = UDim2.fromOffset(253, shown + 30)
+				end
+
+				connect(head.Activated, function()
+					open = not open
+					panel.Visible = open
+					if open then
+						fill()
+					end
+				end)
+				connect(find:GetPropertyChangedSignal("Text"), function()
+					if open then
+						fill()
+					end
+				end)
+				caption()
+
+				local object = {}
+				function object.GetNewList(new)
+					items = new or {}
+					caption()
+					if open then
+						fill()
+					end
+				end
+				function object.GetValue()
+					return multi and items or current
+				end
+				function object.SetValue(v)
+					current = v
+					caption()
+					if open then
+						fill()
+					end
+					safe(callback, v)
+				end
+				method(object, "GetNewList")
+				method(object, "SetValue")
+
+				if not multi then
+					safe(callback, current)
+				end
+				return object
+			end
+
+			return Section
+		end
+
+		-- main window -------------------------------------------------------------
+		local function measure(text, size, font)
+			local ok, bounds = pcall(function()
+				return TextService:GetTextSize(text, size, font, Vector2.new(400, 40))
+			end)
+			return ok and bounds.X or #text * size * 0.55
+		end
+
+		function Library.CreateMain(info)
+			brand = tostring(info.Title or "Hub")
+			gui = make("ScreenGui", { Name = "HubUI", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 50, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, host)
+			window = box(gui, 0, 0, 723, 463, BG, 10, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Active = true })
+			stroke(window)
+			savedPosition = window.Position
+			scale = make("UIScale", { Scale = 1 }, window)
+
+			local function fit()
+				local camera = workspace.CurrentCamera
+				local view = camera and camera.ViewportSize
+				if view and view.X > 30 and view.Y > 30 then
+					base = math.min(1.2, (view.X - 40) / 723, (view.Y - 30) / 463)
+					if not minimized then
+						scale.Scale = base
 					end
 				end
 			end
+			fit()
+			if workspace.CurrentCamera then
+				connect(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"), fit)
+			end
 
-			if icon ~= nil then
-				if type(icon) ~= "string" then
-					error(
-						("\"Window.NewNotifyGroup.Icon\". 'string', or 'nil' expected, got %*"):format(typeof(icon)),
-						2
-					)
-
-					if duration ~= nil and type(duration) ~= "number" then
-						error(
-							("\"Window.NewNotifyGroup.Time\". 'number', or 'nil' expected, got %*"):format(
-								typeof(duration)
-							),
-							2
-						)
-					end
-				elseif duration ~= nil then
-					if type(duration) ~= "number" then
-						error(
-							("\"Window.NewNotifyGroup.Time\". 'number', or 'nil' expected, got %*"):format(
-								typeof(duration)
-							),
-							2
-						)
-					end
+			local initials = ""
+			for word in brand:gmatch("%S+") do
+				if #initials < 2 then
+					initials ..= word:sub(1, 1):upper()
 				end
-			elseif duration ~= nil then
-				if type(duration) ~= "number" then
-					error(
-						("\"Window.NewNotifyGroup.Time\". 'number', or 'nil' expected, got %*"):format(typeof(duration)),
-						2
-					)
+			end
+			if initials == "" then
+				initials = "H"
+			end
+
+			local header = box(window, 0, 0, 723, 44, nil, nil, { Active = true })
+			local badge = box(header, 11, 9, 26, 26, FIELD, 7)
+			label(badge, initials, 0, 0, 26, 26, 10, TEXT, true, Enum.TextXAlignment.Center)
+			local titleWidth = math.min(measure(brand, 13, Enum.Font.GothamBold) + 6, 190)
+			label(header, brand, 45, 11, titleWidth, 22, 13, TEXT, true)
+			local cursor = 45 + titleWidth + 6
+			if info.Version then
+				local version = box(header, cursor, 12, 38, 20, ROW_ON, 10)
+				stroke(version, rgb(86, 79, 52))
+				label(version, tostring(info.Version), 0, 0, 38, 20, 10, ACCENT, false, Enum.TextXAlignment.Center)
+				cursor += 46
+			end
+			if info.Subtitle and tostring(info.Subtitle) ~= "" then
+				box(header, cursor, 14, 1, 16, LINE)
+				label(header, tostring(info.Subtitle), cursor + 10, 12, 190, 20, 10, MUTED)
+			end
+			local pill = box(header, 548, 10, 83, 24, CARD, 12)
+			stroke(pill)
+			box(pill, 10, 9, 6, 6, rgb(52, 211, 153), 3)
+			activeText = label(pill, "Active: 0", 21, 0, 60, 24, 10, TEXT)
+			local statsText = label(header, "FPS  Ping", 638, 12, 46, 20, 9, MUTED)
+			local minimize = button(header, 688, 9, 26, 26, CARD, 13, "-", 14)
+			stroke(minimize)
+			box(window, 0, 44, 723, 1, LINE)
+
+			box(window, 0, 45, 164, 418, SIDE, 10)
+			box(window, 164, 45, 1, 418, LINE)
+			local search = input(window, 9, 56, 146, 28, 14, "Quick search...")
+			label(window, "Navigation", 15, 96, 120, 14, 9, MUTED)
+			local nav = scroller(window, 9, 114, 146, 302)
+			list(nav, 4)
+			label(window, "Toggle overlay", 12, 431, 90, 18, 9, MUTED)
+			local keys = box(window, 103, 427, 52, 26, CARD, 8)
+			stroke(keys)
+			label(keys, "Ctrl", 0, 0, 52, 26, 10, TEXT, false, Enum.TextXAlignment.Center)
+
+			local content = box(window, 165, 45, 558, 418)
+			local pageTitle = label(content, "", 14, 11, 400, 18, 13, TEXT, true)
+			local pageSub = label(content, "", 14, 30, 400, 14, 10, MUTED)
+			local pauseButton = button(content, 453, 14, 92, 28, CARD, 9, "Pause all", 10)
+			stroke(pauseButton)
+			label(content, "2-column grid", 455, 62, 89, 18, 9, MUTED, false, Enum.TextXAlignment.Right)
+			box(content, 14, 88, 530, 1, LINE)
+
+			local pages, current = {}, nil
+
+			local function applyFilter()
+				if not current then
+					return
+				end
+				local query = string.lower(search.Text)
+				for _, section in ipairs(current.sections) do
+					local any = false
+					for _, item in ipairs(section.rows) do
+						local show = query == "" or string.find(item.title, query, 1, true) ~= nil or string.find(section.lower, query, 1, true) ~= nil
+						item.row.Visible = show
+						any = any or show
+					end
+					section.card.Visible = any and (query ~= "" or current.filter == nil or current.filter == section)
 				end
 			end
 
+			local function paintChips(page)
+				for _, chip in ipairs(page.chipList) do
+					local on = chip.section == page.filter
+					chip.button.BackgroundColor3 = on and FIELD or BG
+					chip.button.TextColor3 = on and TEXT or MUTED
+				end
+			end
+
+			local function showPage(page, on)
+				page.frame.Visible = on
+				page.chips.Visible = on
+				page.nav.BackgroundTransparency = on and 0 or 1
+				page.navText.TextColor3 = on and TEXT or MUTED
+			end
+
+			local function selectPage(page)
+				if current and current ~= page then
+					showPage(current, false)
+				end
+				current = page
+				pageTitle.Text = page.name
+				pageSub.Text = #page.sections .. " groups split by section sub-tabs"
+				showPage(page, true)
+				applyFilter()
+			end
+
+			local function addChip(page, text, section)
+				local width = math.clamp(#text * 7 + 22, 44, 150)
+				local chip = button(page.chips, 0, 0, width, 22, BG, 11, text, 10, MUTED)
+				stroke(chip)
+				chip.LayoutOrder = #page.chipList
+				table.insert(page.chipList, { button = chip, section = section })
+				connect(chip.Activated, function()
+					page.filter = section
+					paintChips(page)
+					page.frame.CanvasPosition = Vector2.new(0, 0)
+					applyFilter()
+				end)
+				paintChips(page)
+			end
+
+			island = button(gui, 0, 0, 40, 34, rgb(0, 0, 0), 17)
+			island.AnchorPoint = Vector2.new(0.5, 0)
+			island.Position = UDim2.new(0.5, 0, 0, 8)
+			island.ClipsDescendants = true
+			island.Visible = false
+			stroke(island, rgb(60, 56, 42))
+			local logo = box(island, 6, 6, 22, 22, ROW_ON, 11)
+			label(logo, initials, 0, 0, 22, 22, 8, ACCENT, true, Enum.TextXAlignment.Center)
+			label(island, brand, 34, 0, 72, 34, 11, TEXT, true)
+			box(island, 112, 14, 6, 6, rgb(52, 211, 153), 3)
+			islandText = label(island, "Active: 0", 123, 0, 62, 34, 9, MUTED)
+
+			connect(minimize.Activated, function()
+				setVisible(false)
+			end)
+			connect(island.Activated, function()
+				setVisible(true)
+			end)
+
+			local paused
+			connect(pauseButton.Activated, function()
+				if paused then
+					for _, toggle in ipairs(paused) do
+						toggle.SetStage(true)
+					end
+					paused = nil
+					pauseButton.Text = "Pause all"
+				else
+					paused = {}
+					for _, toggle in ipairs(toggles) do
+						if toggle.GetValue() then
+							table.insert(paused, toggle)
+							toggle.SetStage(false)
+						end
+					end
+					pauseButton.Text = "Resume all"
+				end
+			end)
+
+			connect(search:GetPropertyChangedSignal("Text"), applyFilter)
+
+			connect(UIS.InputBegan, function(i)
+				local key = i.KeyCode
+				if (key == Enum.KeyCode.LeftControl or key == Enum.KeyCode.RightControl or key == Enum.KeyCode.RightShift) and not UIS:GetFocusedTextBox() then
+					Library.ToggleUI()
+				end
+			end)
+			connect(header.InputBegan, function(i)
+				if pressed(i) then
+					dragInput, dragStart, startPosition = i, i.Position, window.Position
+				end
+			end)
+			connect(UIS.InputChanged, function(i)
+				if i.UserInputType ~= Enum.UserInputType.MouseMovement and i.UserInputType ~= Enum.UserInputType.Touch then
+					return
+				end
+				if sliding then
+					sliding(i.Position.X)
+				elseif dragInput then
+					local delta = i.Position - dragStart
+					window.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
+				end
+			end)
+			connect(UIS.InputEnded, function(i)
+				if pressed(i) then
+					sliding, dragInput = nil, nil
+				end
+			end)
+
+			local frames, elapsed = 0, 0
+			connect(RunService.RenderStepped, function(dt)
+				frames += 1
+				elapsed += dt
+				if elapsed >= 1 then
+					local ok, ping = pcall(function()
+						return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+					end)
+					statsText.Text = math.floor(frames / elapsed + 0.5) .. " | " .. (ok and tostring(math.floor(ping)) or "?")
+					frames, elapsed = 0, 0
+				end
+			end)
+
+			local Window = { Gui = gui }
+
+			function Window.CreatePage(pageInfo)
+				local page = { name = tostring(pageInfo.Page_Name), sections = {}, chipList = {}, toggles = {} }
+				page.nav = button(nav, 0, 0, 146, 28, FIELD, 9)
+				page.nav.BackgroundTransparency = 1
+				page.nav.LayoutOrder = #pages
+				box(page.nav, 12, 11, 6, 6, MUTED, 3)
+				page.navText = label(page.nav, page.name, 28, 0, 92, 28, 11, MUTED, true)
+				local count = box(page.nav, 123, 6, 17, 16, CARD, 8)
+				local countText = label(count, "0", 0, 0, 17, 16, 8, MUTED, true, Enum.TextXAlignment.Center)
+				table.insert(refreshers, function()
+					local on = 0
+					for _, toggle in ipairs(page.toggles) do
+						if toggle.GetValue() then
+							on += 1
+						end
+					end
+					countText.Text = tostring(on > 0 and on or #page.sections)
+					countText.TextColor3 = on > 0 and ACCENT or MUTED
+					count.BackgroundColor3 = on > 0 and ROW_ON or CARD
+				end)
+				page.chips = scroller(content, 14, 60, 432, 22, true)
+				page.chips.Visible = false
+				list(page.chips, 5, true)
+				addChip(page, "All", nil)
+				page.frame = scroller(content, 0, 96, 558, 316)
+				page.frame.Visible = false
+				local columns = {}
+				for i = 1, 2 do
+					columns[i] = box(page.frame, i == 1 and 14 or 283, 1, 261, 0, nil, nil, { AutomaticSize = Enum.AutomaticSize.Y })
+					list(columns[i], 8)
+				end
+				table.insert(pages, page)
+				connect(page.nav.Activated, function()
+					selectPage(page)
+				end)
+				if #pages == 1 then
+					selectPage(page)
+				end
+
+				local weight = { 0, 0 }
+				local Page = {}
+
+				function Page.CreateSection(name)
+					name = tostring(name)
+					local side = weight[1] <= weight[2] and 1 or 2
+					weight[side] += 1
+					local card = box(columns[side], 0, 0, 261, 0, CARD, 9, { AutomaticSize = Enum.AutomaticSize.Y })
+					stroke(card)
+					card.LayoutOrder = weight[side]
+					list(card, 0)
+					local head = button(card, 0, 0, 261, 30)
+					head.LayoutOrder = 1
+					label(head, name, 11, 0, 180, 30, 11, TEXT, true)
+					local amount = label(head, "0 items  v", 180, 0, 70, 30, 9, MUTED, false, Enum.TextXAlignment.Right)
+					local line = box(card, 0, 0, 261, 1, LINE)
+					line.LayoutOrder = 2
+					local body = box(card, 0, 0, 261, 0, nil, nil, { AutomaticSize = Enum.AutomaticSize.Y })
+					body.LayoutOrder = 3
+					list(body, 6)
+					make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 7), PaddingLeft = UDim.new(0, 4) }, body)
+					connect(head.Activated, function()
+						body.Visible = not body.Visible
+					end)
+
+					local section = { card = card, rows = {}, lower = string.lower(name), serial = 0 }
+					table.insert(page.sections, section)
+					addChip(page, name, section)
+					if current == page then
+						pageSub.Text = #page.sections .. " groups split by section sub-tabs"
+					end
+					refreshActive()
+
+					local function recount()
+						amount.Text = #section.rows .. (#section.rows == 1 and " item  v" or " items  v")
+					end
+					return createSection(body, function(row, title)
+						section.serial += 1
+						row.LayoutOrder = section.serial
+						weight[side] += 1
+						local entry = { row = row, title = string.lower(title) }
+						table.insert(section.rows, entry)
+						recount()
+						row.Destroying:Connect(function()
+							local at = table.find(section.rows, entry)
+							if at then
+								table.remove(section.rows, at)
+								recount()
+							end
+						end)
+					end, page.toggles)
+				end
+
+				return Page
+			end
+
+			return Window
+		end
+
+		local function destroyAll()
+			generation += 1
+			for _, connection in ipairs(connections) do
+				connection:Disconnect()
+			end
+			table.clear(connections)
+			if gui then
+				gui:Destroy()
+				gui = nil
+			end
+			if noteGui then
+				noteGui:Destroy()
+				noteGui, noteHolder = nil, nil
+			end
+		end
+
+		local function claim(name)
+			local previous = getgenv()[name]
+			if previous then
+				pcall(previous)
+			end
+			getgenv()[name] = destroyAll
+		end
+
+		-- remembers control values between script runs (used by the hop menu)
+		local function makePersist(folder)
+			local path = folder .. "/HubFlags.json"
+			local data = {}
+			if type(isfile) == "function" and type(readfile) == "function" then
+				local ok, decoded = pcall(function()
+					if isfile(path) then
+						return HttpService:JSONDecode(readfile(path))
+					end
+				end)
+				if ok and type(decoded) == "table" then
+					data = decoded
+				end
+			end
+			local pending = false
+			local function flush()
+				pending = false
+				if type(writefile) == "function" then
+					pcall(writefile, path, HttpService:JSONEncode(data))
+				end
+			end
 			return {
-				NOTIFICATION_GROUP = true,
-				Notify = index2.Notify,
-				Duration = duration,
-				Content = content,
-				Title = name,
-				Icon = icon,
-			}
-		end
-
-		index2.GetTabByTitle = function(arg, arg2)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ("\"Window.GetTabByTitle[param 1]\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-			local n11 = 1
-			local n12 = #tbl8 + 0
-			local n13 = 1 - n11
-
-			while true do
-				n13 += n11
-
-				if not (n13 <= n12) then
-					break
-				end
-
-				local v48 = n13
-				if tbl8[v48].Title ~= arg2 then
-					continue
-				end
-				return tbl8[v48]
-			end
-		end
-
-		index2.NewNotificationGroup = index2.NewNotifyGroup
-		index2.SetDefaultNotifyIcon = SetNotifyDefaultIcon
-		index2.GetTabByName = index2.GetTabByTitle
-		index2.Notificafion = index2.Notify
-		tbl7.Window = index2
-
-		local function fn25(arg, arg2)
-			local offset = arg2.Size.Y.Offset
-			local udim2 = UDim2.new(0, arg.TabSize or tbl2.Default.TabSize, 1, -offset)
-			local udim22 = UDim2.new(1, -udim2.X.Offset, 1, -offset)
-			local v47 = new2
-
-			local tbl15 = {
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				ScrollingDirection = Enum.ScrollingDirection.Y,
-				Position = UDim2.new(0, 0, 1, 0),
-				AnchorPoint = Vector2.new(0, 1),
-				ScrollBarThickness = 2.2,
-				BackgroundTransparency = 1,
-				ScrollBarImageTransparency = 0.2,
-				CanvasSize = UDim2.new(),
-			}
-
-			tbl15.BorderSizePixel = 0
-			tbl15.Size = udim2
-			tbl15.ThemeTag = { ScrollBarImageColor3 = "Colors.ScrollBar" }
-
-			tbl15.Elements = {
-				Padding = {
-					PaddingLeft = UDim.new(0, 10),
-					PaddingRight = UDim.new(0, 10),
-					PaddingTop = UDim.new(0, 10),
-					PaddingBottom = UDim.new(0, 10),
-				},
-				ListLayout = { Padding = UDim.new(0, 5) },
-			}
-
-			return v47("ScrollingFrame", "TabsScroll", tbl15),
-				(new2("Frame", "Containers", {
-					Size = udim22,
-					AnchorPoint = Vector2.new(1, 1),
-					Position = UDim2.new(1, 0, 1, 0),
-					BackgroundTransparency = 1,
-					ClipsDescendants = true,
-				}))
-		end
-
-		tbl2.GetIconByName = function(arg, arg2)
-			if arg2 ~= nil then
-				local v47 = assert
-				local str2 = ("\"Library.GetIconByName\". 'string' expected, got %*"):format(typeof(arg2))
-				v47(arg2, str2)
-				if fn13(arg2) then
-					return arg2
-				end
-
-				if #arg2 == 0 then
-					return arg2
-				end
-
-				local v48 = fn11(arg2)
-				if arg.Icons[v48] then
-					return "rbxassetid://" .. arg.Icons[v48]
-				end
-				for v51, v52 in arg.Icons, nil, nil do
-					if v51:find(v48, 1, true) then
-						return "rbxassetid://" .. v52
+				data = data,
+				set = function(flag, value)
+					if data[flag] == value then
+						return
 					end
+					data[flag] = value
+					if not pending then
+						pending = true
+						task.delay(0.5, flush)
+					end
+				end,
+			}
+		end
+
+		-- compatibility layer: CreateWindow / AddTab / Toggle / Slider / ... ----------
+		local muted = 0
+
+		local function quiet(fn, ...)
+			muted += 1
+			local ok, err = pcall(fn, ...)
+			muted -= 1
+			if not ok then
+				warn("[UI] " .. tostring(err))
+			end
+		end
+
+		local function norm(o)
+			if type(o) == "string" then
+				return { Name = o }
+			end
+			return o or {}
+		end
+
+		local function nameOf(o)
+			return tostring(o.Name or o.Title or o.Text or "")
+		end
+
+		local function descOf(o)
+			local d = o.Desc or o.Description
+			if d == nil or d == "" then
+				return nil
+			end
+			return tostring(d)
+		end
+
+		local function setFlag(flag, value)
+			if flag then
+				Compat.Flags[flag] = value
+			end
+		end
+
+		local function register(flag, control)
+			if flag then
+				Compat.Controls[flag] = control
+			end
+			return control
+		end
+
+		local function newTab(Page, tabName, persist)
+			local Tab = { Name = tabName }
+			local current
+
+			local function flagSet(flag, value)
+				setFlag(flag, value)
+				if persist and flag then
+					persist.set(flag, value)
 				end
-
-				return
-			end
-		end
-
-		tbl2.IsValidTheme = function(arg, arg2)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ('"Library.IsValidTheme". string extected, got %*'):format(typeof(arg2))
-			v47(flag2, str2)
-			return arg.Themes[arg2] ~= nil
-		end
-
-		local function getThemes(arg)
-			local tbl15 = {}
-
-			for k in arg.Themes do
-				table.insert(tbl15, k)
 			end
 
-			return tbl15
-		end
-
-		tbl2.GetThemes = getThemes
-
-		tbl2.GetTheme = function(arg, arg2)
-			local v47 = assert
-			local flag2 = arg2 == nil or type(arg2) == "string"
-			local str2 = ("\"Library.GetTheme\". 'string' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-
-			if arg2 == nil then
-				return arg.CurrentTheme
+			local function resolve(o)
+				o = norm(o)
+				if persist and o.Flag and persist.data[o.Flag] ~= nil then
+					o = table.clone(o)
+					o.Default = persist.data[o.Flag]
+				end
+				return o
 			end
 
-			local v48 = arg.Themes[arg2]
-			local v49 = assert
-			local str3 = ('"Library.GetTheme". theme not found: %*'):format(arg2)
-			v49(v48 ~= nil, str3)
-			return v48
-		end
-
-		tbl2.SetTheme = function(arg, arg2)
-			local v47 = assert
-			local flag2 = type(arg2) == "string"
-			local str2 = ('"Library.SetTheme". string extected, got %*'):format(typeof(arg2))
-			v47(flag2, str2)
-			local v48 = arg.Themes[arg2]
-			local v49 = assert
-			local str3 = ('"Library.SetTheme". theme not found: %*'):format(arg2)
-			v49(v48, str3)
-			arg.CurrentTheme = v48
-			arg.WindowSettings.SelectedTheme = v48.Name
-			v12:update()
-		end
-
-		tbl2.SetUIScale = function(arg, arg2)
-			local minScale = tbl3.MIN_SCALE
-			local maxScale = tbl3.MAX_SCALE
-			local v47 = assert
-			local flag2 = type(arg2) == "number"
-			local str2 = ("\"Library.SetUIScale\". 'number' expected, got %*"):format(typeof(arg2))
-			v47(flag2, str2)
-			local v48 = assert
-			local flag3 = arg2 >= minScale and arg2 <= maxScale
-			local str3 = ('"Library.SetUIScale". Min Scale: %*, Max Scale: %*'):format(minScale, maxScale)
-			v48(flag3, str3)
-			redzLibraryV5.Scale.Scale = fn14(arg2)
-		end
-
-		tbl2.GetMaxScale = function()
-			return tbl3.MAX_SCALE
-		end
-
-		tbl2.GetMinScale = function()
-			return tbl3.MIN_SCALE
-		end
-
-		tbl2.GetCurrentTheme = function(arg)
-			if arg.LOADED_UI_LIBRARY then
-				return arg.CurrentTheme
-			end
-			return error("failed to get current theme: UI is not loaded", 2)
-		end
-
-		tbl2.Destroy = function(arg)
-			for _, v49 in arg.Connections, nil, nil do
-				v49:Disconnect()
+			local function sec()
+				if not current then
+					current = Page.CreateSection(tabName)
+				end
+				return current
 			end
 
-			if redzLibraryV5 then
-				local screenguiUid = arg.SCREENGUI_UID
-				if redzLibraryV5:GetAttribute("UID") == screenguiUid then
-					pcall(redzLibraryV5.Destroy, redzLibraryV5)
+			-- description rows sit under controls that have no room for one inline
+			local function describe(o, title)
+				local d = descOf(o)
+				if not d then
 					return
 				end
+				local row = sec().CreateLabel({ Title = d, Track = title })
+				row.SetColor(MUTED)
+				row.Label.Name = "Description"
 			end
+
+			function Tab:Section(name)
+				if type(name) == "table" then
+					name = name.Name or name.Title or name.Text
+				end
+				current = Page.CreateSection(name or tabName)
+				return Tab
+			end
+
+			function Tab:AddParagraph(o)
+				o = norm(o)
+				local para = sec().CreateParagraph({ Title = o.Title or o.Name, Text = o.Text or o.Content or "" })
+				return para
+			end
+
+			function Tab:Label(o)
+				o = norm(o)
+				local obj = sec().CreateLabel({ Title = o.Text or o.Name or o.Title or "" })
+				return {
+					Instance = obj.Instance,
+					Set = function(a, b)
+						obj.SetText(b == nil and a or b)
+					end,
+				}
+			end
+
+			function Tab:Button(o)
+				o = norm(o)
+				local callback = o.Callback
+				local title = nameOf(o)
+				local obj = sec().CreateButton({ Title = title }, function()
+					if callback then
+						task.spawn(callback)
+					end
+				end)
+				describe(o, title)
+				return {
+					Instance = obj.Instance,
+					SetText = function(a, b)
+						obj.SetText(b == nil and a or b)
+					end,
+				}
+			end
+
+			function Tab:Toggle(o)
+				o = resolve(o)
+				local flag, callback = o.Flag, o.Callback
+				local value = o.Default == true
+				local control = {}
+				local toggle
+				muted += 1
+				toggle = sec().CreateToggle({ Title = nameOf(o), Desc = descOf(o), Default = value }, function(v)
+					value = v
+					flagSet(flag, v)
+					if muted == 0 and callback then
+						task.spawn(callback, v)
+					end
+				end)
+				muted -= 1
+				flagSet(flag, value)
+				if persist and callback then
+					task.spawn(callback, value)
+				end
+				control.Set = function(_, v, silent)
+					v = v == true
+					if silent then
+						quiet(toggle.SetStage, v)
+					else
+						toggle.SetStage(v)
+					end
+					value = v
+					flagSet(flag, v)
+				end
+				control.Get = function()
+					return value
+				end
+				return register(flag, control)
+			end
+
+			function Tab:Slider(o)
+				o = resolve(o)
+				local flag, callback = o.Flag, o.Callback
+				local minimum = tonumber(o.Min) or 0
+				local maximum = tonumber(o.Max) or 100
+				local value = math.clamp(tonumber(o.Default) or minimum, minimum, maximum)
+				local precise = (tonumber(o.Increment) or 1) < 1 or (tonumber(o.Rounding) or 0) > 0
+				local title = nameOf(o)
+				local control = {}
+				local slider
+				muted += 1
+				slider = sec().CreateSlider({
+					Title = title,
+					Min = minimum,
+					Max = maximum,
+					Default = value,
+					Precise = precise,
+					Suffix = o.Suffix,
+				}, function(v)
+					value = v
+					flagSet(flag, v)
+					if muted == 0 and callback then
+						task.spawn(callback, v)
+					end
+				end)
+				muted -= 1
+				value = slider.GetValue()
+				flagSet(flag, value)
+				describe(o, title)
+				control.Set = function(_, v, silent)
+					if silent then
+						quiet(slider.SetValue, v)
+					else
+						slider.SetValue(v)
+					end
+					value = slider.GetValue()
+					flagSet(flag, value)
+				end
+				control.Get = function()
+					return value
+				end
+				return register(flag, control)
+			end
+
+			function Tab:Dropdown(o)
+				o = resolve(o)
+				local flag, callback = o.Flag, o.Callback
+				local title = nameOf(o)
+				local options = o.Options or {}
+				local control = {}
+
+				if o.MultiSelect then
+					local order, map = {}, {}
+					local function load(newOptions, selected)
+						order, map = {}, {}
+						for _, option in ipairs(newOptions) do
+							table.insert(order, option)
+							map[option] = selected ~= nil and table.find(selected, option) ~= nil
+						end
+					end
+					local function selected()
+						local out = {}
+						for _, option in ipairs(order) do
+							if map[option] then
+								table.insert(out, option)
+							end
+						end
+						return out
+					end
+					load(options, type(o.Default) == "table" and o.Default or nil)
+					local dropdown
+					muted += 1
+					dropdown = sec().CreateDropdown({ Title = title, List = map, Selected = true }, function()
+						local now = selected()
+						flagSet(flag, now)
+						if muted == 0 and callback then
+							task.spawn(callback, now)
+						end
+					end)
+					muted -= 1
+					flagSet(flag, selected())
+					describe(o, title)
+					if persist and callback then
+						task.spawn(callback, selected())
+					end
+					control.Set = function(_, value, silent)
+						load(order, type(value) == "table" and value or {})
+						dropdown.GetNewList(map)
+						local now = selected()
+						flagSet(flag, now)
+						if not silent and callback then
+							task.spawn(callback, now)
+						end
+					end
+					control.Get = selected
+					control.Refresh = function(_, newOptions)
+						load(newOptions or {}, selected())
+						dropdown.GetNewList(map)
+						flagSet(flag, selected())
+					end
+				else
+					local value = o.Default
+					local dropdown
+					muted += 1
+					dropdown = sec().CreateDropdown({ Title = title, List = options, Default = value }, function(v)
+						value = v
+						flagSet(flag, v)
+						if muted == 0 and callback then
+							task.spawn(callback, v)
+						end
+					end)
+					muted -= 1
+					flagSet(flag, value)
+					describe(o, title)
+					if persist and callback and value ~= nil then
+						task.spawn(callback, value)
+					end
+					control.Set = function(_, v, silent)
+						if silent then
+							quiet(dropdown.SetValue, v)
+						else
+							dropdown.SetValue(v)
+						end
+						value = v
+						flagSet(flag, v)
+					end
+					control.Get = function()
+						return value
+					end
+					control.Refresh = function(_, newOptions)
+						dropdown.GetNewList(newOptions or {})
+					end
+				end
+				return register(flag, control)
+			end
+
+			function Tab:Textbox(o)
+				o = resolve(o)
+				local flag, callback = o.Flag, o.Callback
+				local title = nameOf(o)
+				local text = o.Default ~= nil and tostring(o.Default) or ""
+				local control = {}
+				local entry
+				muted += 1
+				entry = sec().CreateBox({
+					Title = title,
+					Placeholder = o.Placeholder or "type here",
+					Default = text ~= "" and text or nil,
+					Commit = true,
+				}, function(t, enter)
+					text = t
+					flagSet(flag, t)
+					if muted == 0 and callback then
+						task.spawn(callback, t, enter == true)
+					end
+				end)
+				muted -= 1
+				flagSet(flag, text)
+				describe(o, title)
+				control.Set = function(_, v, silent)
+					text = tostring(v)
+					entry.SetValue(text)
+					flagSet(flag, text)
+					if not silent and callback then
+						task.spawn(callback, text, false)
+					end
+				end
+				control.Get = function()
+					return text
+				end
+				return register(flag, control)
+			end
+
+			-- not used by the hub; kept so a missing control type never errors
+			function Tab:Keybind(o)
+				o = norm(o)
+				local key = o.Default
+				sec().CreateLabel({ Title = nameOf(o) .. ": " .. tostring(key and key.Name or "None") })
+				local control = {
+					Set = function(_, v)
+						key = v
+						flagSet(o.Flag, v)
+					end,
+					Get = function()
+						return key
+					end,
+				}
+				return register(o.Flag, control)
+			end
+
+			function Tab:ColorPicker(o)
+				o = norm(o)
+				local color = o.Default or Color3.new(1, 1, 1)
+				local control = {
+					Set = function(_, v)
+						color = v
+						flagSet(o.Flag, v)
+					end,
+					Get = function()
+						return color
+					end,
+				}
+				return register(o.Flag, control)
+			end
+
+			return Tab
 		end
 
-		tbl2.MakeWindow = function(arg, arg2)
-			local n11 = 977309971
-			local n12 = 3791249760
-			local v47 = arg
-			local v48 = arg2
-			local n13 = 139488003
-			if v47.LOADED_UI_LIBRARY then
-				return error("you can create only 1 Window", 2)
-			end
-			local screenguiUid = math.random()
-			redzLibraryV5:SetAttribute("UID", screenguiUid)
-			v47.SCREENGUI_UID = screenguiUid
-			redzLibraryV5:ClearAllChildren()
-			local v49 = new2
-			local UIScale = v49("UIScale", "Scale", redzLibraryV5, { Scale = fn14(1) })
-			local tbl15 = {}
-			local v50 = bit32.bor(n11, n13)
-			local v51 = v48[1]
-			tbl15.Title = v51 or v48.Name or v48.Title
-			tbl15.SubTitle = v48[2] or v48.SubName or v48.SubTitle
-			tbl15.ScriptFolder = v48[3] or v48.ScriptFolder or v48.FolderName
-			local v52 = assert
-			local v53 = type
-			local title = tbl15.Title
-			local v54 = bit32.bxor(n13, v50)
-			local v55 = v53(title)
-			local str2 = ("\"Window.Title\". 'string' expected, got %*"):format(typeof(tbl15.Title))
-			v52(v55 == "string", str2)
-			local v56 = assert
-			local flag2 = type(tbl15.SubTitle) == "string"
-			local str3 = ("\"Window.SubTitle\". 'string' expected, got %*"):format(typeof(tbl15.SubTitle))
-			v56(flag2, str3)
+		function Compat:CreateWindow(o)
+			o = o or {}
+			claim("HubUIDestroy")
+			local main = Library.CreateMain({ Title = o.Name or "Hub", Subtitle = o.Subtitle, Version = o.Version })
+			local Window = { Gui = main.Gui }
 
-			if tbl15.ScriptFolder ~= nil and type(tbl15.ScriptFolder) ~= "string" then
-				return error(
-					("\"Window.ScriptFolder\". 'string', or nil expected, got %*"):format(typeof(tbl15.ScriptFolder)),
-					2
-				)
+			function Window:AddTab(t)
+				t = norm(t)
+				return newTab(main.CreatePage({ Page_Name = nameOf(t) }), nameOf(t))
 			end
 
-			if tbl15.ScriptFolder ~= nil and string.find(tbl15.ScriptFolder, "/") then
-				return error('"Window.ScriptFolder" is not valid, unexpected char "/"', 2)
+			function Window:AddSettingsTab(t)
+				t = norm(t)
+				local tab = Window:AddTab({ Name = t.Name or "Settings" })
+				tab:Section("Interface")
+				tab:Label({ Text = "Toggle UI: Ctrl" })
+				tab:Button({
+					Name = "Destroy UI",
+					Callback = destroyAll,
+				})
+				return tab
 			end
 
-			local n14 = 483785341
-
-			local function fn26(arg3)
-				local scriptFolder = tbl15.ScriptFolder
-				local flag3 = false
-
-				local function fn27()
-					local v57 = scriptFolder
-
-					local v58 = scriptFolder
-
-					if not v57 then
-						return v58
-					end
-
-					local jsonDecode = httpService.JSONDecode
-					local str4 = ("%*/LibrarySettings.json"):format(scriptFolder)
-					return (jsonDecode(httpService, v5(str4)))
-				end
-
-				local ok, result = pcall(fn27)
-				local tbl16
-
-				if type(result) ~= "table" then
-					tbl16 = {}
-				else
-					tbl16 = result
-				end
-
-				local function fn28()
-					flag3 = false
-
-					return pcall(function()
-						local jsonEncode = httpService.JSONEncode
-						return fn6(("%*/LibrarySettings.json"):format(scriptFolder), jsonEncode(httpService, tbl16))
-					end)
-				end
-
-				local function fn29(arg4, arg5, arg6)
-					rawset(tbl16, arg5, arg6)
-
-					if scriptFolder and not flag3 then
-						flag3 = true
-						task.delay(0.5, fn28)
-						return
-					end
-				end
-
-				local v57 = setmetatable
-
-				local v59 = table.pack(v57({}, { __newindex = fn29, __index = tbl16 }))
-				n14 = bit32.bxor(arg3, 422427894)
-				return 16468190, table.unpack(v59, 1, v59.n)
+			function Window.Notify(a, b)
+				local info = (a == Window) and b or a
+				Library.CreateNoti(info)
 			end
 
-			local v57 = bit32.bxor(v54, 939054746)
-			local v58, v59 = fn26(v57)
-			local v60 = bit32.bxor(v54, n14)
-			local n15 = n12 + v60
-
-			local function fn27(arg3)
-				local scriptFolder = tbl15.ScriptFolder
-				local flag3 = false
-
-				local function fn28()
-					local v61 = scriptFolder
-
-					local v62 = scriptFolder
-
-					if not v61 then
-						return v62
-					end
-
-					local jsonDecode = httpService.JSONDecode
-					local str4 = ("%*/ScriptFlags.json"):format(scriptFolder)
-					return (jsonDecode(httpService, v5(str4)))
-				end
-
-				local ok, result = pcall(fn28)
-				local index6
-
-				if type(result) ~= "table" then
-					index6 = {}
-				else
-					index6 = result
-				end
-
-				local function fn29()
-					flag3 = false
-
-					return pcall(function()
-						local jsonEncode = httpService.JSONEncode
-						fn6(("%*/ScriptFlags.json"):format(scriptFolder), jsonEncode(httpService, index6))
-					end)
-				end
-
-				local function newindex(arg4, arg5, arg6)
-					rawset(index6, arg5, arg6)
-
-					if scriptFolder and not flag3 then
-						flag3 = true
-						task.delay(0.5, fn29)
-						return
-					end
-				end
-
-				local function call()
-					local clear2 = table.clear
-
-					clear2(index6)
-
-					return pcall(function()
-						local v61 = scriptFolder
-						if not scriptFolder then
-							return v61
-						end
-
-						local str4 = ("%*/ScriptFlags.json"):format(scriptFolder)
-						return (v2(str4))
-					end)
-				end
-
-				local v61 = setmetatable
-
-				local tbl16 = {}
-
-				tbl16.__newindex = newindex
-				tbl16.__call = call
-				tbl16.__index = index6
-				local v63 = table.pack(v61({}, tbl16))
-
-				return 103903352, table.unpack(v63, 1, v63.n)
+			function Window.Toggle()
+				Library.ToggleUI()
+			end
+			function Window.SetVisible(a, b)
+				setVisible(((a == Window) and b or a) == true)
+			end
+			function Window.Destroy()
+				destroyAll()
 			end
 
-			local v61, v62 = fn27(v50 + 3641697614)
+			return Window
+		end
 
-			v47.ThemesObjects = v12
-			v47.WindowSettings = v59
-			v47.Flags = v62
+		-- hop menu API: MakeWindow / MakeTab / AddSection / AddButton / AddToggle ...
+		function Compat:MakeWindow(o)
+			o = norm(o)
+			claim("HubHopUIDestroy")
+			local persist = o.ScriptFolder and makePersist(tostring(o.ScriptFolder)) or nil
+			local main = Library.CreateMain({ Title = o.Title or o.Name or "Hub", Subtitle = o.SubTitle or o.Subtitle })
+			local Win = { Gui = main.Gui }
 
-			local function fn28(arg3)
-				local scriptFolder = tbl15.ScriptFolder
-
-				local function fn29()
-					local v64 = loadstring
-					local str4 = ("%*/Icons.lua"):format(scriptFolder)
-					return v64(v5(str4))()
-				end
-
-				local ok, result = pcall(fn29)
-
-				if ok and type(result) == "table" then
-					return 512813436, result
-				end
-
-				local str4 = ("https://raw.githubusercontent.com/%*"):format(v47.Information.GitHubOwner)
-				local str5 = ("%*/Library/refs/heads/main/redz-V5-remake/Utils/Icons.lua"):format(str4)
-				local response = nil
-
-				local function fn30()
-					return fn6(("%*/Icons.lua"):format(scriptFolder), response)
-				end
-
-				local function fn31()
-					response = game:HttpGet(str5)
-					return loadstring(response)()
-				end
-
-				local ok2, result2 = pcall(fn31)
-
-				if ok2 then
-					local v64 = type
-
-					if v64(result2) == "table" then
-						if type(response) ~= "string" then
-							return 512813436, result2
-						end
-						pcall(fn30)
-						return 512813436, result2
-					end
-				end
-
-				return 512813436, {}
+			function Win.Notify(a, b)
+				Library.CreateNoti((a == Win) and b or a)
 			end
 
-			local v64, v65 = fn28(n15 - 4071181765)
-			v47.Icons = v65
+			function Win.MakeTab(a, b)
+				local t = norm((a == Win) and b or a)
+				local name = tostring(t.Title or t.Name or "Tab")
+				local tab = newTab(main.CreatePage({ Page_Name = name }), name, persist)
+				local HopTab = {}
 
-			if type(v59.SelectedTheme) ~= "string" then
-				v47:SetTheme(v47.Default.Theme)
-			elseif v47:IsValidTheme(v59.SelectedTheme) then
-				v47:SetTheme(v59.SelectedTheme)
-			else
-				v47:SetTheme(v47.Default.Theme)
-			end
-
-			v47.LOADED_UI_LIBRARY = true
-			local uiSize = v47.Default.UISize
-
-			if type(v59.UISize) == "table" then
-				local value, v66 = unpack(v59.UISize)
-				local flag3 = type(value) == "number"
-
-				if flag3 and type(v66) == "number" then
-					local n17 = math.clamp(value, 430, 1000)
-					local n18 = math.clamp(v66, 200, 500)
-					uiSize = UDim2.fromOffset(n17, n18)
-				end
-			end
-
-			local Frame2 = new2("Frame", "Window", redzLibraryV5, {
-				Position = UDim2.new(0.5, -uiSize.X.Offset / 2, 0.5, -uiSize.Y.Offset / 2),
-				Active = true,
-				Size = uiSize,
-				ThemeTag = { BackgroundTransparency = "BackgroundTransparency" },
-				Elements = {
-					Corner = UDim.new(0, 8),
-					Gradient = { Rotation = 45, ThemeTag = { Color = "Colors.Background" } },
-				},
-			})
-
-			fn2(Frame2.Destroying, function()
-				v47:Destroy()
-			end)
-
-			local attributeChangedSignal = redzLibraryV5:GetAttributeChangedSignal("UID")
-
-			local function fn29()
-				v47:Destroy()
-				Frame2:Destroy()
-			end
-
-			fn2(attributeChangedSignal, fn29)
-			tbl4.Draggable(Frame2, UIScale, 0.5)
-			local Folder = new2("Folder", "Components", Frame2)
-			local Folder2 = new2("Folder", "Dropdowns", redzLibraryV5)
-			local Frame3 =
-				new2("Frame", "TopBar", Folder, { Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1 })
-			local v68 = new2
-
-			local tbl16 = {
-				TextXAlignment = Enum.TextXAlignment.Left,
-				AutomaticSize = Enum.AutomaticSize.XY,
-				Position = UDim2.new(0, 15, 0.5, 0),
-				AnchorPoint = Vector2.new(0, 0.5),
-				Text = tbl15.Title,
-				TextSize = 12,
-				BackgroundTransparency = 1,
-			}
-
-			local themeTag = { TextColor3 = "Colors.Text.Default" }
-
-			themeTag.Font = "Font.Bold"
-			tbl16.ThemeTag = themeTag
-			local childs = {}
-			local v70 = new2
-			local tbl17 = { Size = UDim2.new(0, 0, 1, 0) }
-
-			tbl17.AutomaticSize = "X"
-			tbl17.AnchorPoint = Vector2.new(0, 1)
-			tbl17.Position = UDim2.new(1, 5, 0.9)
-			tbl17.Text = tbl15.SubTitle
-			tbl17.BackgroundTransparency = 1
-			tbl17.TextXAlignment = "Left"
-
-			tbl17.TextYAlignment = "Bottom"
-			tbl17.TextSize = 8
-			tbl17.ThemeTag = { TextColor3 = "Colors.Text.Dark", Font = "Font.Normal" }
-
-			do
-				local values = table.pack(v70("TextLabel", "SubTitle", tbl17))
-				table.move(values, 1, values.n, 1, childs)
-			end
-
-			tbl16.Childs = childs
-			local TextLabel = v68("TextLabel", "Title", Frame3, tbl16)
-			local v73 = new2
-			local tbl18 = {}
-			local childs2 = {}
-			local v74 = new2
-
-			local tbl19 = {
-				Size = UDim2.new(0, 18, 0, 18),
-				Position = UDim2.new(1, -10, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				BackgroundTransparency = 1,
-				BackgroundColor3 = Color3.new(1, 0.13725490868091583, 0.13725490868091583),
-			}
-
-			tbl19.AutoButtonColor = false
-			tbl19.ThemeTag = { Image = "Icons.Close" }
-			tbl19.Elements = { Corner = UDim.new(0.20000000298023224, 0) }
-			local ImageButton = v74("ImageButton", "Close", tbl19)
-			local v76 = new2
-
-			local tbl20 = {
-				Size = UDim2.new(0, 18, 0, 18),
-				Position = UDim2.new(1, -35, 0.5),
-				AnchorPoint = Vector2.new(1, 0.5),
-				BackgroundTransparency = 1,
-				BackgroundColor3 = Color3.new(1, 1, 1),
-				Image = "rbxassetid://10734896206",
-				AutoButtonColor = false,
-				Elements = { Corner = UDim.new(0.20000000298023224, 0) },
-			}
-
-			childs2[1] = ImageButton
-
-			do
-				local values = table.pack(v76("ImageButton", "Minimize", tbl20))
-				table.move(values, 1, values.n, 2, childs2)
-			end
-
-			tbl18.Childs = childs2
-			local Folder3 = v73("Folder", "Buttons", Frame3, tbl18)
-			local minimize = Folder3.Minimize
-			local close = Folder3.Close
-			local obj = setmetatable(tbl15, { __index = tbl7.Window })
-			local v77, v78 = fn25(v59, Frame3)
-			v77.Parent = Folder
-			v78.Parent = Folder
-			local v79 =
-				table.freeze({ ContainerHolder = v78, TabsContainer = v77, Components = Folder, MainFrame = Frame2 })
-
-			obj.GetElements = function()
-				return v79
-			end
-
-			local v80 = new2
-			local tbl21 = { Size = UDim2.new(0, 35, 0, 35) }
-
-			tbl21.Position = Frame2.Size
-			tbl21.AnchorPoint = Vector2.new(0.80000001192092896, 0.80000001192092896)
-			tbl21.BackgroundTransparency = 1
-			tbl21.Active = true
-			tbl21.Elements = { Corner = UDim.new(0, 6) }
-			tbl21.ThemeTag = { BackgroundColor3 = "Colors.OnPrimary" }
-			local Frame4 = v80("Frame", "ControlWindowSize", Frame2, tbl21)
-			local v82 = new2
-			local tbl22 = { Size = UDim2.new(0, 16, 0.75, -30) }
-			local udim2 = UDim2.new
-			local size = v77.Size
-
-			tbl22.Position = udim2(0, size.X.Offset, 0.5, 15)
-			tbl22.AnchorPoint = Vector2.new(0.5, 0.5)
-			tbl22.BackgroundTransparency = 1
-			tbl22.Active = true
-			tbl22.Elements = { Corner = UDim.new(0, 6) }
-			tbl22.ThemeTag = { BackgroundColor3 = "Colors.OnPrimary" }
-			local Frame5 = v82("Frame", "ControlTabsSize", Frame2, tbl22)
-
-			local function fn30(arg3)
-				local attribute = arg3:GetAttribute("Resizing")
-				arg3:SetAttribute("Resizing", tick())
-
-				if attribute and tick() - attribute <= 0.1 then
-					return nil
+				function HopTab:AddSection(n)
+					tab:Section(n)
 				end
 
-				fn9(arg3, "BackgroundTransparency", 0.5, 0.3):Play()
-
-				while tick() - arg3:GetAttribute("Resizing") <= 0.1 do
-					task.wait()
-				end
-
-				fn9(arg3, "BackgroundTransparency", 1, 0.4):Play()
-			end
-
-			fn2(Frame4:GetPropertyChangedSignal("Position"), function()
-				fn30(Frame4)
-				local position = Frame4.Position
-				Frame2.Size = position
-				v59.UISize = { position.X.Offset, position.Y.Offset }
-			end)
-
-			fn2(Frame5:GetPropertyChangedSignal("Position"), function()
-				fn30(Frame5)
-				local position = Frame5.Position
-				v77.Size = UDim2.new(0, position.X.Offset, 1, -Frame3.Size.Y.Offset)
-				v78.Size = UDim2.new(1, -v77.Size.X.Offset, 1, -Frame3.Size.Y.Offset)
-				v59.TabSize = position.X.Offset
-			end)
-
-			tbl4.Draggable(Frame4, UIScale, 0.68, function(arg3, arg4, arg5, arg6)
-				local clamp = math.clamp
-				return UDim2.fromOffset(math.clamp(arg4, 430, 1000), clamp(arg6, 200, 500))
-			end)
-
-			tbl4.Draggable(Frame5, UIScale, 0.68, function(arg3, arg4)
-				return UDim2.new(0, math.clamp(arg4, 135, 210), 0.5, 15)
-			end)
-
-			local tbl23 = {
-				Title = "Close Window?",
-				Content = "You Want Close UI?",
-				Options = {
-					{
-						Title = "Yes",
-						Callback = function()
-							v47:Destroy()
+				function HopTab:AddParagraph(title, text)
+					local info = type(title) == "table" and title or { Title = title, Text = text }
+					local para = tab:AddParagraph(info)
+					return {
+						Instance = para.Instance,
+						Set = para.Set,
+						Destroy = function()
+							para.Instance:Destroy()
 						end,
-					},
-					{ Title = "No" },
-				},
-			}
+					}
+				end
 
-			local mouseEnter = minimize.MouseEnter
+				function HopTab:AddButton(opts)
+					opts = norm(opts)
+					local callback = opts.Callback
+					local debounce = tonumber(opts.Debounce) or 0
+					local last = -math.huge
+					local handle = tab:Button({
+						Name = opts.Name or opts.Title,
+						Callback = function()
+							if debounce > 0 then
+								local now = os.clock()
+								if now - last < debounce then
+									return
+								end
+								last = now
+							end
+							if callback then
+								callback()
+							end
+						end,
+					})
+					return {
+						Instance = handle.Instance,
+						SetText = handle.SetText,
+						Destroy = function()
+							handle.Instance:Destroy()
+						end,
+					}
+				end
 
-			local function fn31()
-				local v90 = minimize
+				function HopTab:AddDropdown(opts)
+					return tab:Dropdown(opts)
+				end
 
-				v90.BackgroundTransparency = 0.65
+				function HopTab:AddToggle(opts)
+					return tab:Toggle(opts)
+				end
+
+				return HopTab
 			end
 
-			fn2(mouseEnter, fn31)
-
-			fn2(minimize.MouseLeave, function()
-				minimize.BackgroundTransparency = 1
-			end)
-
-			fn2(close.MouseEnter, function()
-				close.BackgroundTransparency = 0.65
-			end)
-
-			local mouseLeave = close.MouseLeave
-
-			local function fn32()
-				close.BackgroundTransparency = 1
-			end
-
-			fn2(mouseLeave, fn32)
-			obj.SetUIScale = v47.SetUIScale
-			obj.SUBTITLE_LABEL = TextLabel.SubTitle
-			obj.TITLE_LABEL = TextLabel
-
-			obj:StartWindow({
-				Resizers = { Frame4, Frame5 },
-				MinimizeButton = minimize,
-				Dropdowns = Folder2,
-				MainFrame = Frame2,
-				TopBar = Frame3,
-				SubTitle = TextLabel.SubTitle,
-				Title = TextLabel,
-				UIScale = UIScale,
-				Flags = v62,
-			})
-
-			fn2(minimize.Activated, function()
-				obj:MinimizeButton()
-			end)
-
-			fn2(close.Activated, function()
-				obj:Dialog(tbl23)
-			end)
-
-			return obj
+			return Win
 		end
 
-		return tbl2
+		Compat.CreateNoti = Library.CreateNoti
+		return Compat
 	end,
 }
 
+-- the hop menu gets the same UI as the main window
+tbl["kasumi://hop-ui"] = function()
+	return tbl["kasumi://ui"]()
+end
+
 local str = string.format(
 	[[local f = %q
-getgenv().YeagerFromQueue = true
+getgenv().KasumiFromQueue = true
 if type(isfile) == "function" and type(readfile) == "function" and isfile(f) then
 	local fn, err = loadstring(readfile(f))
-	if fn then fn() else warn("[YeagerHub] File da luu bi loi: " .. tostring(err)) end
+	if fn then fn() else warn("[KasumiHub] File da luu bi loi: " .. tostring(err)) end
 else
-	warn("[YeagerHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
+	warn("[KasumiHub] Khong tu chay lai: chua luu " .. f .. " vao thu muc workspace cua executor.")
 end]],
-	"yeager_hub.lua"
+	"kasumi_hub.lua"
 )
 
 local function fn(arg)
@@ -12094,7 +1711,7 @@ local function fn2(arg)
 		return {}
 	end
 
-	local json = fn3("yeager_hop_data/lair_hop.json")
+	local json = fn3("kasumi_hop_data/lair_hop.json")
 	if type(json.at) ~= "number" then
 		return 15330280, true
 	end
@@ -12106,17 +1723,17 @@ local function fn2(arg)
 
 	local jobId = game.JobId
 
-	if getgenv().YeagerLairScan == jobId then
+	if getgenv().KasumiLairScan == jobId then
 		return 15330280, false
 	end
 
 	local jobId2 = game.JobId
-	getgenv().YeagerLairScan = jobId2
+	getgenv().KasumiLairScan = jobId2
 
 	if json.stop then
 		local jobId3 = game.JobId
-		getgenv().YeagerLairStop = jobId3
-		pcall(delfile, "yeager_hop_data/lair_hop.json")
+		getgenv().KasumiLairStop = jobId3
+		pcall(delfile, "kasumi_hop_data/lair_hop.json")
 		return 15330280, true
 	end
 
@@ -12128,7 +1745,7 @@ local function fn2(arg)
 		if queueOnTeleport then
 			v4 = getgenv
 
-			if v4().YeagerFromQueue then
+			if v4().KasumiFromQueue then
 				pcall(queueOnTeleport, str)
 			end
 		end
@@ -12138,7 +1755,7 @@ local function fn2(arg)
 		if queueOnTeleport then
 			v4 = getgenv
 
-			if v4().YeagerFromQueue then
+			if v4().KasumiFromQueue then
 				pcall(queueOnTeleport, str)
 			end
 		else
@@ -12147,7 +1764,7 @@ local function fn2(arg)
 			if queueOnTeleport then
 				v4 = getgenv
 
-				if v4().YeagerFromQueue then
+				if v4().KasumiFromQueue then
 					pcall(queueOnTeleport, str)
 				end
 			end
@@ -12157,7 +1774,7 @@ local function fn2(arg)
 	local n4 = (tonumber(json.count) or 0) + 1
 	local screenGui = Instance.new("ScreenGui")
 	local flag = false
-	screenGui.Name = "YeagerLairScan"
+	screenGui.Name = "KasumiLairScan"
 	screenGui.ResetOnSpawn = false
 	screenGui.DisplayOrder = 1000
 	local textButton = Instance.new("TextButton")
@@ -12175,7 +1792,7 @@ local function fn2(arg)
 		textButton.Text = "Đang dừng..."
 
 		pcall(function()
-			writefile("yeager_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), stop = true }))
+			writefile("kasumi_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), stop = true }))
 		end)
 	end)
 
@@ -12288,7 +1905,7 @@ local function fn2(arg)
 				v6[result2] = nil
 			end
 
-			json2 = fn3("yeager_hop_data/visited.json")
+			json2 = fn3("kasumi_hop_data/visited.json")
 			json2[game.JobId] = os.time()
 		end
 
@@ -12402,7 +2019,7 @@ local function fn2(arg)
 
 	local function fn7(arg2, arg3)
 		if not flag then
-			pcall(delfile, "yeager_hop_data/lair_hop.json")
+			pcall(delfile, "kasumi_hop_data/lair_hop.json")
 		end
 
 		v8:Disconnect()
@@ -12467,12 +2084,12 @@ local function fn2(arg)
 				json2[v9] = os.time()
 
 				local function fn10()
-					if not isfolder("yeager_hop_data") then
-						makefolder("yeager_hop_data")
+					if not isfolder("kasumi_hop_data") then
+						makefolder("kasumi_hop_data")
 					end
 
-					writefile("yeager_hop_data/visited.json", HttpService:JSONEncode(json2))
-					writefile("yeager_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), count = n4 }))
+					writefile("kasumi_hop_data/visited.json", HttpService:JSONEncode(json2))
+					writefile("kasumi_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), count = n4 }))
 				end
 
 				pcall(fn10)
@@ -12515,7 +2132,7 @@ local function fn2(arg)
 
 	if flag then
 		local jobId3 = game.JobId
-		getgenv().YeagerLairStop = jobId3
+		getgenv().KasumiLairStop = jobId3
 	end
 
 	return 15330280, (fn7(true, 454769245))
@@ -12606,7 +2223,7 @@ local function fn3(arg)
 
 				t1113 = {}
 				local jobId = game.JobId
-				getgenv().YeagerHubRunning = jobId
+				getgenv().KasumiHubRunning = jobId
 
 				repeat
 					wait()
@@ -12619,7 +2236,7 @@ local function fn3(arg)
 				t1113.LocalPlayer = game:GetService("Players").LocalPlayer
 				local str3 = t1113.LocalPlayer.Name .. ".json"
 
-				t1113.v5 = "YeagerHub/save2/" .. str3
+				t1113.v5 = "KasumiHub/save2/" .. str3
 				local selectedTeam = nil
 
 				if isfile then
@@ -12924,51 +2541,51 @@ local function fn3(arg)
 				GetInventory = function(arg2)
 					local v20 = arg2
 					local genv = getgenv()
-					local yeagerInventoryCache = genv.YeagerInventoryCache
+					local kasumiInventoryCache = genv.KasumiInventoryCache
 
 					if
 						not v20
-						and type(yeagerInventoryCache) == "table"
-						and type(yeagerInventoryCache.Items) == "table"
-						and type(yeagerInventoryCache.ByName) == "table"
-						and type(yeagerInventoryCache.ByType) == "table"
+						and type(kasumiInventoryCache) == "table"
+						and type(kasumiInventoryCache.Items) == "table"
+						and type(kasumiInventoryCache.ByName) == "table"
+						and type(kasumiInventoryCache.ByType) == "table"
 					then
 						if
-							type(yeagerInventoryCache.Materials) == "table"
-							and tick() - (yeagerInventoryCache.Time or 0) < 3
+							type(kasumiInventoryCache.Materials) == "table"
+							and tick() - (kasumiInventoryCache.Time or 0) < 3
 						then
-							return yeagerInventoryCache.Items
+							return kasumiInventoryCache.Items
 						end
 					end
 
 					local v21 = pcall
 
 					local function fn15()
-						local yeagerInventoryModules = genv.YeagerInventoryModules
+						local kasumiInventoryModules = genv.KasumiInventoryModules
 
-						if type(yeagerInventoryModules) ~= "table" then
+						if type(kasumiInventoryModules) ~= "table" then
 							local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-							yeagerInventoryModules = {
+							kasumiInventoryModules = {
 								Service = require(ReplicatedStorage.ItemReplicationService),
 								Config = require(ReplicatedStorage.ItemConfig),
 								Keys = require(ReplicatedStorage.ItemReplicationService.KEYS),
 							}
 
-							genv.YeagerInventoryModules = yeagerInventoryModules
+							genv.KasumiInventoryModules = kasumiInventoryModules
 						end
 
-						local service = yeagerInventoryModules.Service
-						local config = yeagerInventoryModules.Config
-						local keys = yeagerInventoryModules.Keys
+						local service = kasumiInventoryModules.Service
+						local config = kasumiInventoryModules.Config
+						local keys = kasumiInventoryModules.Keys
 						local items = service:GetItems(keys.IS_OWNED)
 						local tbl5 = {}
 						local tbl6 = {}
 						local tbl7 = {}
 						local tbl8 = {}
-						local yeagerItemMetaCache2 = genv.YeagerItemMetaCache or {}
+						local kasumiItemMetaCache2 = genv.KasumiItemMetaCache or {}
 
-						genv.YeagerItemMetaCache = yeagerItemMetaCache2
+						genv.KasumiItemMetaCache = kasumiItemMetaCache2
 
 						local function fn16(arg3, arg4, arg5)
 							if not arg4 then
@@ -12998,7 +2615,7 @@ local function fn3(arg)
 
 						for _, v28 in v22(tbl9) do
 							if v28.Value then
-								local v29 = yeagerItemMetaCache2[v28.ItemId]
+								local v29 = kasumiItemMetaCache2[v28.ItemId]
 								local n13, n14, v30, v31, v32, v33, v34, tbl10, tbl11, name, n15
 
 								if not v29 then
@@ -13048,20 +2665,20 @@ local function fn3(arg)
 												price = nil
 												tbl12.Price = price
 												v29 = tbl12
-												yeagerItemMetaCache2[v28.ItemId] = v29
+												kasumiItemMetaCache2[v28.ItemId] = v29
 												return
 											end
 										else
 											price = nil
 											tbl12.Price = price
 											v29 = tbl12
-											yeagerItemMetaCache2[v28.ItemId] = v29
+											kasumiItemMetaCache2[v28.ItemId] = v29
 											return
 										end
 
 										tbl12.Price = price
 										v29 = tbl12
-										yeagerItemMetaCache2[v28.ItemId] = v29
+										kasumiItemMetaCache2[v28.ItemId] = v29
 									end
 
 									v35(fn17)
@@ -13167,12 +2784,12 @@ local function fn3(arg)
 					local v22, v23 = v21(fn15)
 
 					if v22 and type(v23) == "table" then
-						genv.YeagerInventoryCache = v23
+						genv.KasumiInventoryCache = v23
 						return v23.Items
 					end
 
-					if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.Items) == "table" then
-						local items = yeagerInventoryCache.Items
+					if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.Items) == "table" then
+						local items = kasumiInventoryCache.Items
 						if items then
 							return items
 						end
@@ -14063,7 +3680,7 @@ local function fn3(arg)
 				v, v22 = fn15(v21)
 				local n10 = n6 + n9
 				t1113.HopCheck = v22
-				t1113.HopApi = "https://yeager-servers.yeager-hub.workers.dev"
+				t1113.HopApi = "https://kasumi-servers.kasumi-hub.workers.dev"
 
 				local function serverStart()
 					local worldOrigin = workspace:FindFirstChild("_WorldOrigin")
@@ -14359,8 +3976,8 @@ local function fn3(arg)
 						v38 = pcall
 
 						fn17 = function()
-							if not isfolder("yeager_hop_data") then
-								makefolder("yeager_hop_data")
+							if not isfolder("kasumi_hop_data") then
+								makefolder("kasumi_hop_data")
 							end
 
 							writefile(v25, HttpService2:JSONEncode(tbl6))
@@ -14373,8 +3990,8 @@ local function fn3(arg)
 					v38 = pcall
 
 					fn17 = function()
-						if not isfolder("yeager_hop_data") then
-							makefolder("yeager_hop_data")
+						if not isfolder("kasumi_hop_data") then
+							makefolder("kasumi_hop_data")
 						end
 
 						writefile(v25, HttpService2:JSONEncode(tbl6))
@@ -14558,18 +4175,18 @@ local function fn3(arg)
 								continue
 							end
 
-							if not getgenv().YeagerMenuHopOpening then
+							if not getgenv().KasumiMenuHopOpening then
 								state = 2
 								continue
 							end
 
-							if not (tick() - getgenv().YeagerMenuHopOpening < 5) then
+							if not (tick() - getgenv().KasumiMenuHopOpening < 5) then
 								state = 2
 							else
 								return
 							end
 						elseif state == 2 then
-							getgenv().YeagerMenuHopOpening = tick()
+							getgenv().KasumiMenuHopOpening = tick()
 							state = 3
 						elseif state == 3 then
 							HttpService2 = game:GetService("HttpService")
@@ -16279,12 +5896,12 @@ local function fn3(arg)
 								local v49 = getrawmetatable(game)
 								local namecall = v49.__namecall
 								setreadonly(v49, false)
-								v49.__namecall = getgenv().YeagerOriginalNamecall
+								v49.__namecall = getgenv().KasumiOriginalNamecall
 								local ok
 
 								ok, result = pcall(function()
 									return fn(
-										"https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/main.luau"
+										"kasumi://hop-ui"
 									)
 								end)
 
@@ -16300,18 +5917,18 @@ local function fn3(arg)
 									continue
 								end
 
-								if isfolder("yeager_hop_data") then
+								if isfolder("kasumi_hop_data") then
 									state = 7
 									continue
 								end
-								makefolder("yeager_hop_data")
+								makefolder("kasumi_hop_data")
 								state = 7
 							end
 						else
 							local v47
 
 							if state == 7 then
-								local str3 = "yeager_hop_data" .. "\\" .. game:GetService("Players").LocalPlayer.Name
+								local str3 = "kasumi_hop_data" .. "\\" .. game:GetService("Players").LocalPlayer.Name
 								local v48
 
 								if isfolder(str3) then
@@ -16322,7 +5939,7 @@ local function fn3(arg)
 								end
 
 								v29 = result:MakeWindow({
-									Title = "Yeager Hub",
+									Title = "Kasumi Hub",
 									SubTitle = "Menu Hop",
 									ScriptFolder = v48,
 								})
@@ -20034,11 +9651,11 @@ local function fn3(arg)
 										local v51 = getrawmetatable(game)
 										local namecall = v51.__namecall
 										setreadonly(v51, false)
-										v51.__namecall = getgenv().YeagerOriginalNamecall
+										v51.__namecall = getgenv().KasumiOriginalNamecall
 
 										local ok, result2 = pcall(function()
 											return fn(
-												"https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/main.luau"
+												"kasumi://hop-ui"
 											)
 										end)
 
@@ -20050,11 +9667,11 @@ local function fn3(arg)
 										end
 
 										if result2 then
-											if not isfolder("yeager_hop_data") then
-												makefolder("yeager_hop_data")
+											if not isfolder("kasumi_hop_data") then
+												makefolder("kasumi_hop_data")
 											end
 
-											local str3 = "yeager_hop_data"
+											local str3 = "kasumi_hop_data"
 												.. "\\"
 												.. game:GetService("Players").LocalPlayer.Name
 											local v52
@@ -20067,7 +9684,7 @@ local function fn3(arg)
 											end
 
 											v38 = result2:MakeWindow({
-												Title = "Yeager Hub",
+												Title = "Kasumi Hub",
 												SubTitle = "Menu Hop",
 												ScriptFolder = v52,
 											})
@@ -24373,8 +13990,8 @@ local function fn3(arg)
 local hookEnvironment = getgenv()
 local old, isRealExecutor = gg.__namecall, type(identifyexecutor)=="function" and tostring(identifyexecutor()):lower()=="real"
 if isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end
-if isRealExecutor or not getgenv().YeagerOriginalNamecall then
-    getgenv().YeagerOriginalNamecall = old
+if isRealExecutor or not getgenv().KasumiOriginalNamecall then
+    getgenv().KasumiOriginalNamecall = old
 end
 setreadonly(gg, false)
 local function handler(self, ...)
@@ -24723,8 +14340,8 @@ setreadonly(gg, true)
 						pcall(fn16, v28)
 					end
 
-					if getgenv().YeagerLowCpuConnection then
-						getgenv().YeagerLowCpuConnection:Disconnect()
+					if getgenv().KasumiLowCpuConnection then
+						getgenv().KasumiLowCpuConnection:Disconnect()
 					end
 
 					local descendantAdded = game.DescendantAdded
@@ -24733,7 +14350,7 @@ setreadonly(gg, true)
 						task.defer(pcall, fn16, arg2)
 					end
 
-					getgenv().YeagerLowCpuConnection = descendantAdded:Connect(fn17)
+					getgenv().KasumiLowCpuConnection = descendantAdded:Connect(fn17)
 					local v28, v29, v30 = ipairs(Lighting_:GetChildren())
 					local v31 = __geniter(v28, v29, v30)
 
@@ -25676,10 +15293,10 @@ setreadonly(gg, true)
 			do
 				local function fn15(arg2)
 					GetInventory()
-					local yeagerInventoryCache = getgenv().YeagerInventoryCache
+					local kasumiInventoryCache = getgenv().KasumiInventoryCache
 
-					if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.ByType) == "table" then
-						local v20 = yeagerInventoryCache.ByType[arg2]
+					if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.ByType) == "table" then
+						local v20 = kasumiInventoryCache.ByType[arg2]
 						if v20 then
 							return v20
 						end
@@ -25696,10 +15313,10 @@ setreadonly(gg, true)
 					return true
 				end
 				GetInventory()
-				local yeagerInventoryCache = getgenv().YeagerInventoryCache
+				local kasumiInventoryCache = getgenv().KasumiInventoryCache
 
-				if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.ByName) == "table" then
-					local flag7 = yeagerInventoryCache.ByName[arg2] ~= nil
+				if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.ByName) == "table" then
+					local flag7 = kasumiInventoryCache.ByName[arg2] ~= nil
 					if flag7 then
 						return flag7
 					end
@@ -25710,10 +15327,10 @@ setreadonly(gg, true)
 
 			GetM = function(arg2)
 				GetInventory()
-				local yeagerInventoryCache = getgenv().YeagerInventoryCache
+				local kasumiInventoryCache = getgenv().KasumiInventoryCache
 
-				if type(yeagerInventoryCache) == "table" and type(yeagerInventoryCache.Materials) == "table" then
-					local num = tonumber(yeagerInventoryCache.Materials[arg2])
+				if type(kasumiInventoryCache) == "table" and type(kasumiInventoryCache.Materials) == "table" then
+					local num = tonumber(kasumiInventoryCache.Materials[arg2])
 					if num then
 						return num
 					end
@@ -26045,7 +15662,7 @@ setreadonly(gg, true)
 			t1113.Display = t1113.v21.Display
 			t1113.BindableEvent = Instance.new("BindableEvent")
 			local bindableEvent = t1113.BindableEvent
-			getgenv().YeagerRawNotice = bindableEvent
+			getgenv().KasumiRawNotice = bindableEvent
 
 			t1113.v21.Display = function(arg2, ...)
 				if type(arg2.Text) == "string" then
@@ -33500,10 +23117,10 @@ setreadonly(gg, true)
 						return nil
 					end
 
-					local yeagerInventoryCache = getgenv().YeagerInventoryCache
-					local shadowSovereign = type(yeagerInventoryCache) == "table"
-						and type(yeagerInventoryCache.ByName) == "table"
-						and yeagerInventoryCache.ByName["Shadow Sovereign"]
+					local kasumiInventoryCache = getgenv().KasumiInventoryCache
+					local shadowSovereign = type(kasumiInventoryCache) == "table"
+						and type(kasumiInventoryCache.ByName) == "table"
+						and kasumiInventoryCache.ByName["Shadow Sovereign"]
 					local flag7
 
 					if type(shadowSovereign) ~= "table" then
@@ -45021,7 +34638,7 @@ setreadonly(gg, true)
 					end
 				end
 
-				lua = fn("https://cdnrealkidhub.pages.dev/UINIU.LUA")
+				lua = fn("kasumi://ui")
 				t1113.v42 = getgenv()
 				local flags = getgenv().Flags
 
@@ -45545,7 +35162,7 @@ setreadonly(gg, true)
 			t11["Tự Động Đổi"] = "Automatically trade"
 			t11["Đổi vật phẩm"] = "Exchange items"
 			t11["Nói chuyện"] = "Talk"
-			t11["Copy config. Dán vào executor trước khi chạy Yeager Hub."] =
+			t11["Copy config. Dán vào executor trước khi chạy Kasumi Hub."] =
 				"Copy your config. Paste it into the executor before running RealKid."
 			t11["Xóa toàn bộ cài đặt đã lưu trước đó"] = "Delete all previously saved settings"
 			t11["Tự động xóa lava"] = "Automatically remove lava"
@@ -45761,10 +35378,10 @@ setreadonly(gg, true)
 					name = "UnknownPlayer"
 				end
 
-				local str3 = "YeagerHub/save2" .. "/" .. name .. ".json"
+				local str3 = "KasumiHub/save2" .. "/" .. name .. ".json"
 
-				if isfolder and not isfolder("YeagerHub/save2") then
-					makefolder("YeagerHub/save2")
+				if isfolder and not isfolder("KasumiHub/save2") then
+					makefolder("KasumiHub/save2")
 				end
 
 				if isfile and isfile(str3) then
@@ -45790,14 +35407,14 @@ setreadonly(gg, true)
 					end
 				end
 
-				t1113.YeagerConfig = getgenv().YeagerConfig
+				t1113.KasumiConfig = getgenv().KasumiConfig
 
-				if type(t1113.YeagerConfig) == "table" then
-					for v41, v42 in pairs(t1113.YeagerConfig) do
+				if type(t1113.KasumiConfig) == "table" then
+					for v41, v42 in pairs(t1113.KasumiConfig) do
 						getgenv().Flags[v41] = v42
 					end
 
-					getgenv().YeagerConfig = nil
+					getgenv().KasumiConfig = nil
 
 					if writefile then
 						writefile(str3, HttpService:JSONEncode(getgenv().Flags))
@@ -46115,7 +35732,7 @@ setreadonly(gg, true)
 			end
 
 			Window = lua:CreateWindow({
-				Name = "Yeager Hub",
+				Name = "Kasumi Hub",
 				Subtitle = "Blox Fruits",
 				Theme = "Ice",
 				ToggleKey = Enum.KeyCode.LeftControl,
@@ -46142,12 +35759,12 @@ setreadonly(gg, true)
 							if v41.Name ~= "ParagraphBody" then
 								break
 							end
-							local attribute = v41.Parent:GetAttribute("YeagerParagraphText") or v41.Text
-							v41.Parent:SetAttribute("YeagerParagraphText", attribute)
+							local attribute = v41.Parent:GetAttribute("KasumiParagraphText") or v41.Text
+							v41.Parent:SetAttribute("KasumiParagraphText", attribute)
 							v42 = t1113.fn15(attribute)
 						else
-							local attribute = v41:GetAttribute("YeagerDescription") or v41.Text
-							v41:SetAttribute("YeagerDescription", attribute)
+							local attribute = v41:GetAttribute("KasumiDescription") or v41.Text
+							v41:SetAttribute("KasumiDescription", attribute)
 							v42 = fn9(attribute)
 						end
 
@@ -46164,7 +35781,7 @@ setreadonly(gg, true)
 			end
 
 			fn11 = function(arg2, arg3)
-				arg2.Instance:SetAttribute("YeagerParagraphText", arg3)
+				arg2.Instance:SetAttribute("KasumiParagraphText", arg3)
 				local set = arg2.Set
 				local v36 = table.pack(t1113.fn15(arg3))
 				table.unpack(v36, 1, v36.n)
@@ -46211,14 +35828,14 @@ setreadonly(gg, true)
 			local v37 = Window:AddTab({ Name = "Discord", Icon = "ⓘ" })
 
 			v37:AddParagraph({
-				Title = "Yeager | Community",
+				Title = "Kasumi | Community",
 				Text = "Join our discord community to receive information about the next update",
 			})
 
 			v37:Button({
 				Name = "Copy Link Discord",
 				Callback = function()
-					setclipboard("https://discord.gg/yeager")
+					setclipboard("https://discord.gg/kasumi")
 					Window:Notify({ Title = "Thành Công", Text = fn9("Đã chép link Discord!"), Duration = 3 })
 				end,
 			})
@@ -47370,7 +36987,7 @@ setreadonly(gg, true)
 			end
 		end)
 
-		t1113.Gacha = { File = "YeagerHub/gacha_" .. plr.UserId .. ".json", Saved = {}, Retry = {}, Far = 0 }
+		t1113.Gacha = { File = "KasumiHub/gacha_" .. plr.UserId .. ".json", Saved = {}, Retry = {}, Far = 0 }
 
 		pcall(function()
 			local data = game:GetService("HttpService"):JSONDecode(readfile(t1113.Gacha.File))
@@ -48634,7 +38251,7 @@ setreadonly(gg, true)
 			if v23 then
 				json = flag7
 			else
-				json = t1113.NextServer("yeager_hop_data/visited.json", arg2)
+				json = t1113.NextServer("kasumi_hop_data/visited.json", arg2)
 			end
 
 			if not json then
@@ -48648,7 +38265,7 @@ setreadonly(gg, true)
 			)
 		end
 
-		t1113.FindFile = "yeager_hop_data/find.json"
+		t1113.FindFile = "kasumi_hop_data/find.json"
 
 		t1113.StopFind = function()
 			t1113.FindRun = nil
@@ -48677,8 +38294,8 @@ setreadonly(gg, true)
 						local v28 = pcall
 
 						local function fn16()
-							if not isfolder("yeager_hop_data") then
-								makefolder("yeager_hop_data")
+							if not isfolder("kasumi_hop_data") then
+								makefolder("kasumi_hop_data")
 							end
 
 							writefile(t1113.FindFile, HttpService2:JSONEncode({ event = v23, untilAt = n9 }))
@@ -48695,8 +38312,8 @@ setreadonly(gg, true)
 						local v28 = pcall
 
 						local function fn16()
-							if not isfolder("yeager_hop_data") then
-								makefolder("yeager_hop_data")
+							if not isfolder("kasumi_hop_data") then
+								makefolder("kasumi_hop_data")
 							end
 
 							writefile(t1113.FindFile, HttpService2:JSONEncode({ event = v23, untilAt = n9 }))
@@ -54376,7 +43993,7 @@ setreadonly(gg, true)
 															v37 = getrawmetatable(game)
 															namecall = v37.__namecall
 															setreadonly(v37, false)
-															v37.__namecall = getgenv().YeagerOriginalNamecall
+															v37.__namecall = getgenv().KasumiOriginalNamecall
 
 															setreadonly(v37, true)
 														else
@@ -54480,7 +44097,7 @@ setreadonly(gg, true)
 
 														if
 															v37
-															and v37.__namecall == getgenv().YeagerOriginalNamecall
+															and v37.__namecall == getgenv().KasumiOriginalNamecall
 														then
 															setreadonly(v37, false)
 															v37.__namecall = namecall
@@ -54534,7 +44151,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().YeagerOriginalNamecall
+													v37.__namecall = getgenv().KasumiOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54618,7 +44235,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -54764,7 +44381,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().YeagerOriginalNamecall
+													v37.__namecall = getgenv().KasumiOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54848,7 +44465,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -54896,7 +44513,7 @@ setreadonly(gg, true)
 													v37 = getrawmetatable(game)
 													namecall = v37.__namecall
 													setreadonly(v37, false)
-													v37.__namecall = getgenv().YeagerOriginalNamecall
+													v37.__namecall = getgenv().KasumiOriginalNamecall
 
 													setreadonly(v37, true)
 												else
@@ -54980,7 +44597,7 @@ setreadonly(gg, true)
 
 												v44(fn18)
 
-												if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
+												if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
 													setreadonly(v37, false)
 													v37.__namecall = namecall
 													setreadonly(v37, true)
@@ -55026,7 +44643,7 @@ setreadonly(gg, true)
 												v37 = getrawmetatable(game)
 												namecall = v37.__namecall
 												setreadonly(v37, false)
-												v37.__namecall = getgenv().YeagerOriginalNamecall
+												v37.__namecall = getgenv().KasumiOriginalNamecall
 
 												setreadonly(v37, true)
 											else
@@ -55110,7 +44727,7 @@ setreadonly(gg, true)
 
 											v44(fn18)
 
-											if v37 and v37.__namecall == getgenv().YeagerOriginalNamecall then
+											if v37 and v37.__namecall == getgenv().KasumiOriginalNamecall then
 												setreadonly(v37, false)
 												v37.__namecall = namecall
 												setreadonly(v37, true)
@@ -84421,7 +74038,7 @@ setreadonly(gg, true)
 
 		fn12 = function(arg2)
 			local itemId = arg2.ItemId
-			return getgenv().YeagerInventoryModules.Config.match(itemId):unwrap().Quality
+			return getgenv().KasumiInventoryModules.Config.match(itemId):unwrap().Quality
 		end
 
 		t1113.fn38 = function()
@@ -91731,7 +81348,7 @@ setreadonly(gg, true)
 												if exitTo == 1 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Yeager Hub",
+															Title = "Kasumi Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91743,7 +81360,7 @@ setreadonly(gg, true)
 												elseif exitTo == 2 then
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Yeager Hub",
+															Title = "Kasumi Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91755,7 +81372,7 @@ setreadonly(gg, true)
 												elseif exitTo == 3 then
 													if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Yeager Hub",
+															Title = "Kasumi Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91767,7 +81384,7 @@ setreadonly(gg, true)
 												elseif n19 == 0 then
 													if _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
-															Title = "Yeager Hub",
+															Title = "Kasumi Hub",
 															Text = fn9("Đang hop server tìm berry"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
@@ -91780,7 +81397,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Yeager Hub",
+														Title = "Kasumi Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -91793,7 +81410,7 @@ setreadonly(gg, true)
 										elseif n18 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Yeager Hub",
+													Title = "Kasumi Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -92239,7 +81856,7 @@ setreadonly(gg, true)
 											if exitTo == 1 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Yeager Hub",
+														Title = "Kasumi Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92251,7 +81868,7 @@ setreadonly(gg, true)
 											elseif exitTo == 2 then
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Yeager Hub",
+														Title = "Kasumi Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92263,7 +81880,7 @@ setreadonly(gg, true)
 											elseif exitTo == 3 then
 												if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Yeager Hub",
+														Title = "Kasumi Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92275,7 +81892,7 @@ setreadonly(gg, true)
 											elseif n19 == 0 then
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
-														Title = "Yeager Hub",
+														Title = "Kasumi Hub",
 														Text = fn9("Đang hop server tìm berry"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
@@ -92288,7 +81905,7 @@ setreadonly(gg, true)
 										elseif n19 == 0 then
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
-													Title = "Yeager Hub",
+													Title = "Kasumi Hub",
 													Text = fn9("Đang hop server tìm berry"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
@@ -92301,7 +81918,7 @@ setreadonly(gg, true)
 									elseif n18 == 0 then
 										if _G.AutoHopBerry and _G.AutoBerry then
 											Window:Notify({
-												Title = "Yeager Hub",
+												Title = "Kasumi Hub",
 												Text = fn9("Đang hop server tìm berry"),
 												Image = "rbxassetid://109312391453397",
 												Duration = 5,
@@ -92798,7 +82415,7 @@ setreadonly(gg, true)
 															if exitTo == 1 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Yeager Hub",
+																		Title = "Kasumi Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92810,7 +82427,7 @@ setreadonly(gg, true)
 															elseif exitTo == 2 then
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Yeager Hub",
+																		Title = "Kasumi Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92822,7 +82439,7 @@ setreadonly(gg, true)
 															elseif exitTo == 3 then
 																if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Yeager Hub",
+																		Title = "Kasumi Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92834,7 +82451,7 @@ setreadonly(gg, true)
 															elseif n19 == 0 then
 																if _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
-																		Title = "Yeager Hub",
+																		Title = "Kasumi Hub",
 																		Text = fn9("Đang hop server tìm berry"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
@@ -92847,7 +82464,7 @@ setreadonly(gg, true)
 														elseif n19 == 0 then
 															if _G.AutoHopBerry and _G.AutoBerry then
 																Window:Notify({
-																	Title = "Yeager Hub",
+																	Title = "Kasumi Hub",
 																	Text = fn9("Đang hop server tìm berry"),
 																	Image = "rbxassetid://109312391453397",
 																	Duration = 5,
@@ -92860,7 +82477,7 @@ setreadonly(gg, true)
 													elseif n18 == 0 then
 														if _G.AutoHopBerry and _G.AutoBerry then
 															Window:Notify({
-																Title = "Yeager Hub",
+																Title = "Kasumi Hub",
 																Text = fn9("Đang hop server tìm berry"),
 																Image = "rbxassetid://109312391453397",
 																Duration = 5,
@@ -97174,7 +86791,7 @@ setreadonly(gg, true)
 																humanoid:UnequipTools()
 																task.wait(0.2)
 																local str3 = ""
-																local event = getgenv().YeagerRawNotice.Event
+																local event = getgenv().KasumiRawNotice.Event
 																local connect = event.Connect
 
 																local function fn16(arg2)
@@ -99751,7 +89368,7 @@ setreadonly(gg, true)
 						if v26 then
 							return not v26
 						end
-						return type(getgenv().YeagerInventoryCache) == "table"
+						return type(getgenv().KasumiInventoryCache) == "table"
 					end
 				end
 			end
@@ -100673,7 +90290,7 @@ setreadonly(gg, true)
 
 		t1113.Toggle69(v9, t1113.v274)
 		local screenGui = Instance.new("ScreenGui")
-		screenGui.Name = "YeagerPvPAimCircle"
+		screenGui.Name = "KasumiPvPAimCircle"
 		screenGui.IgnoreGuiInset = true
 		screenGui.ResetOnSpawn = false
 		screenGui.DisplayOrder = 100
@@ -102256,7 +91873,7 @@ setreadonly(gg, true)
 				if _G.SlapDodgeState.SavedNamecall then
 					local v24 = getrawmetatable(game)
 
-					if v24.__namecall == getgenv().YeagerOriginalNamecall then
+					if v24.__namecall == getgenv().KasumiOriginalNamecall then
 						setreadonly(v24, false)
 						v24.__namecall = _G.SlapDodgeState.SavedNamecall
 						setreadonly(v24, true)
@@ -102374,7 +91991,7 @@ setreadonly(gg, true)
 										if autoSlapDodge then
 											if fishSlapMinigame then
 												if not fishSlapMinigame.Enabled then
-													if v19.__namecall == getgenv().YeagerOriginalNamecall then
+													if v19.__namecall == getgenv().KasumiOriginalNamecall then
 														setreadonly(v19, false)
 														v19.__namecall = slapDodgeState.SavedNamecall
 														v20 = setreadonly
@@ -102385,7 +92002,7 @@ setreadonly(gg, true)
 													slapDodgeState.SavedNamecall = nil
 												end
 											else
-												if v19.__namecall == getgenv().YeagerOriginalNamecall then
+												if v19.__namecall == getgenv().KasumiOriginalNamecall then
 													setreadonly(v19, false)
 													v19.__namecall = slapDodgeState.SavedNamecall
 													v20 = setreadonly
@@ -102396,7 +92013,7 @@ setreadonly(gg, true)
 												slapDodgeState.SavedNamecall = nil
 											end
 										else
-											if v19.__namecall == getgenv().YeagerOriginalNamecall then
+											if v19.__namecall == getgenv().KasumiOriginalNamecall then
 												setreadonly(v19, false)
 												v19.__namecall = slapDodgeState.SavedNamecall
 												v20 = setreadonly
@@ -102410,7 +92027,7 @@ setreadonly(gg, true)
 								else
 									slapDodgeState.SavedNamecall = v19.__namecall
 									setreadonly(v19, false)
-									v19.__namecall = getgenv().YeagerOriginalNamecall
+									v19.__namecall = getgenv().KasumiOriginalNamecall
 									setreadonly(v19, true)
 								end
 							elseif slapDodgeState.SavedNamecall then
@@ -102419,7 +92036,7 @@ setreadonly(gg, true)
 								if autoSlapDodge then
 									if fishSlapMinigame then
 										if not fishSlapMinigame.Enabled then
-											if v19.__namecall == getgenv().YeagerOriginalNamecall then
+											if v19.__namecall == getgenv().KasumiOriginalNamecall then
 												setreadonly(v19, false)
 												v19.__namecall = slapDodgeState.SavedNamecall
 												v20 = setreadonly
@@ -102430,7 +92047,7 @@ setreadonly(gg, true)
 											slapDodgeState.SavedNamecall = nil
 										end
 									else
-										if v19.__namecall == getgenv().YeagerOriginalNamecall then
+										if v19.__namecall == getgenv().KasumiOriginalNamecall then
 											setreadonly(v19, false)
 											v19.__namecall = slapDodgeState.SavedNamecall
 											v20 = setreadonly
@@ -102441,7 +92058,7 @@ setreadonly(gg, true)
 										slapDodgeState.SavedNamecall = nil
 									end
 								else
-									if v19.__namecall == getgenv().YeagerOriginalNamecall then
+									if v19.__namecall == getgenv().KasumiOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102458,7 +92075,7 @@ setreadonly(gg, true)
 							if autoSlapDodge then
 								if fishSlapMinigame then
 									if not fishSlapMinigame.Enabled then
-										if v19.__namecall == getgenv().YeagerOriginalNamecall then
+										if v19.__namecall == getgenv().KasumiOriginalNamecall then
 											setreadonly(v19, false)
 											v19.__namecall = slapDodgeState.SavedNamecall
 											v20 = setreadonly
@@ -102469,7 +92086,7 @@ setreadonly(gg, true)
 										slapDodgeState.SavedNamecall = nil
 									end
 								else
-									if v19.__namecall == getgenv().YeagerOriginalNamecall then
+									if v19.__namecall == getgenv().KasumiOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102480,7 +92097,7 @@ setreadonly(gg, true)
 									slapDodgeState.SavedNamecall = nil
 								end
 							else
-								if v19.__namecall == getgenv().YeagerOriginalNamecall then
+								if v19.__namecall == getgenv().KasumiOriginalNamecall then
 									setreadonly(v19, false)
 									v19.__namecall = slapDodgeState.SavedNamecall
 									v20 = setreadonly
@@ -102495,7 +92112,7 @@ setreadonly(gg, true)
 						if _G.Auto_Slap_Dodge then
 							if fishSlapMinigame then
 								if not fishSlapMinigame.Enabled then
-									if v19.__namecall == getgenv().YeagerOriginalNamecall then
+									if v19.__namecall == getgenv().KasumiOriginalNamecall then
 										setreadonly(v19, false)
 										v19.__namecall = slapDodgeState.SavedNamecall
 										v20 = setreadonly
@@ -102506,7 +92123,7 @@ setreadonly(gg, true)
 									slapDodgeState.SavedNamecall = nil
 								end
 							else
-								if v19.__namecall == getgenv().YeagerOriginalNamecall then
+								if v19.__namecall == getgenv().KasumiOriginalNamecall then
 									setreadonly(v19, false)
 									v19.__namecall = slapDodgeState.SavedNamecall
 									v20 = setreadonly
@@ -102517,7 +92134,7 @@ setreadonly(gg, true)
 								slapDodgeState.SavedNamecall = nil
 							end
 						else
-							if v19.__namecall == getgenv().YeagerOriginalNamecall then
+							if v19.__namecall == getgenv().KasumiOriginalNamecall then
 								setreadonly(v19, false)
 								v19.__namecall = slapDodgeState.SavedNamecall
 								v20 = setreadonly
@@ -103934,7 +93551,7 @@ setreadonly(gg, true)
 								end
 							else
 								billboardGui = Instance.new("BillboardGui")
-								billboardGui.Name = "YEAGER_" .. v19
+								billboardGui.Name = "KASUMI_" .. v19
 								billboardGui.Adornee = v20
 								billboardGui.AlwaysOnTop = true
 								billboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
@@ -103985,7 +93602,7 @@ setreadonly(gg, true)
 							end
 						else
 							billboardGui = Instance.new("BillboardGui")
-							billboardGui.Name = "YEAGER_" .. v19
+							billboardGui.Name = "KASUMI_" .. v19
 							billboardGui.Adornee = v20
 							billboardGui.AlwaysOnTop = true
 							billboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
@@ -104750,7 +94367,7 @@ setreadonly(gg, true)
 											end
 										else
 											part2 = Instance.new("Part")
-											part2.Name = "YEAGER_Npc_" .. v22
+											part2.Name = "KASUMI_Npc_" .. v22
 											part2.Size = Vector3.one
 											part2.Transparency = 1
 											part2.Anchored = true
@@ -104766,7 +94383,7 @@ setreadonly(gg, true)
 										end
 									else
 										part2 = Instance.new("Part")
-										part2.Name = "YEAGER_Npc_" .. v22
+										part2.Name = "KASUMI_Npc_" .. v22
 										part2.Size = Vector3.one
 										part2.Transparency = 1
 										part2.Anchored = true
@@ -105121,7 +94738,7 @@ setreadonly(gg, true)
 										end
 									else
 										part2 = Instance.new("Part")
-										part2.Name = "YEAGER_Npc_" .. v22
+										part2.Name = "KASUMI_Npc_" .. v22
 										part2.Size = Vector3.one
 										part2.Transparency = 1
 										part2.Anchored = true
@@ -105137,7 +94754,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "YEAGER_Npc_" .. v22
+									part2.Name = "KASUMI_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105365,7 +94982,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "YEAGER_Npc_" .. v22
+									part2.Name = "KASUMI_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105381,7 +94998,7 @@ setreadonly(gg, true)
 								end
 							else
 								part2 = Instance.new("Part")
-								part2.Name = "YEAGER_Npc_" .. v22
+								part2.Name = "KASUMI_Npc_" .. v22
 								part2.Size = Vector3.one
 								part2.Transparency = 1
 								part2.Anchored = true
@@ -105644,7 +95261,7 @@ setreadonly(gg, true)
 									end
 								else
 									part2 = Instance.new("Part")
-									part2.Name = "YEAGER_Npc_" .. v22
+									part2.Name = "KASUMI_Npc_" .. v22
 									part2.Size = Vector3.one
 									part2.Transparency = 1
 									part2.Anchored = true
@@ -105660,7 +95277,7 @@ setreadonly(gg, true)
 								end
 							else
 								part2 = Instance.new("Part")
-								part2.Name = "YEAGER_Npc_" .. v22
+								part2.Name = "KASUMI_Npc_" .. v22
 								part2.Size = Vector3.one
 								part2.Transparency = 1
 								part2.Anchored = true
@@ -107394,7 +97011,7 @@ setreadonly(gg, true)
 				local v29 = v7:AddParagraph({ Title = "CDK Status", Text = "Đang kiểm tra..." })
 
 				v29.Refresh = function(arg2)
-					if arg2.Instance:GetAttribute("YeagerParagraphText") ~= "Đã có Cursed Dual Katana." then
+					if arg2.Instance:GetAttribute("KasumiParagraphText") ~= "Đã có Cursed Dual Katana." then
 						local str3
 
 						if _G.AutoCDKFully then
@@ -130180,8 +119797,8 @@ setreadonly(gg, true)
 
 			tbl5.Callback = function(autoLairHop)
 				if not autoLairHop and _G.AutoLairHop then
-					getgenv().YeagerLairStop = nil
-					pcall(delfile, "yeager_hop_data/lair_hop.json")
+					getgenv().KasumiLairStop = nil
+					pcall(delfile, "kasumi_hop_data/lair_hop.json")
 				end
 
 				_G.AutoLairHop = autoLairHop
@@ -130310,7 +119927,7 @@ setreadonly(gg, true)
 											else
 												jobId = game.JobId
 
-												if getgenv().YeagerLairStop ~= jobId then
+												if getgenv().KasumiLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
 													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
@@ -130326,7 +119943,7 @@ setreadonly(gg, true)
 
 													fn19 = function()
 														writefile(
-															"yeager_hop_data/lair_hop.json",
+															"kasumi_hop_data/lair_hop.json",
 															game:GetService("HttpService")
 																:JSONEncode({ at = os.time(), count = 0 })
 														)
@@ -130354,7 +119971,7 @@ setreadonly(gg, true)
 											else
 												jobId = game.JobId
 
-												if getgenv().YeagerLairStop ~= jobId then
+												if getgenv().KasumiLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
 													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
@@ -130370,7 +119987,7 @@ setreadonly(gg, true)
 
 													fn19 = function()
 														writefile(
-															"yeager_hop_data/lair_hop.json",
+															"kasumi_hop_data/lair_hop.json",
 															game:GetService("HttpService")
 																:JSONEncode({ at = os.time(), count = 0 })
 														)
@@ -152610,7 +142227,7 @@ setreadonly(gg, true)
 							_L.s6_76 = function(arg2)
 								local v60 = nil
 								local flag6 = false
-								local event = getgenv().YeagerRawNotice.Event
+								local event = getgenv().KasumiRawNotice.Event
 								local v61 = event
 								local connect = event.Connect
 
@@ -153787,12 +143404,12 @@ setreadonly(gg, true)
 										and not GetIn("Rainbow Saviour")
 									then
 										local v60 = type
-										local yeagerInventoryCache = getgenv().YeagerInventoryCache
+										local kasumiInventoryCache = getgenv().KasumiInventoryCache
 
-										if v60(yeagerInventoryCache) == "table" then
+										if v60(kasumiInventoryCache) == "table" then
 											local v61 = Window
 
-											if not yeagerInventoryCache then
+											if not kasumiInventoryCache then
 												tbl16.v476 = false
 												tbl16.v478 = false
 												return
@@ -162593,7 +152210,7 @@ setreadonly(gg, true)
 					lua.Controls.AutoCraftItemSharkAnchor:Set(false)
 
 					Window:Notify({
-						Title = "Yeager Hub Craft",
+						Title = "Kasumi Hub Craft",
 						Text = fn9("Đã có Shark Anchor hoặc Monster Magnet. Đã dừng tự chế."),
 						Duration = 5,
 					})
@@ -171651,25 +161268,25 @@ setreadonly(gg, true)
 		t1113.v616 = v20
 		t1113.Dropdown35(v19, t1113.v616)
 		local button = v19.Button
-		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Yeager Hub." }
+		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy Kasumi Hub." }
 
 		local function callback()
-			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().YeagerConfig=h:JSONDecode(j)"):format(
+			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"):format(
 				"HttpService",
 				"Players",
 				HttpService:JSONEncode(getgenv().Flags),
-				"YeagerHub",
-				"YeagerHub",
-				"YeagerHub/save2",
-				"YeagerHub/save2",
-				"YeagerHub/save2/",
+				"KasumiHub",
+				"KasumiHub",
+				"KasumiHub/save2",
+				"KasumiHub/save2",
+				"KasumiHub/save2/",
 				".json"
 			)
 			setclipboard(str3)
 			local notify = Window.Notify
 			local tbl6 = { Title = "Thành Công" }
 
-			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Yeager Hub.")
+			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy Kasumi Hub.")
 			tbl6.Duration = 5
 			notify(Window, tbl6)
 		end
@@ -171683,7 +161300,7 @@ setreadonly(gg, true)
 		local tbl5 = { Name = "Reset Config", Desc = "Xóa toàn bộ cài đặt đã lưu trước đó" }
 
 		local function callback()
-			local str3 = "YeagerHub/save2" .. "/" .. game:GetService("Players").LocalPlayer.Name .. ".json"
+			local str3 = "KasumiHub/save2" .. "/" .. game:GetService("Players").LocalPlayer.Name .. ".json"
 
 			if isfile and isfile(str3) then
 				delfile(str3)
@@ -171901,15 +161518,15 @@ setreadonly(gg, true)
 							return 200
 						end
 
-						local yeagerInventoryModules = getgenv().YeagerInventoryModules
+						local kasumiInventoryModules = getgenv().KasumiInventoryModules
 						local v34 = pcall
 
 						local function fn18()
 							local n15
 
 							if
-								yeagerInventoryModules.Service:ReadItem(
-									yeagerInventoryModules.Keys.IS_EQUIPPED,
+								kasumiInventoryModules.Service:ReadItem(
+									kasumiInventoryModules.Keys.IS_EQUIPPED,
 									v27.ItemId,
 									v27.NetworkedUID
 								) ~= true
@@ -171920,10 +161537,10 @@ setreadonly(gg, true)
 								n15 = now + 2
 
 								while true do
-									local service = yeagerInventoryModules.Service
+									local service = kasumiInventoryModules.Service
 									local v35 = service
 									local readItem = service.ReadItem
-									local isEquipped = yeagerInventoryModules.Keys.IS_EQUIPPED
+									local isEquipped = kasumiInventoryModules.Keys.IS_EQUIPPED
 
 									if readItem(v35, isEquipped, v27.ItemId, v27.NetworkedUID) ~= true then
 										if getgenv().Flags.TweenSpeedV4 ~= v21 then
@@ -171944,8 +161561,8 @@ setreadonly(gg, true)
 								n15 = now + 2
 
 								if
-									yeagerInventoryModules.Service:ReadItem(
-										yeagerInventoryModules.Keys.IS_EQUIPPED,
+									kasumiInventoryModules.Service:ReadItem(
+										kasumiInventoryModules.Keys.IS_EQUIPPED,
 										v27.ItemId,
 										v27.NetworkedUID
 									) ~= true
@@ -171962,8 +161579,8 @@ setreadonly(gg, true)
 
 									while true do
 										if
-											yeagerInventoryModules.Service:ReadItem(
-												yeagerInventoryModules.Keys.IS_EQUIPPED,
+											kasumiInventoryModules.Service:ReadItem(
+												kasumiInventoryModules.Keys.IS_EQUIPPED,
 												v27.ItemId,
 												v27.NetworkedUID
 											) ~= true
@@ -172825,12 +162442,12 @@ setreadonly(gg, true)
 		if v23 and discordWebhookURL then
 			if discordWebhookURL ~= "" then
 				local tbl5 = {
-					username = "Yeager Hub",
+					username = "Kasumi Hub",
 					avatar_url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
 				}
 
 				local embeds = {}
-				local tbl6 = { title = v22 or "Yeager Hub Notification", color = 39423 }
+				local tbl6 = { title = v22 or "Kasumi Hub Notification", color = 39423 }
 
 				tbl6.thumbnail = {
 					url = "https://tr.rbxcdn.com/180DAY-d5470ba3b1b29648c7ac8e16fb89ce36/150/150/Image/Png/noFilter",
@@ -172862,7 +162479,7 @@ setreadonly(gg, true)
 				end
 
 				tbl6.fields = fields
-				tbl6.footer = { text = "Yeager Hub" }
+				tbl6.footer = { text = "Kasumi Hub" }
 				tbl6.timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
 				embeds[1] = tbl6
 				tbl5.embeds = embeds
@@ -172961,7 +162578,7 @@ setreadonly(gg, true)
 					return fn13(
 						"🍎 Đã cất trái: " .. arg2 .. "\nĐộ hiếm: " .. rarity,
 						nil,
-						"Yeager Hub • Trái đã cất"
+						"Kasumi Hub • Trái đã cất"
 					)
 				end
 			end
@@ -173452,7 +163069,7 @@ setreadonly(gg, true)
 			tbl10[5] = tbl15
 			tbl10[6] = tbl16
 			tbl10[7] = tbl17
-			return fn13(nil, tbl10, "Yeager Hub • Báo cáo tài khoản")
+			return fn13(nil, tbl10, "Kasumi Hub • Báo cáo tài khoản")
 		end
 
 		local n9 = 0
@@ -178259,7 +167876,7 @@ setreadonly(gg, true)
 
 	Window:Notify({
 		Title = "Script Đã Tải Xong",
-		Text = fn9("Thank For Used Yeager Hub"),
+		Text = fn9("Thank For Used Kasumi Hub"),
 		Image = "rbxassetid://109312391453397",
 		Duration = 5,
 	})
@@ -178286,10 +167903,10 @@ local function fn4(arg)
 		return 119722221
 	end
 
-	if getgenv().YeagerHubRunning ~= true then
+	if getgenv().KasumiHubRunning ~= true then
 		local jobId = game.JobId
 
-		if getgenv().YeagerHubRunning ~= jobId then
+		if getgenv().KasumiHubRunning ~= jobId then
 			local v4 = bit32.bxor(v2, 331859107)
 			if fn3(v4) + 384627765 ~= 394459804 then
 				return 119722221
@@ -178297,11 +167914,11 @@ local function fn4(arg)
 			return 119722221
 		end
 
-		print("[Yeager Hub] Script is already running")
+		print("[Kasumi Hub] Script is already running")
 		return 119722221
 	end
 
-	print("[Yeager Hub] Script is already running")
+	print("[Kasumi Hub] Script is already running")
 	return 119722221
 end
 
